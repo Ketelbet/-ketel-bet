@@ -41,12 +41,12 @@
             max-width: 420px;
             min-height: 100vh;
             background: radial-gradient(circle at 50% 0%, #2c140a 0%, var(--bg-dark) 55%);
-            padding-bottom: 88px;
+            padding-bottom: 98px;
             position: relative;
             box-shadow: 0 0 45px rgba(0, 0, 0, 0.95);
         }
 
-        /* Header */
+        /* Header - Enlarged Brand, Balance & Plus */
         .top-bar {
             position: sticky;
             top: 0;
@@ -54,7 +54,7 @@
             background: rgba(15, 10, 7, 0.95);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-warm);
-            padding: 8px 12px;
+            padding: 10px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -64,15 +64,14 @@
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
             cursor: pointer;
         }
 
-        /* Square Professional Real Leaf Logo */
         .ketel-bit-logo {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
             background: linear-gradient(145deg, #2d170d 0%, #140b07 55%, #261209 100%);
             border: 1.5px solid rgba(255, 213, 79, 0.85);
             display: flex;
@@ -83,9 +82,9 @@
         }
 
         .brand-title {
-            font-size: 16px;
+            font-size: 20px;
             font-weight: 900;
-            line-height: 1.08;
+            line-height: 1.06;
             background: linear-gradient(95deg, #ffffff 0%, #fff176 48%, #ff9800 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -97,17 +96,17 @@
         .guest-auth-group {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
         .auth-pill-btn {
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
             color: #fff;
-            font-size: 11.5px;
+            font-size: 13px;
             font-weight: 800;
-            padding: 6px 10px;
-            border-radius: 9px;
+            padding: 8px 12px;
+            border-radius: 10px;
             cursor: pointer;
         }
 
@@ -125,7 +124,7 @@
         .wallet-hud {
             display: none;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .wallet-hud.active {
@@ -136,20 +135,20 @@
             background: #17100c;
             border: 1px solid var(--border-warm);
             border-radius: 999px;
-            padding: 4px 6px 4px 12px;
+            padding: 6px 9px 6px 14px;
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 12.5px;
-            font-weight: 800;
+            font-size: 15.5px;
+            font-weight: 900;
         }
 
         .etb-badge {
             background: #2f1e15;
             color: #ffab91;
-            font-size: 9px;
+            font-size: 11px;
             font-weight: 900;
-            padding: 2px 5px;
+            padding: 3px 7px;
             border-radius: 999px;
         }
 
@@ -157,19 +156,19 @@
             background: transparent;
             border: none;
             color: #ff8a65;
-            font-size: 13px;
+            font-size: 15px;
             cursor: pointer;
-            padding: 3px;
+            padding: 4px;
         }
 
         .top-plus-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
             background: linear-gradient(135deg, #ff7043, #e64a19);
             border: none;
             color: #fff;
-            font-size: 16px;
+            font-size: 21px;
             font-weight: 900;
             cursor: pointer;
             display: flex;
@@ -180,7 +179,7 @@
         /* Toast */
         .toast-banner {
             position: fixed;
-            top: 58px;
+            top: 68px;
             left: 50%;
             transform: translateX(-50%);
             width: calc(100% - 24px);
@@ -474,48 +473,101 @@
             border-color: transparent;
         }
 
-        /* 2-Column (2x2) Grid Layout for All Game Sections */
-        .games-pattern-layout {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+        /* Horizontal Scroller for Featured (Manual), Trending (Auto), Best (Manual) - Compact Smaller Size */
+        .games-horizontal-row {
+            display: flex;
             gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+            scroll-behavior: smooth;
+        }
+
+        .games-horizontal-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .games-horizontal-row .game-box {
+            min-width: 102px;
+            max-width: 102px;
+            flex-shrink: 0;
+            padding: 5px;
+            gap: 4px;
+        }
+
+        .games-horizontal-row .game-img-frame {
+            min-height: 76px;
+            height: 76px;
+        }
+
+        .games-horizontal-row .game-img-frame img {
+            max-height: 70px;
+        }
+
+        .games-horizontal-row .game-label {
+            font-size: 10.5px;
+        }
+
+        /* Compact 3-Column Grid for All Games (More Games) */
+        .games-all-compact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+
+        .games-all-compact-grid .game-box {
+            padding: 5px;
+            gap: 4px;
+        }
+
+        .games-all-compact-grid .game-img-frame {
+            min-height: 76px;
+            height: 76px;
+        }
+
+        .games-all-compact-grid .game-img-frame img {
+            max-height: 70px;
+        }
+
+        .games-all-compact-grid .game-label {
+            font-size: 10.5px;
         }
 
         .game-box {
             background: var(--bg-card);
             border: 1px solid var(--border-warm);
-            border-radius: 11px;
-            padding: 6px;
+            border-radius: 10px;
+            padding: 5px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             cursor: pointer;
             text-align: center;
         }
 
         .game-img-frame {
             width: 100%;
-            min-height: 102px;
-            border-radius: 8px;
+            min-height: 76px;
+            border-radius: 7px;
             background: #120b07;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 3px;
+            padding: 2px;
         }
 
         .game-img-frame img {
             width: 100%;
             height: auto;
-            max-height: 155px;
+            max-height: 70px;
             object-fit: contain;
             display: block;
         }
 
         .game-label {
-            font-size: 11.5px;
+            font-size: 10.5px;
             font-weight: 800;
             color: #fff;
             line-height: 1.2;
@@ -526,7 +578,7 @@
         .shamo-float-btn {
             position: fixed;
             right: max(12px, calc(50% - 198px));
-            bottom: 84px;
+            bottom: 92px;
             width: 56px;
             height: 56px;
             border-radius: 50%;
@@ -550,10 +602,10 @@
             background: var(--bg-card);
             border: 1px solid var(--border-warm);
             border-radius: 13px;
-            padding: 12px;
+            padding: 13px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 11px;
         }
 
         .guest-profile-actions {
@@ -747,20 +799,21 @@
             gap: 6px;
         }
 
+        /* Profile Page - Enlarged Elements */
         .profile-top-strip {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 10px;
         }
 
         .avatar-sq {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
             background: linear-gradient(135deg, #ff7043, #d84315);
             color: #fff;
-            font-size: 17px;
+            font-size: 20px;
             font-weight: 900;
             display: flex;
             align-items: center;
@@ -769,12 +822,13 @@
         }
 
         .mini-sq-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
             color: #ffab91;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -784,37 +838,37 @@
         .bal-credit-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 10px;
         }
 
         .bal-box {
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
-            border-radius: 11px;
-            padding: 10px;
+            border-radius: 12px;
+            padding: 13px 11px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
         }
 
         .streak-week-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
+            gap: 5px;
         }
 
         .day-col {
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
-            border-radius: 9px;
-            padding: 6px 2px;
+            border-radius: 10px;
+            padding: 9px 2px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
-            font-size: 10px;
-            font-weight: 800;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 900;
         }
 
         .day-col.active-day {
@@ -825,61 +879,65 @@
         .timer-3box {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 9px;
         }
 
         .time-unit-box {
             background: #140d09;
             border: 1px solid var(--border-warm);
-            border-radius: 10px;
-            padding: 10px 6px;
+            border-radius: 12px;
+            padding: 13px 6px;
             text-align: center;
-            font-size: 16px;
+            font-size: 21px;
             font-weight: 900;
             color: #fff;
         }
 
         .time-unit-box span {
-            font-size: 11px;
+            font-size: 12.5px;
             color: var(--text-sub);
-            margin-left: 2px;
+            margin-left: 3px;
         }
 
         .three-action-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 9px;
         }
 
         .tile-action-btn {
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
-            border-radius: 10px;
-            padding: 10px 6px;
+            border-radius: 12px;
+            padding: 13px 6px;
             color: #fff;
-            font-size: 11.5px;
-            font-weight: 800;
+            font-size: 13px;
+            font-weight: 900;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
+            gap: 7px;
+        }
+
+        .tile-action-btn i {
+            font-size: 18px;
         }
 
         .two-tx-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            gap: 9px;
         }
 
         .tx-btn {
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
-            border-radius: 10px;
-            padding: 10px;
+            border-radius: 12px;
+            padding: 13px 12px;
             color: #fff;
-            font-size: 11.5px;
-            font-weight: 800;
+            font-size: 13.5px;
+            font-weight: 900;
             cursor: pointer;
             text-align: left;
         }
@@ -889,42 +947,48 @@
             border: none;
         }
 
+        /* Standings Podium & Ranks - Enlarged */
         .podium-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            gap: 8px;
         }
 
         .podium-card {
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
-            border-radius: 10px;
-            padding: 8px 6px;
+            border-radius: 12px;
+            padding: 12px 6px;
             text-align: center;
-            font-size: 11px;
+            font-size: 13.5px;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 5px;
+        }
+
+        .podium-card strong:first-child {
+            font-size: 16px;
+            color: #ffb74d;
         }
 
         .standings-scroll-box {
-            max-height: 360px;
+            max-height: 410px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 7px;
             padding-right: 2px;
         }
 
         .rank-row {
             background: var(--bg-card-2);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 9px;
-            padding: 8px 10px;
+            border-radius: 11px;
+            padding: 11px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .copy-line {
@@ -982,7 +1046,7 @@
             cursor: pointer;
         }
 
-        /* Bottom Nav */
+        /* Bottom Nav - Enlarged */
         .bottom-bar {
             position: fixed;
             bottom: 0;
@@ -994,7 +1058,7 @@
             border-top: 1px solid var(--border-warm);
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            padding: 6px 4px 10px;
+            padding: 8px 4px 12px;
             z-index: 140;
         }
 
@@ -1005,10 +1069,14 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
-            font-size: 10px;
-            font-weight: 800;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 900;
             cursor: pointer;
+        }
+
+        .b-tab i {
+            font-size: 17px;
         }
 
         .b-tab.active {
@@ -1018,9 +1086,9 @@
         .b-tab.center-dep {
             background: linear-gradient(135deg, #ff7043, #d84315);
             color: #fff;
-            border-radius: 12px;
-            padding: 6px 2px;
-            margin-top: -6px;
+            border-radius: 13px;
+            padding: 8px 2px;
+            margin-top: -8px;
         }
 
         /* Shamo Sheet */
@@ -1057,7 +1125,7 @@
         <header class="top-bar">
             <div class="brand-box" onclick="goPage('home')">
                 <div class="ketel-bit-logo" aria-hidden="true">
-                    <svg width="30" height="30" viewBox="0 0 48 48">
+                    <svg width="34" height="34" viewBox="0 0 48 48">
                         <defs>
                             <linearGradient id="realLeafFill" x1="12%" y1="85%" x2="88%" y2="15%">
                                 <stop offset="0%" stop-color="#1b5e20" />
@@ -1094,7 +1162,7 @@
                 <button type="button" class="auth-pill-btn register" onclick="goPage('register')">Register</button>
             </div>
 
-            <!-- Logged-in Balance & + (Logout removed from top bar) -->
+            <!-- Logged-in Balance & + -->
             <div class="wallet-hud" id="loggedInBar">
                 <div class="balance-capsule">
                     <span id="topBalText">0.00</span>
@@ -1140,7 +1208,7 @@
                     <div class="promo-fallback-overlay">
                         <span class="promo-tag">Tournament</span>
                         <div class="promo-title">Tournament Prize Pool</div>
-                        <div class="promo-text">1st: 150,000 ETB • 2nd: 50,000 ETB • 3rd: 75,000 ETB</div>
+                        <div class="promo-text">1st: 150,000 ETB • 2nd: 100,000 ETB • 3rd: 75,000 ETB</div>
                     </div>
                 </div>
 
@@ -1184,34 +1252,34 @@
                 <div class="winners-scroller" id="winnersScroller"></div>
             </div>
 
-            <!-- Featured Games -->
+            <!-- Featured Games (6 Games - Manual Horizontal Scroll, Smaller Size) -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-crown" style="color:#ffb300;"></i><span>Featured Games</span></div>
-                    <span class="sec-sub">Browse featured games.</span>
+                    <span class="sec-sub">Swipe sideways to browse featured games.</span>
                 </div>
-                <div class="games-pattern-layout" id="featuredGrid"></div>
+                <div class="games-horizontal-row" id="featuredGrid"></div>
             </div>
 
-            <!-- Trending Games -->
+            <!-- Trending Games (6 Games - Auto-Scrolling Horizontal Row, Smaller Size) -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-fire" style="color:#ff5722;"></i><span>Trending Games</span></div>
-                    <span class="sec-sub">Browse trending games.</span>
+                    <span class="sec-sub">Auto-scrolling trending games.</span>
                 </div>
-                <div class="games-pattern-layout" id="trendingGrid"></div>
+                <div class="games-horizontal-row" id="trendingGrid"></div>
             </div>
 
-            <!-- Best Games -->
+            <!-- Best Games (5 Games - Manual Horizontal Scroll, Smaller Size) -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-star" style="color:#ffb300;"></i><span>Best Games</span></div>
-                    <span class="sec-sub">Browse best games.</span>
+                    <span class="sec-sub">Swipe sideways to browse best games.</span>
                 </div>
-                <div class="games-pattern-layout" id="bestGrid"></div>
+                <div class="games-horizontal-row" id="bestGrid"></div>
             </div>
 
-            <!-- More Games (All 41 Playable Game Folders) -->
+            <!-- More Games (All 41 Playable Game Folders - Smaller Size) -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-compass" style="color:#ff7043;"></i><span>More Games</span></div>
@@ -1225,7 +1293,7 @@
                     <button type="button" class="provider-chip" onclick="selectProviderChip(this, 'Crash')">Crash</button>
                 </div>
 
-                <div class="games-pattern-layout" id="moreGamesGrid"></div>
+                <div class="games-all-compact-grid" id="moreGamesGrid"></div>
             </div>
         </main>
 
@@ -1297,11 +1365,11 @@
             </div>
         </section>
 
-        <!-- 6. STANDINGS / TOURNAMENT PAGE (Rank #4 to #100) -->
+        <!-- 6. STANDINGS / TOURNAMENT PAGE (Rank #1-#3 & #4-#100 Updated Prizes & Enlarged) -->
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
-                <div style="font-size:17px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
-                <div style="font-size:11.5px;color:var(--text-sub);" id="standingsTabLabel">TODAY • Ranks #4 to #100</div>
+                <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
+                <div style="font-size:13px;color:var(--text-sub);" id="standingsTabLabel">TODAY • Ranks #4 to #100</div>
 
                 <div class="timer-3box">
                     <div class="time-unit-box" id="tournH">16<span>H</span></div>
@@ -1310,29 +1378,29 @@
                 </div>
 
                 <div class="three-action-row">
-                    <button type="button" class="btn-primary-full" id="btnTabToday" style="padding:7px;font-size:11px;" onclick="switchTournamentTab('TODAY')">TODAY</button>
-                    <button type="button" class="btn-sec-full" id="btnTabYesterday" style="padding:7px;font-size:11px;" onclick="switchTournamentTab('YESTERDAY')">YESTERDAY</button>
-                    <button type="button" class="btn-sec-full" id="btnTabArchive" style="padding:7px;font-size:11px;" onclick="switchTournamentTab('ARCHIVE')">ARCHIVE</button>
+                    <button type="button" class="btn-primary-full" id="btnTabToday" style="padding:9px;font-size:12.5px;" onclick="switchTournamentTab('TODAY')">TODAY</button>
+                    <button type="button" class="btn-sec-full" id="btnTabYesterday" style="padding:9px;font-size:12.5px;" onclick="switchTournamentTab('YESTERDAY')">YESTERDAY</button>
+                    <button type="button" class="btn-sec-full" id="btnTabArchive" style="padding:9px;font-size:12.5px;" onclick="switchTournamentTab('ARCHIVE')">ARCHIVE</button>
                 </div>
 
                 <div class="podium-3">
                     <div class="podium-card">
                         <strong>#1</strong>
-                        <span>100@</span>
-                        <span style="color:#ffb300;font-weight:800;">5,879</span>
-                        <span style="color:#00e676;font-weight:800;">5,000 ETB</span>
+                        <span style="font-weight:800;">100@</span>
+                        <span style="color:#ffb300;font-weight:900;">5,879</span>
+                        <span style="color:#00e676;font-weight:900;font-size:13px;">150,000 ETB</span>
                     </div>
                     <div class="podium-card">
                         <strong>#2</strong>
-                        <span>Nesant</span>
-                        <span style="color:#ffb300;font-weight:800;">2,361</span>
-                        <span style="color:#00e676;font-weight:800;">3,000 ETB</span>
+                        <span style="font-weight:800;">Nesant</span>
+                        <span style="color:#ffb300;font-weight:900;">2,361</span>
+                        <span style="color:#00e676;font-weight:900;font-size:13px;">100,000 ETB</span>
                     </div>
                     <div class="podium-card">
                         <strong>#3</strong>
-                        <span>Nablis</span>
-                        <span style="color:#ffb300;font-weight:800;">1,963</span>
-                        <span style="color:#00e676;font-weight:800;">2,000 ETB</span>
+                        <span style="font-weight:800;">Nablis</span>
+                        <span style="color:#ffb300;font-weight:900;">1,963</span>
+                        <span style="color:#00e676;font-weight:900;font-size:13px;">75,000 ETB</span>
                     </div>
                 </div>
 
@@ -1340,7 +1408,7 @@
             </div>
         </section>
 
-        <!-- 7. INVITE PAGE (Invite Link Only) -->
+        <!-- 7. INVITE PAGE -->
         <section class="page-panel" id="page-invite">
             <div class="dark-card">
                 <div style="font-size:16px;font-weight:900;">Invite</div>
@@ -1456,37 +1524,37 @@
             </div>
         </section>
 
-        <!-- 9. PROFILE PAGE -->
+        <!-- 9. PROFILE PAGE (Enlarged Elements) -->
         <section class="page-panel" id="page-profile">
             <div class="dark-card">
                 <div class="profile-top-strip">
-                    <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
                         <div class="avatar-sq" id="profAvatarLetter">G</div>
                         <div>
-                            <div style="font-size:15px;font-weight:900;" id="profNameText">Guest</div>
+                            <div style="font-size:18px;font-weight:900;" id="profNameText">Guest</div>
                         </div>
                     </div>
-                    <div style="display:flex;gap:6px;">
+                    <div style="display:flex;gap:8px;">
                         <button type="button" class="mini-sq-btn" onclick="goPage('home')" title="Home"><i class="fa-solid fa-house"></i></button>
-                        <button type="button" class="auth-pill-btn logout" id="profLogoutBtn" style="display:none;" onclick="handleLogout()">Logout</button>
+                        <button type="button" class="auth-pill-btn logout" id="profLogoutBtn" style="display:none;font-size:13.5px;padding:8px 13px;" onclick="handleLogout()">Logout</button>
                     </div>
                 </div>
 
                 <div class="guest-profile-actions" id="profGuestActions">
-                    <button type="button" class="btn-sec-full" onclick="goPage('login')">Login</button>
-                    <button type="button" class="btn-primary-full" onclick="goPage('register')">Register</button>
+                    <button type="button" class="btn-sec-full" style="font-size:14.5px;padding:11px;" onclick="goPage('login')">Login</button>
+                    <button type="button" class="btn-primary-full" style="font-size:14.5px;padding:11px;" onclick="goPage('register')">Register</button>
                 </div>
 
                 <div class="bal-credit-grid">
                     <div class="bal-box">
-                        <span style="font-size:10px;color:var(--text-sub);font-weight:800;">BALANCE</span>
-                        <strong style="font-size:16px;" id="profBalText">0.00 ETB</strong>
-                        <button type="button" class="btn-sec-full" style="padding:7px;font-size:11.5px;" onclick="goPage('withdraw')">↑ Withdraw</button>
+                        <span style="font-size:12px;color:var(--text-sub);font-weight:900;">BALANCE</span>
+                        <strong style="font-size:19px;" id="profBalText">0.00 ETB</strong>
+                        <button type="button" class="btn-sec-full" style="padding:9px;font-size:13.5px;" onclick="goPage('withdraw')">↑ Withdraw</button>
                     </div>
                     <div class="bal-box">
-                        <span style="font-size:10px;color:var(--text-sub);font-weight:800;">CREDIT</span>
-                        <strong style="font-size:16px;" id="profCredText">0.00 ETB</strong>
-                        <button type="button" class="btn-primary-full" style="padding:7px;font-size:11.5px;" onclick="goPage('deposit')">↓ Deposit</button>
+                        <span style="font-size:12px;color:var(--text-sub);font-weight:900;">CREDIT</span>
+                        <strong style="font-size:19px;" id="profCredText">0.00 ETB</strong>
+                        <button type="button" class="btn-primary-full" style="padding:9px;font-size:13.5px;" onclick="goPage('deposit')">↓ Deposit</button>
                     </div>
                 </div>
             </div>
@@ -1494,15 +1562,15 @@
             <!-- DAILY STREAK -->
             <div class="dark-card">
                 <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="font-size:14px;font-weight:900;"><i class="fa-solid fa-fire" style="color:#ff5722;"></i> DAILY STREAK</span>
-                    <span style="font-size:11px;font-weight:800;color:#ffb74d;">0 CURRENT • 2 BEST</span>
+                    <span style="font-size:17px;font-weight:900;"><i class="fa-solid fa-fire" style="color:#ff5722;"></i> DAILY STREAK</span>
+                    <span style="font-size:12.5px;font-weight:900;color:#ffb74d;">0 CURRENT • 2 BEST</span>
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                    <span class="auth-pill-btn" style="font-size:11px;">Dec 7 - 13</span>
-                    <div style="display:flex;gap:5px;">
-                        <button type="button" class="btn-primary-full" style="padding:6px 10px;font-size:11px;width:auto;" onclick="goPage('home')">Gameplay</button>
-                        <button type="button" class="btn-sec-full" style="padding:6px 10px;font-size:11px;width:auto;" onclick="goPage('deposit')">Deposit</button>
+                    <span class="auth-pill-btn" style="font-size:12.5px;padding:7px 11px;">Dec 7 - 13</span>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn-primary-full" style="padding:8px 12px;font-size:12.5px;width:auto;" onclick="goPage('home')">Gameplay</button>
+                        <button type="button" class="btn-sec-full" style="padding:8px 12px;font-size:12.5px;width:auto;" onclick="goPage('deposit')">Deposit</button>
                     </div>
                 </div>
 
@@ -1511,8 +1579,8 @@
 
             <!-- DAILY CASHBACK -->
             <div class="dark-card">
-                <div style="font-size:10px;color:#ffb74d;font-weight:800;">CASHBACK</div>
-                <div style="font-size:15px;font-weight:900;">Daily Cashback</div>
+                <div style="font-size:11.5px;color:#ffb74d;font-weight:900;">CASHBACK</div>
+                <div style="font-size:18px;font-weight:900;">Daily Cashback</div>
                 <div class="timer-3box">
                     <div class="time-unit-box" id="cbH">16<span>H</span></div>
                     <div class="time-unit-box" id="cbM">14<span>M</span></div>
@@ -1538,16 +1606,16 @@
 
             <!-- Recent Transactions -->
             <div class="dark-card">
-                <div style="font-size:14px;font-weight:900;">Recent Transactions</div>
-                <div style="font-size:11.5px;color:var(--text-sub);">Game rounds and wallet movement</div>
+                <div style="font-size:16px;font-weight:900;">Recent Transactions</div>
+                <div style="font-size:12.5px;color:var(--text-sub);">Game rounds and wallet movement</div>
                 <div class="two-tx-row">
                     <button type="button" class="tx-btn game-active" onclick="showToast('Game rounds: 0')">
-                        <div>GAME <span style="float:right;">0</span></div>
-                        <div style="font-size:10px;opacity:0.9;margin-top:2px;">Bets, wins, and rounds</div>
+                        <div style="font-size:14.5px;">GAME <span style="float:right;">0</span></div>
+                        <div style="font-size:11.5px;opacity:0.95;margin-top:3px;">Bets, wins, and rounds</div>
                     </button>
                     <button type="button" class="tx-btn" onclick="goPage('deposit')">
-                        <div>WALLET <span style="float:right;">0</span></div>
-                        <div style="font-size:10px;color:var(--text-sub);margin-top:2px;">Deposits, withdrawals, rewards</div>
+                        <div style="font-size:14.5px;">WALLET <span style="float:right;">0</span></div>
+                        <div style="font-size:11.5px;color:var(--text-sub);margin-top:3px;">Deposits, withdrawals, rewards</div>
                     </button>
                 </div>
             </div>
@@ -1735,6 +1803,7 @@
             renderStandingsFrom4To100("TODAY");
             runLiveCountdown();
             startWinnersTicker();
+            startTrendingAutoScroll();
         });
 
         function saveAppState() {
@@ -1991,14 +2060,27 @@
             }, 1900);
         }
 
+        /* Auto-Scroll for Trending Games Only */
+        function startTrendingAutoScroll() {
+            const trendWrap = document.getElementById("trendingGrid");
+            setInterval(() => {
+                if (!trendWrap) return;
+                if (trendWrap.scrollLeft + trendWrap.clientWidth >= trendWrap.scrollWidth - 6) {
+                    trendWrap.scrollTo({ left: 0, behavior: "smooth" });
+                } else {
+                    trendWrap.scrollBy({ left: 110, behavior: "smooth" });
+                }
+            }, 1800);
+        }
+
         function renderGames() {
             const featuredSix = ALL_41_GAMES.slice(0, 6);
             const trendingSix = ALL_41_GAMES.slice(6, 12);
             const bestFive = ALL_41_GAMES.slice(12, 17);
 
-            populateStaggeredGrid("featuredGrid", featuredSix);
-            populateStaggeredGrid("trendingGrid", trendingSix);
-            populateStaggeredGrid("bestGrid", bestFive);
+            populateGameContainer("featuredGrid", featuredSix);
+            populateGameContainer("trendingGrid", trendingSix);
+            populateGameContainer("bestGrid", bestFive);
 
             renderMoreGamesGrid();
         }
@@ -2016,7 +2098,7 @@
             });
         }
 
-        function populateStaggeredGrid(id, list) {
+        function populateGameContainer(id, list) {
             const container = document.getElementById(id);
             container.innerHTML = "";
             list.forEach((game, idx) => container.appendChild(makeMainGameCard(game, idx + 50)));
@@ -2057,7 +2139,7 @@
                 col.className = idx === appState.activeStreakIndex ? "day-col active-day" : "day-col";
                 col.innerHTML = `
                     <span>${d.day}</span>
-                    <i class="fa-solid fa-fire" style="color:${idx === appState.activeStreakIndex ? '#ff5722' : '#7d6b60'};font-size:13px;"></i>
+                    <i class="fa-solid fa-fire" style="color:${idx === appState.activeStreakIndex ? '#ff5722' : '#7d6b60'};font-size:16px;"></i>
                     <span>${d.date}</span>
                 `;
                 col.onclick = () => {
@@ -2082,16 +2164,24 @@
 
             for (let i = 4; i <= 100; i++) {
                 const pts = Math.max(150, 2100 - ((i - 4) * 18) - offset);
-                const prize = i <= 50 ? "1,000 ETB" : "500 ETB";
+                let prize = "1,000 ETB";
+                if (i >= 4 && i <= 20) {
+                    prize = "10,000 ETB";
+                } else if (i >= 21 && i <= 50) {
+                    prize = "7,000 ETB";
+                } else {
+                    prize = "1,000 ETB";
+                }
+
                 const div = document.createElement("div");
                 div.className = "rank-row";
                 div.innerHTML = `
                     <div>
-                        <strong style="color:#ff7043;margin-right:6px;">#${i}</strong>
-                        <strong>Player ${String(i).padStart(3, "0")}</strong>
-                        <span style="font-size:11px;color:var(--text-sub);margin-left:6px;">${pts.toLocaleString()} pts</span>
+                        <strong style="color:#ff7043;margin-right:6px;font-size:15px;">#${i}</strong>
+                        <strong style="font-size:14.5px;">Player ${String(i).padStart(3, "0")}</strong>
+                        <span style="font-size:12.5px;color:var(--text-sub);margin-left:6px;">${pts.toLocaleString()} pts</span>
                     </div>
-                    <strong style="color:#00e676;font-size:11.5px;">${prize}</strong>
+                    <strong style="color:#00e676;font-size:14px;">${prize}</strong>
                 `;
                 list.appendChild(div);
             }
