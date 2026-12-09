@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ቅጠል ቢት • Jumper</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-outer: #050608;
+            --corridor-dark: #0e141d;
+            --corridor-mid: #16202e;
+            --metal-slate: #3b4859;
+            --neon-cyan: #22d3ee;
+            --play-green: #22c55e;
+            --gold: #f5b82e;
+            --danger: #e53935;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-outer);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .jmp-shell {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: #121519;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 44px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Top Mini Header */
+        .mini-header {
+            background: #060708;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 40;
+        }
+
+        .back-pill {
+            background: #1b1d1e;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .avatar-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #1c2024;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bal-pill {
+            background: #15181b;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 4px 10px 4px 6px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .br-badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #1976d2;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dep-pill-btn {
+            background: #f5b82e;
+            color: #111;
+            border: none;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast-alert {
+            position: fixed;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 396px;
+            background: var(--danger);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 120;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+        }
+
+        .toast-alert.win {
+            background: #0f7644;
+            border: 1px solid #4ade80;
+        }
+
+        .toast-alert.hidden {
+            display: none;
+        }
+
+        /* Live Wins Ticker Bar */
+        .live-wins-strip {
+            background: #0b0e14;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            color: #d1d5db;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .live-win-user {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #f3f4f6;
+        }
+
+        .live-win-avatar {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ea580c;
+            color: #fff;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Jumper Industrial Corridor Stage */
+        .jumper-arena-stage {
+            position: relative;
+            flex: 1;
+            min-height: 445px;
+            background:
+                linear-gradient(90deg, #0b1017 0%, #152030 20%, #0d131c 50%, #152030 80%, #0b1017 100%);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Center Vertical Panel Seam & Rivets */
+        .center-wall-seam {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: rgba(2, 6, 23, 0.75);
+            transform: translateX(-50%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .wall-rivets-col {
+            position: absolute;
+            top: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: grid;
+            grid-template-columns: 8px 8px;
+            gap: 16px 34px;
+            opacity: 0.45;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .rivet-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #020617;
+        }
+
+        /* JUMPER Logo & Menu Button */
+        .jumper-top-bar {
+            position: relative;
+            padding: 10px 14px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 25;
+        }
+
+        .jumper-logo-badge {
+            font-size: 25px;
+            font-weight: 950;
+            letter-spacing: 1px;
+            color: #22c55e;
+            -webkit-text-stroke: 1.5px #0f172a;
+            text-shadow: 0 3px 0 #14532d;
+            transform: rotate(-3deg);
+        }
+
+        .jumper-menu-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Floating Jet-Thruster Platforms */
+        .thruster-platform-card {
+            position: absolute;
+            width: 148px;
+            height: 56px;
+            background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+            border: 2.5px solid #64748b;
+            border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 12;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .thruster-platform-card.active-target {
+            border-color: #4ade80;
+            box-shadow: 0 0 16px rgba(74, 222, 128, 0.55);
+        }
+
+        .plat-mult-label {
+            font-size: 18px;
+            font-weight: 950;
+            color: #22d3ee;
+            letter-spacing: 0.6px;
+            text-shadow: 0 2px 6px rgba(34, 211, 238, 0.45);
+        }
+
+        .jet-flame-left,
+        .jet-flame-right {
+            position: absolute;
+            bottom: -24px;
+            width: 20px;
+            height: 26px;
+            background: radial-gradient(circle at 50% 20%, #fef08a 15%, #4ade80 55%, #16a34a 95%, transparent 100%);
+            border-radius: 0 0 50% 50%;
+            animation: thrusterFlamePulse 0.16s infinite alternate;
+            pointer-events: none;
+        }
+
+        .jet-flame-left { left: 22px; }
+        .jet-flame-right { right: 22px; }
+
+        @keyframes thrusterFlamePulse {
+            0% { transform: scaleY(0.85); opacity: 0.85; }
+            100% { transform: scaleY(1.18); opacity: 1; }
+        }
+
+        /* Green-Cap Jumper Character */
+        .jumper-hero-char {
+            position: absolute;
+            left: 132px;
+            top: 238px;
+            width: 118px;
+            height: 112px;
+            z-index: 20;
+            transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1), top 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: jumperIdleBob 0.9s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes jumperIdleBob {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-5px); }
+        }
+
+        .question-mark-float {
+            position: absolute;
+            left: -14px;
+            top: 8px;
+            font-size: 28px;
+            font-weight: 950;
+            color: #22c55e;
+            text-shadow: 0 2px 8px rgba(34, 197, 94, 0.45);
+            transform: rotate(-12deg);
+        }
+
+        /* BONUS BUY Button */
+        .bonus-buy-plate {
+            position: relative;
+            margin: auto auto 10px;
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            border: 2.5px solid #22d3ee;
+            border-radius: 10px;
+            padding: 8px 26px;
+            color: #67e8f9;
+            font-size: 13px;
+            font-weight: 950;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.3), 0 5px 12px rgba(0, 0, 0, 0.5);
+            z-index: 24;
+        }
+
+        .bonus-buy-plate:active {
+            transform: scale(0.96);
+        }
+
+        .place-your-bet-text {
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #e5e7eb;
+            margin-bottom: 8px;
+            z-index: 24;
+        }
+
+        /* Bottom Control Deck (Matches Screenshot) */
+        .jumper-bottom-deck {
+            background: #141619;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px 10px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 35;
+        }
+
+        .top-two-pills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .fast-pill-btn {
+            background: #1e2126;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            height: 44px;
+            color: #e5e7eb;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .fast-pill-btn.fast-on {
+            border-color: #22d3ee;
+            color: #22d3ee;
+        }
+
+        .cashout-pill-box {
+            background: #1e2126;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #d1d5db;
+            cursor: pointer;
+        }
+
+        .cashout-pill-box.ready {
+            background: linear-gradient(180deg, #ca8a04, #854d0e);
+            border-color: #fde047;
+            color: #ffffff;
+        }
+
+        .bet-play-diff-row {
+            display: grid;
+            grid-template-columns: 1fr 84px 1fr;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .jmp-ctrl-card {
+            background: #1e2126;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 6px 8px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .jmp-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            color: #9ca3af;
+            letter-spacing: 0.4px;
+        }
+
+        .jmp-val {
+            font-size: 14px;
+            font-weight: 950;
+            color: #ffffff;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .etb-round-tag {
+            background: #e5e7eb;
+            color: #111827;
+            font-size: 7.5px;
+            font-weight: 950;
+            padding: 2px 4px;
+            border-radius: 50%;
+        }
+
+        .jmp-arrows {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .jmp-arrow-btn {
+            width: 24px;
+            height: 22px;
+            border-radius: 5px;
+            background: #2b2f37;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .jmp-center-play {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 25%, #4ade80 0%, #22c55e 60%, #15803d 100%);
+            border: 4px solid #1c2026;
+            color: #ffffff;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(34, 197, 94, 0.45);
+        }
+
+        .bottom-bal-footer {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            color: #facc15;
+            letter-spacing: 0.4px;
+            padding-top: 2px;
+        }
+
+        /* Rules Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 150;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 360px;
+            background: #1a1d22;
+            border: 1.5px solid var(--neon-cyan);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            background: var(--gold);
+            color: #111;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="jmp-shell">
+        <!-- Top System Bar -->
+        <div class="mini-header">
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="back-pill" onclick="window.location.href='../index.html'">
+                    <i class="fa-solid fa-chevron-left"></i> Back
+                </button>
+                <div class="avatar-circle" id="headerAvatar">L</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:6px;">
+                <div class="bal-pill">
+                    <span class="br-badge">Br</span>
+                    <span id="topBarBal">0.75</span>
+                    <i class="fa-regular fa-eye" style="font-size:11px;color:#aaa;"></i>
+                </div>
+                <button type="button" class="dep-pill-btn" onclick="window.location.href='../index.html#deposit'">Deposit</button>
+            </div>
+        </div>
+
+        <!-- Toast Alert -->
+        <div class="toast-alert hidden" id="toastAlert">
+            <span id="toastMsg">Insufficient balance</span>
+            <button type="button" onclick="hideToast()" style="background:none;border:none;color:#fff;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+
+        <!-- Live Wins Strip -->
+        <div class="live-wins-strip">
+            <span>Live wins:</span>
+            <div class="live-win-user">
+                <span class="live-win-avatar"><i class="fa-solid fa-user"></i></span>
+                <span id="liveWinnerName">Harlequin Cute C...</span>
+                <span style="color:#4ade80;" id="liveWinnerAmt">+$1.01</span>
+            </div>
+        </div>
+
+        <!-- Jumper Arena Stage -->
+        <div class="jumper-arena-stage" id="jumperArenaStage">
+            <div class="center-wall-seam"></div>
+            <div class="wall-rivets-col">
+                <span class="rivet-dot"></span><span class="rivet-dot"></span>
+                <span class="rivet-dot"></span><span class="rivet-dot"></span>
+                <span class="rivet-dot"></span><span class="rivet-dot"></span>
+                <span class="rivet-dot"></span><span class="rivet-dot"></span>
+                <span class="rivet-dot"></span><span class="rivet-dot"></span>
+                <span class="rivet-dot"></span><span class="rivet-dot"></span>
+            </div>
+
+            <!-- JUMPER Title & Menu -->
+            <div class="jumper-top-bar">
+                <div class="jumper-logo-badge">JUMPER</div>
+                <button type="button" class="jumper-menu-btn" onclick="toggleRulesModal(true)" title="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Thruster Platform 1 (Top Left: 1.04X) -->
+            <div class="thruster-platform-card" id="platCard-0" style="left:8px;top:98px;" onclick="attemptJumpToPlatform(0)">
+                <span class="plat-mult-label" id="platMult-0">1.04X</span>
+                <div class="jet-flame-left"></div>
+                <div class="jet-flame-right"></div>
+            </div>
+
+            <!-- Thruster Platform 2 (Mid Right: 1.01X) -->
+            <div class="thruster-platform-card" id="platCard-1" style="right:8px;top:218px;" onclick="attemptJumpToPlatform(1)">
+                <span class="plat-mult-label" id="platMult-1">1.01X</span>
+                <div class="jet-flame-left"></div>
+                <div class="jet-flame-right"></div>
+            </div>
+
+            <!-- Jumper Character with Green Cap & ? -->
+            <div class="jumper-hero-char" id="jumperHeroChar">
+                <span class="question-mark-float">?</span>
+                <svg width="118" height="112" viewBox="0 0 120 115">
+                    <!-- Arms & Feet -->
+                    <path d="M36 74 L18 68" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M84 74 L102 78" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="48" cy="100" rx="11" ry="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+                    <ellipse cx="72" cy="100" rx="11" ry="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+
+                    <!-- Gray Chubby Body -->
+                    <ellipse cx="60" cy="78" rx="26" ry="20" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+
+                    <!-- Head -->
+                    <circle cx="60" cy="48" r="24" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+
+                    <!-- Green Cap with Visor -->
+                    <path d="M36 42 Q42 20 68 22 Q82 24 84 40 Z" fill="#22c55e" stroke="#14532d" stroke-width="2"/>
+                    <path d="M62 34 L94 36 L88 42 L60 40 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+
+                    <!-- Calm/Squinting Eyes & Mouth -->
+                    <path d="M46 48 Q52 44 58 48" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M64 48 Q70 44 76 48" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <line x1="56" y1="58" x2="66" y2="58" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- BONUS BUY -->
+            <button type="button" class="bonus-buy-plate" onclick="triggerBonusBuy()">
+                BONUS BUY
+            </button>
+
+            <div class="place-your-bet-text" id="placeBetHint">PLACE YOUR BET</div>
+        </div>
+
+        <!-- Bottom Control Deck -->
+        <div class="jumper-bottom-deck">
+            <div class="top-two-pills">
+                <button type="button" class="fast-pill-btn" id="fastModeBtn" onclick="toggleFastMode()">
+                    <i class="fa-solid fa-forward"></i> FAST
+                </button>
+
+                <div class="cashout-pill-box" id="cashoutBox" onclick="cashoutJumperRound()">
+                    <span>CASHOUT</span>
+                    <span id="cashoutSubVal">-</span>
+                </div>
+            </div>
+
+            <div class="bet-play-diff-row">
+                <div class="jmp-ctrl-card">
+                    <div>
+                        <div class="jmp-lbl">BET</div>
+                        <div class="jmp-val">
+                            <span class="etb-round-tag">ETB</span>
+                            <span id="betValText">50</span>
+                        </div>
+                    </div>
+                    <div class="jmp-arrows">
+                        <button type="button" class="jmp-arrow-btn" onclick="adjustBet(1)"><i class="fa-solid fa-chevron-up"></i></button>
+                        <button type="button" class="jmp-arrow-btn" onclick="adjustBet(-1)"><i class="fa-solid fa-chevron-down"></i></button>
+                    </div>
+                </div>
+
+                <button type="button" class="jmp-center-play" id="centerPlayBtn" onclick="handlePlayOrJump()">
+                    <i class="fa-solid fa-play" style="margin-left:3px;"></i>
+                </button>
+
+                <div class="jmp-ctrl-card">
+                    <div class="jmp-arrows">
+                        <button type="button" class="jmp-arrow-btn" onclick="adjustDiff(1)"><i class="fa-solid fa-chevron-up"></i></button>
+                        <button type="button" class="jmp-arrow-btn" onclick="adjustDiff(-1)"><i class="fa-solid fa-chevron-down"></i></button>
+                    </div>
+                    <div style="text-align:right;">
+                        <div class="jmp-lbl">DIFFICULTY</div>
+                        <div class="jmp-val" style="justify-content:flex-end;" id="diffValText">EASY</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-bal-footer" id="bottomBalFooter">BALANCE ETB0.74</div>
+        </div>
+    </div>
+
+    <!-- Rules Modal -->
+    <div class="modal-overlay" id="rulesModal" onclick="if(event.target===this) toggleRulesModal(false)">
+        <div class="modal-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:15px;color:#22d3ee;">Jumper • Rules</strong>
+                <button type="button" onclick="toggleRulesModal(false)" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            </div>
+            <p style="font-size:12px;color:#e2e8f0;line-height:1.45;">
+                • Press the green <b>Play</b> button (or tap a thruster platform) to jump between platforms (`1.01X`, `1.04X`...).<br>
+                • Tap <b>CASHOUT</b> anytime to lock in your winnings, or use <b>BONUS BUY</b> for a higher boost.<br>
+                • When your balance is insufficient, <b>«Insufficient balance»</b> is displayed.
+            </p>
+            <button type="button" class="modal-btn" onclick="window.location.href='../index.html#deposit'">Deposit</button>
+            <button type="button" class="modal-btn" style="background:#334155;color:#fff;" onclick="window.location.href='../index.html'">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        const BET_STEPS = [10, 20, 50, 100, 200, 500];
+        const DIFF_MODES = [
+            { name: "EASY", baseMults: [1.04, 1.01, 1.18, 1.35], risk: 0.14 },
+            { name: "MEDIUM", baseMults: [1.18, 1.12, 1.45, 1.88], risk: 0.24 },
+            { name: "HARD", baseMults: [1.42, 1.35, 2.10, 3.25], risk: 0.36 }
+        ];
+
+        let betIdx = 2; // Default ETB 50
+        let diffIdx = 0; // EASY
+        let fastMode = false;
+        let roundActive = false;
+        let activeStake = 0;
+        let currentMult = 1.00;
+        let jumpCount = 0;
+        let platformMults = [1.04, 1.01];
+        let toastTimer = null;
+
+        let appState = JSON.parse(localStorage.getItem("ketel_bit_full_state")) || {
+            loggedIn: false,
+            phone: "",
+            balance: 0.74,
+            credit: 0,
+            activeStreakIndex: 0,
+            registeredUsers: []
+        };
+
+        function saveState() {
+            localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
+            syncUI();
+        }
+
+        function syncUI() {
+            const bal = Number(appState.balance || 0);
+            document.getElementById("topBarBal").textContent = bal.toFixed(2);
+            document.getElementById("bottomBalFooter").textContent = `BALANCE ETB${bal.toFixed(2)}`;
+            document.getElementById("betValText").textContent = String(BET_STEPS[betIdx]);
+            document.getElementById("diffValText").textContent = DIFF_MODES[diffIdx].name;
+
+            const char = (appState.phone && appState.phone.trim())
+                ? appState.phone.trim().charAt(0).toUpperCase()
+                : "L";
+            document.getElementById("headerAvatar").textContent = char;
+
+            document.getElementById("platMult-0").textContent = `${platformMults[0].toFixed(2)}X`;
+            document.getElementById("platMult-1").textContent = `${platformMults[1].toFixed(2)}X`;
+
+            document.getElementById("fastModeBtn").classList.toggle("fast-on", fastMode);
+
+            const cashBox = document.getElementById("cashoutBox");
+            const cashSub = document.getElementById("cashoutSubVal");
+            if (roundActive && jumpCount > 0) {
+                const winNow = (activeStake * currentMult).toFixed(2);
+                cashBox.classList.add("ready");
+                cashSub.textContent = `${winNow} ETB`;
+            } else {
+                cashBox.classList.remove("ready");
+                cashSub.textContent = "-";
+            }
+
+            document.getElementById("platCard-0").classList.toggle("active-target", roundActive && jumpCount % 2 === 0);
+            document.getElementById("platCard-1").classList.toggle("active-target", roundActive && jumpCount % 2 === 1);
+        }
+
+        function showToast(msg, isWin = false) {
+            const el = document.getElementById("toastAlert");
+            document.getElementById("toastMsg").textContent = msg;
+            el.classList.toggle("win", isWin);
+            el.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+        }
+
+        function hideToast() {
+            document.getElementById("toastAlert").classList.add("hidden");
+        }
+
+        function toggleRulesModal(open) {
+            document.getElementById("rulesModal").classList.toggle("open", open);
+        }
+
+        function adjustBet(d) {
+            if (roundActive) return;
+            betIdx = Math.max(0, Math.min(BET_STEPS.length - 1, betIdx + d));
+            syncUI();
+        }
+
+        function adjustDiff(d) {
+            if (roundActive) return;
+            diffIdx = (diffIdx + d + DIFF_MODES.length) % DIFF_MODES.length;
+            platformMults = [DIFF_MODES[diffIdx].baseMults[0], DIFF_MODES[diffIdx].baseMults[1]];
+            syncUI();
+        }
+
+        function toggleFastMode() {
+            fastMode = !fastMode;
+            syncUI();
+        }
+
+        function moveJumperTo(platIdx) {
+            const hero = document.getElementById("jumperHeroChar");
+            if (platIdx === 0) {
+                hero.style.left = "22px";
+                hero.style.top = "12px";
+            } else if (platIdx === 1) {
+                hero.style.left = "235px";
+                hero.style.top = "132px";
+            } else {
+                hero.style.left = "132px";
+                hero.style.top = "238px";
+            }
+        }
+
+        function handlePlayOrJump() {
+            const bal = Number(appState.balance || 0);
+            const stake = BET_STEPS[betIdx];
+
+            if (!roundActive) {
+                if (bal < stake) {
+                    showToast("Insufficient balance");
+                    return;
+                }
+                appState.balance = Number((bal - stake).toFixed(2));
+                activeStake = stake;
+                roundActive = true;
+                jumpCount = 0;
+                currentMult = 1.00;
+                platformMults = [DIFF_MODES[diffIdx].baseMults[0], DIFF_MODES[diffIdx].baseMults[1]];
+                saveState();
+            }
+
+            const targetPlat = jumpCount % 2;
+            attemptJumpToPlatform(targetPlat);
+        }
+
+        function attemptJumpToPlatform(platIdx) {
+            if (!roundActive) {
+                handlePlayOrJump();
+                return;
+            }
+
+            moveJumperTo(platIdx);
+            const dropChance = DIFF_MODES[diffIdx].risk + jumpCount * 0.06;
+
+            if (Math.random() < dropChance) {
+                roundActive = false;
+                document.getElementById("placeBetHint").textContent = "PLATFORM DROPPED! PLACE YOUR BET";
+                showToast("Platform lost thruster power! Round over.");
+                setTimeout(() => {
+                    moveJumperTo(-1);
+                    jumpCount = 0;
+                    currentMult = 1.00;
+                    document.getElementById("placeBetHint").textContent = "PLACE YOUR BET";
+                    syncUI();
+                }, fastMode ? 550 : 950);
+                return;
+            }
+
+            const stepGain = platformMults[platIdx] || 1.05;
+            currentMult = Number((currentMult * stepGain).toFixed(2));
+            jumpCount += 1;
+
+            // Refresh upcoming platform multipliers
+            platformMults[0] = Number((1.04 + Math.random() * 0.55).toFixed(2));
+            platformMults[1] = Number((1.01 + Math.random() * 0.45).toFixed(2));
+            document.getElementById("placeBetHint").textContent = `CURRENT MULTIPLIER: ${currentMult.toFixed(2)}X`;
+            syncUI();
+        }
+
+        function triggerBonusBuy() {
+            if (roundActive) return;
+            const bal = Number(appState.balance || 0);
+            const bonusCost = BET_STEPS[betIdx] * 2;
+            if (bal < bonusCost) {
+                showToast("Insufficient balance");
+                return;
+            }
+
+            appState.balance = Number((bal - bonusCost).toFixed(2));
+            activeStake = bonusCost;
+            roundActive = true;
+            jumpCount = 1;
+            currentMult = 2.45;
+            platformMults = [2.60, 2.25];
+            saveState();
+            moveJumperTo(0);
+            document.getElementById("placeBetHint").textContent = "BONUS BOOST: 2.45X";
+            showToast("Bonus Buy activated at 2.45X!", true);
+        }
+
+        function cashoutJumperRound() {
+            if (!roundActive || jumpCount <= 0) return;
+            const payout = Number((activeStake * currentMult).toFixed(2));
+            appState.balance = Number((Number(appState.balance || 0) + payout).toFixed(2));
+            roundActive = false;
+            saveState();
+
+            showToast(`Cashed out ${currentMult.toFixed(2)}X • +${payout.toFixed(2)} ETB`, true);
+            setTimeout(() => {
+                moveJumperTo(-1);
+                jumpCount = 0;
+                currentMult = 1.00;
+                document.getElementById("placeBetHint").textContent = "PLACE YOUR BET";
+                syncUI();
+            }, 750);
+        }
+
+        syncUI();
+    </script>
+</body>
+</html>
