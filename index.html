@@ -82,8 +82,9 @@
             flex-shrink: 0;
         }
 
+        /* ቅጠል ቢት size increased */
         .brand-title {
-            font-size: 17px;
+            font-size: 21px;
             font-weight: 900;
             background: linear-gradient(95deg, #ffffff 0%, #fff176 48%, #ff9800 100%);
             -webkit-background-clip: text;
@@ -101,7 +102,7 @@
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
             color: #fff;
-            font-size: 11.5px;
+            font-size: 13px;
             font-weight: 800;
             padding: 6px 10px;
             border-radius: 9px;
@@ -117,6 +118,9 @@
             background: rgba(229, 57, 53, 0.18);
             border: 1px solid rgba(229, 57, 53, 0.55);
             color: #ff8a80;
+            font-size: 14px;
+            font-weight: 900;
+            padding: 7px 12px;
         }
 
         .wallet-hud {
@@ -129,24 +133,25 @@
             display: flex;
         }
 
+        /* Balance 0.00 ETB size increased */
         .balance-capsule {
             background: #17100c;
             border: 1px solid var(--border-warm);
             border-radius: 999px;
-            padding: 4px 6px 4px 12px;
+            padding: 5px 8px 5px 12px;
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 12.5px;
-            font-weight: 800;
+            font-size: 16px;
+            font-weight: 900;
         }
 
         .etb-badge {
             background: #2f1e15;
             color: #ffab91;
-            font-size: 9px;
+            font-size: 12px;
             font-weight: 900;
-            padding: 2px 5px;
+            padding: 3px 6px;
             border-radius: 999px;
         }
 
@@ -154,19 +159,20 @@
             background: transparent;
             border: none;
             color: #ff8a65;
-            font-size: 13px;
+            font-size: 14px;
             cursor: pointer;
             padding: 3px;
         }
 
+        /* Plus (+) button size increased */
         .top-plus-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
             background: linear-gradient(135deg, #ff7043, #e64a19);
             border: none;
             color: #fff;
-            font-size: 16px;
+            font-size: 22px;
             font-weight: 900;
             cursor: pointer;
             display: flex;
@@ -471,12 +477,12 @@
             border-color: transparent;
         }
 
-        /* Manual Horizontal Row for Featured, Trending, Best */
+        /* Manual Horizontal Row for Featured, Trending, Best - Games size reduced */
         .games-row-scroll {
             display: flex;
             flex-direction: row;
             flex-wrap: nowrap;
-            gap: 8px;
+            gap: 6px;
             overflow-x: auto;
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
@@ -489,59 +495,59 @@
         }
 
         .games-row-scroll .game-box {
-            flex: 0 0 calc((100% - 10px) / 2);
-            min-width: calc((100% - 10px) / 2);
+            flex: 0 0 calc((100% - 16px) / 3);
+            min-width: calc((100% - 16px) / 3);
         }
 
-        /* 2-Column Grid for More Games */
+        /* 3-Column Grid for More Games - Games size reduced */
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
         }
 
         .game-box {
             background: var(--bg-card);
             border: 1px solid var(--border-warm);
-            border-radius: 11px;
-            padding: 6px;
+            border-radius: 9px;
+            padding: 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             cursor: pointer;
             text-align: center;
         }
 
         .game-img-frame {
             width: 100%;
-            min-height: 138px;
-            border-radius: 8px;
+            min-height: 78px;
+            border-radius: 6px;
             background: #120b07;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 3px;
+            padding: 2px;
         }
 
         .grid-2 .game-img-frame {
-            min-height: 152px;
+            min-height: 82px;
         }
 
         .game-img-frame img {
             width: 100%;
             height: auto;
-            max-height: 190px;
+            max-height: 92px;
             object-fit: contain;
             display: block;
         }
 
         .game-label {
-            font-size: 12px;
-            font-weight: 800;
+            font-size: 9.5px;
+            font-weight: 700;
             color: #fff;
-            line-height: 1.2;
+            line-height: 1.15;
             word-break: break-word;
         }
 
@@ -804,6 +810,23 @@
             cursor: pointer;
         }
 
+        /* Phone number display size increased */
+        #profNameText,
+        #profPhoneText,
+        #depUserTitle,
+        #depUserPhone {
+            font-size: 18px !important;
+            font-weight: 900 !important;
+            color: #ffffff !important;
+        }
+
+        /* Home button size increased */
+        .dep-circle-btn i.fa-house,
+        .mini-sq-btn i.fa-house {
+            font-size: 19px;
+        }
+
+        /* BALANCE and CREDIT size increased */
         .bal-credit-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -820,6 +843,18 @@
             gap: 6px;
         }
 
+        .bal-label-text {
+            font-size: 13px !important;
+            font-weight: 900 !important;
+            letter-spacing: 0.4px;
+        }
+
+        .bal-amount-text {
+            font-size: 18px !important;
+            font-weight: 900 !important;
+        }
+
+        /* DAILY STREAK MON..SUN and 7..13 size increased */
         .streak-week-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -830,14 +865,20 @@
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
             border-radius: 9px;
-            padding: 6px 2px;
+            padding: 7px 2px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 4px;
-            font-size: 10px;
-            font-weight: 800;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .day-col .streak-day-name,
+        .day-col .streak-day-num {
+            font-size: 13px;
+            font-weight: 900;
         }
 
         .day-col.active-day {
@@ -845,6 +886,7 @@
             background: rgba(255, 112, 67, 0.22);
         }
 
+        /* Daily Cashback timer size increased */
         .timer-3box {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -855,19 +897,21 @@
             background: #140d09;
             border: 1px solid var(--border-warm);
             border-radius: 10px;
-            padding: 10px 6px;
+            padding: 11px 6px;
             text-align: center;
-            font-size: 16px;
+            font-size: 20px;
             font-weight: 900;
             color: #fff;
         }
 
         .time-unit-box span {
-            font-size: 11px;
+            font-size: 14px;
+            font-weight: 900;
             color: var(--text-sub);
-            margin-left: 2px;
+            margin-left: 3px;
         }
 
+        /* Leaderboard / Affiliate / More size increased */
         .three-action-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -878,17 +922,22 @@
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
             border-radius: 10px;
-            padding: 10px 6px;
+            padding: 11px 6px;
             color: #fff;
-            font-size: 11.5px;
-            font-weight: 800;
+            font-size: 14px;
+            font-weight: 900;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
 
+        .tile-action-btn i {
+            font-size: 17px;
+        }
+
+        /* GAME and WALLET size increased */
         .two-tx-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -899,10 +948,10 @@
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
             border-radius: 10px;
-            padding: 10px;
+            padding: 11px;
             color: #fff;
-            font-size: 11.5px;
-            font-weight: 800;
+            font-size: 15px;
+            font-weight: 900;
             cursor: pointer;
             text-align: left;
         }
@@ -1005,7 +1054,7 @@
             cursor: pointer;
         }
 
-        /* Bottom Nav */
+        /* Bottom Nav - Standings, Invite, Deposit, Home, Profile size increased */
         .bottom-bar {
             position: fixed;
             bottom: 0;
@@ -1017,7 +1066,7 @@
             border-top: 1px solid var(--border-warm);
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            padding: 6px 4px 10px;
+            padding: 7px 4px 11px;
             z-index: 140;
         }
 
@@ -1028,10 +1077,14 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
-            font-size: 10px;
-            font-weight: 800;
+            gap: 4px;
+            font-size: 12.5px;
+            font-weight: 900;
             cursor: pointer;
+        }
+
+        .b-tab i {
+            font-size: 16px;
         }
 
         .b-tab.active {
@@ -1042,8 +1095,10 @@
             background: linear-gradient(135deg, #ff7043, #d84315);
             color: #fff;
             border-radius: 12px;
-            padding: 6px 2px;
+            padding: 7px 2px;
             margin-top: -6px;
+            font-size: 13px;
+            font-weight: 900;
         }
 
         /* Shamo Sheet */
@@ -1381,8 +1436,8 @@
                 <div style="display:flex;align-items:center;gap:9px;">
                     <div class="avatar-sq" id="depAvatarLetter">K</div>
                     <div>
-                        <div style="font-size:13.5px;font-weight:900;" id="depUserTitle">ቅጠል ቢት</div>
-                        <div style="font-size:11px;color:var(--text-sub);" id="depUserPhone"></div>
+                        <div id="depUserTitle">ቅጠል ቢት</div>
+                        <div id="depUserPhone"></div>
                     </div>
                 </div>
                 <div class="dep-nav-pills">
@@ -1393,12 +1448,12 @@
 
             <div class="bal-credit-grid">
                 <div class="bal-box">
-                    <span style="font-size:10px;color:var(--text-sub);font-weight:800;"><i class="fa-solid fa-wallet" style="color:#ff7043;margin-right:4px;"></i>BALANCE</span>
-                    <strong style="font-size:15px;" id="depBalVal">0.00 ETB</strong>
+                    <span class="bal-label-text" style="color:var(--text-sub);"><i class="fa-solid fa-wallet" style="color:#ff7043;margin-right:4px;"></i>BALANCE</span>
+                    <strong class="bal-amount-text" id="depBalVal">0.00 ETB</strong>
                 </div>
                 <div class="bal-box">
-                    <span style="font-size:10px;color:var(--text-sub);font-weight:800;"><i class="fa-solid fa-gift" style="color:#ffb300;margin-right:4px;"></i>CREDIT</span>
-                    <strong style="font-size:15px;" id="depCredVal">0.00 ETB</strong>
+                    <span class="bal-label-text" style="color:var(--text-sub);"><i class="fa-solid fa-gift" style="color:#ffb300;margin-right:4px;"></i>CREDIT</span>
+                    <strong class="bal-amount-text" id="depCredVal">0.00 ETB</strong>
                 </div>
             </div>
 
@@ -1487,8 +1542,8 @@
                     <div style="display:flex;align-items:center;gap:10px;">
                         <div class="avatar-sq" id="profAvatarLetter">G</div>
                         <div>
-                            <div style="font-size:15px;font-weight:900;" id="profNameText">Guest</div>
-                            <div style="font-size:11.5px;color:var(--text-sub);" id="profPhoneText"></div>
+                            <div id="profNameText">Guest</div>
+                            <div id="profPhoneText"></div>
                         </div>
                     </div>
                     <div style="display:flex;gap:6px;">
@@ -1504,13 +1559,13 @@
 
                 <div class="bal-credit-grid">
                     <div class="bal-box">
-                        <span style="font-size:10px;color:var(--text-sub);font-weight:800;">BALANCE</span>
-                        <strong style="font-size:16px;" id="profBalText">0.00 ETB</strong>
+                        <span class="bal-label-text" style="color:var(--text-sub);">BALANCE</span>
+                        <strong class="bal-amount-text" id="profBalText">0.00 ETB</strong>
                         <button type="button" class="btn-sec-full" style="padding:7px;font-size:11.5px;" onclick="goPage('withdraw')">↑ Withdraw</button>
                     </div>
                     <div class="bal-box">
-                        <span style="font-size:10px;color:var(--text-sub);font-weight:800;">CREDIT</span>
-                        <strong style="font-size:16px;" id="profCredText">0.00 ETB</strong>
+                        <span class="bal-label-text" style="color:var(--text-sub);">CREDIT</span>
+                        <strong class="bal-amount-text" id="profCredText">0.00 ETB</strong>
                         <button type="button" class="btn-primary-full" style="padding:7px;font-size:11.5px;" onclick="goPage('deposit')">↓ Deposit</button>
                     </div>
                 </div>
@@ -2082,9 +2137,9 @@
                 const col = document.createElement("div");
                 col.className = idx === appState.activeStreakIndex ? "day-col active-day" : "day-col";
                 col.innerHTML = `
-                    <span>${d.day}</span>
-                    <i class="fa-solid fa-fire" style="color:${idx === appState.activeStreakIndex ? '#ff5722' : '#7d6b60'};font-size:13px;"></i>
-                    <span>${d.date}</span>
+                    <span class="streak-day-name">${d.day}</span>
+                    <i class="fa-solid fa-fire" style="color:${idx === appState.activeStreakIndex ? '#ff5722' : '#7d6b60'};font-size:15px;"></i>
+                    <span class="streak-day-num">${d.date}</span>
                 `;
                 col.onclick = () => {
                     appState.activeStreakIndex = idx;
