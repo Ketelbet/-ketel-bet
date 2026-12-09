@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ቅጠል ቢት • Plinko X</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-outer: #05060b;
+            --plinko-deep: #14123b;
+            --plinko-mid: #1f1b54;
+            --panel-violet: #262163;
+            --neon-pink: #ec4899;
+            --neon-cyan: #38bdf8;
+            --neon-purple: #8b5cf6;
+            --gold: #f5b82e;
+            --danger: #e53935;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-outer);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .plx-shell {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: var(--plinko-deep);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 44px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Top Mini Header */
+        .mini-header {
+            background: #060708;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 40;
+        }
+
+        .back-pill {
+            background: #1b1d1e;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .avatar-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #1c2024;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bal-pill {
+            background: #15181b;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 4px 10px 4px 6px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .br-badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #1976d2;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dep-pill-btn {
+            background: #f5b82e;
+            color: #111;
+            border: none;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast-alert {
+            position: fixed;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 396px;
+            background: var(--danger);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 120;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+        }
+
+        .toast-alert.win {
+            background: #0f7644;
+            border: 1px solid #4ade80;
+        }
+
+        .toast-alert.hidden {
+            display: none;
+        }
+
+        /* Provider & Clock Sub-Bar */
+        .provider-clock-bar {
+            background: #0f0e26;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            color: #e2e8f0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+        }
+
+        /* Main Plinko Board Area */
+        .plinko-board-stage {
+            position: relative;
+            background: linear-gradient(180deg, #1b1749 0%, #141136 58%, #0e1733 100%);
+            padding: 8px 8px 12px;
+            overflow: hidden;
+        }
+
+        /* Spinning Background Elements (Bubbles, Orbs & Kelp Silhouettes) */
+        .bg-spin-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .spin-ring-decor {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(125, 211, 252, 0.22);
+            animation: bgSlowSpin 18s linear infinite;
+        }
+
+        @keyframes bgSlowSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .plx-top-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 15;
+        }
+
+        .plinko-x-logo {
+            font-size: 22px;
+            font-weight: 950;
+            color: #f472b6;
+            text-shadow: 0 0 12px rgba(244, 114, 182, 0.5);
+            letter-spacing: 0.4px;
+        }
+
+        .plinko-x-logo span.x-mark {
+            color: #fb7185;
+            font-size: 25px;
+        }
+
+        /* Top Spinning Ball Hopper Circle */
+        .top-hopper-ring {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            border: 3px solid #38bdf8;
+            background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.28), rgba(15, 23, 42, 0.85));
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hopper-spinner-disc {
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            will-change: transform;
+        }
+
+        .hopper-ball-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+        }
+
+        .online-pill-right {
+            background: rgba(30, 27, 75, 0.78);
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #c4b5fd;
+        }
+
+        /* Left Multiplier Ladder (10x / 5x / 1X) */
+        .left-ladder-col {
+            position: absolute;
+            left: 10px;
+            top: 94px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 15;
+        }
+
+        .ladder-tube {
+            width: 10px;
+            height: 132px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            padding: 6px 0;
+        }
+
+        .ladder-orb {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .ladder-x-tag {
+            font-size: 11.5px;
+            font-weight: 900;
+            color: #e2e8f0;
+        }
+
+        /* Canvas for Pegs, Spinning BG Orbs & Falling Balls */
+        .plinko-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 295px;
+            z-index: 10;
+        }
+
+        #plinkoCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Bottom Multiplier Buckets Row */
+        .buckets-row-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(13, 1fr);
+            gap: 2px;
+            margin-top: 2px;
+            z-index: 15;
+        }
+
+        .bucket-cell {
+            border-radius: 4px;
+            padding: 4px 1px;
+            text-align: center;
+            font-size: 8.5px;
+            font-weight: 950;
+            color: #ffffff;
+            line-height: 1.1;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+        }
+
+        .bucket-cell.b-high { background: #1d4ed8; }
+        .bucket-cell.b-mid  { background: #7e22ce; }
+        .bucket-cell.b-low  { background: #db2777; }
+        .bucket-cell.b-min  { background: #e11d48; }
+
+        .bucket-cell.hit-flash {
+            transform: scale(1.14);
+            outline: 2px solid #fde047;
+        }
+
+        /* B+ Badge & Control Console */
+        .console-deck-wrap {
+            background: linear-gradient(180deg, #1b1749 0%, #241f5c 100%);
+            padding: 6px 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .b-plus-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: -4px;
+        }
+
+        .b-plus-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #312e81;
+            border: 1.5px solid #818cf8;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 950;
+            cursor: pointer;
+        }
+
+        .main-control-pod {
+            background: rgba(35, 30, 88, 0.85);
+            border: 1.5px solid rgba(139, 92, 246, 0.45);
+            border-radius: 18px;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 74px 1fr 94px;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Left Version Column (LOW / MEDIUM / HIGH) */
+        .version-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .ver-item-btn {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 9.5px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .ver-ring-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid #94a3b8;
+            display: inline-block;
+        }
+
+        .ver-item-btn.selected {
+            color: #ffffff;
+        }
+
+        .ver-item-btn.selected .ver-ring-dot {
+            border-color: #f472b6;
+            background: radial-gradient(circle, #f472b6 45%, transparent 50%);
+            box-shadow: 0 0 8px #f472b6;
+        }
+
+        /* Center HOLD & DROP + - 2.00 + */
+        .center-drop-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hold-drop-ring-btn {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 45%, #1e1b4b 56%, transparent 57%),
+                        conic-gradient(#38bdf8, #ec4899, #8b5cf6, #38bdf8);
+            padding: 6px;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+
+        .hold-drop-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1b1749;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
+            font-weight: 950;
+            line-height: 1.15;
+            letter-spacing: 0.4px;
+        }
+
+        .stepper-bar-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .plx-step-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #1e1b4b;
+            border: 1.5px solid #6366f1;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .plx-bet-center-box {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 950;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        /* Right Amount Chips (1, 5, 10, 25) */
+        .amount-chips-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .amt-chip-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #1e1b4b;
+            border: 2px solid #818cf8;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 950;
+            cursor: pointer;
+        }
+
+        .amt-chip-btn.active-chip {
+            border-color: #f472b6;
+            background: #4c1d95;
+        }
+
+        /* Total Bet Strip */
+        .total-bet-pill-bar {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: 999px;
+            padding: 6px 12px;
+            text-align: center;
+            font-size: 10.5px;
+            font-weight: 900;
+            color: #e2e8f0;
+            letter-spacing: 0.4px;
+        }
+
+        /* Bottom BALANCE & WIN Bar */
+        .bottom-bal-win-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .bw-box {
+            background: #1e1b4b;
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: 10px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+
+        .bw-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            color: #94a3b8;
+        }
+
+        .bw-val {
+            font-size: 13.5px;
+            font-weight: 950;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="plx-shell">
+        <!-- Top System Bar -->
+        <div class="mini-header">
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="back-pill" onclick="window.location.href='../index.html'">
+                    <i class="fa-solid fa-chevron-left"></i> Back
+                </button>
+                <div class="avatar-circle" id="headerAvatar">L</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:6px;">
+                <div class="bal-pill">
+                    <span class="br-badge">Br</span>
+                    <span id="topBarBal">0.75</span>
+                    <i class="fa-regular fa-eye" style="font-size:11px;color:#aaa;"></i>
+                </div>
+                <button type="button" class="dep-pill-btn" onclick="window.location.href='../index.html#deposit'">Deposit</button>
+            </div>
+        </div>
+
+        <!-- Toast Alert -->
+        <div class="toast-alert hidden" id="toastAlert">
+            <span id="toastMsg">Insufficient balance</span>
+            <button type="button" onclick="hideToast()" style="background:none;border:none;color:#fff;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+
+        <!-- Provider & Live Clock Bar -->
+        <div class="provider-clock-bar">
+            <span style="color:#f87171;font-weight:950;"><i class="fa-solid fa-fire"></i> SMARTSOFT GAMING</span>
+            <span id="liveClockText">06 : 58 : 28</span>
+        </div>
+
+        <!-- Plinko Board Stage -->
+        <div class="plinko-board-stage">
+            <!-- Spinning Background Rings -->
+            <div class="bg-spin-layer">
+                <div class="spin-ring-decor" style="width:210px;height:210px;left:-45px;top:95px;"></div>
+                <div class="spin-ring-decor" style="width:170px;height:170px;right:-35px;top:145px;animation-direction:reverse;"></div>
+            </div>
+
+            <div class="plx-top-row">
+                <div class="plinko-x-logo">plinko<span class="x-mark">x</span></div>
+
+                <!-- Spinning Top Ball Hopper -->
+                <div class="top-hopper-ring">
+                    <div class="hopper-spinner-disc" id="hopperSpinnerDisc">
+                        <div class="hopper-ball-dot" style="background:#38bdf8;transform:translate(-18px,-12px);"></div>
+                        <div class="hopper-ball-dot" style="background:#f472b6;transform:translate(14px,-10px);"></div>
+                        <div class="hopper-ball-dot" style="background:#facc15;transform:translate(6px,14px);"></div>
+                        <div class="hopper-ball-dot" style="background:#4ade80;transform:translate(-14px,12px);"></div>
+                    </div>
+                </div>
+
+                <div class="online-pill-right">
+                    <span style="color:#4ade80;">•</span> Online: <span id="onlineCount">225</span>
+                </div>
+            </div>
+
+            <!-- Left Multiplier Ladder -->
+            <div class="left-ladder-col">
+                <span class="ladder-x-tag" style="color:#38bdf8;">10x</span>
+                <div class="ladder-tube">
+                    <span class="ladder-orb" style="background:#38bdf8;"></span>
+                    <span class="ladder-orb" style="background:#facc15;"></span>
+                    <span class="ladder-orb" style="background:#f472b6;"></span>
+                </div>
+                <span class="ladder-x-tag" style="color:#facc15;">5x</span>
+                <span class="ladder-x-tag" style="color:#f472b6;">1X</span>
+            </div>
+
+            <!-- Canvas with Spinning BG Orbs, Pegs & Falling Plinko Balls -->
+            <div class="plinko-canvas-wrap">
+                <canvas id="plinkoCanvas" width="386" height="295"></canvas>
+            </div>
+
+            <!-- 13 Multiplier Buckets -->
+            <div class="buckets-row-grid" id="bucketsRowGrid"></div>
+        </div>
+
+        <!-- Bottom Console Deck -->
+        <div class="console-deck-wrap">
+            <div class="b-plus-row">
+                <button type="button" class="b-plus-circle" onclick="dropPlinkoBall(true)" title="Bonus Drop">B+</button>
+            </div>
+
+            <div class="main-control-pod">
+                <!-- Version Selector -->
+                <div class="version-col">
+                    <button type="button" class="ver-item-btn" id="ver-LOW" onclick="selectVersion('LOW')">
+                        <span class="ver-ring-dot"></span> LOW
+                    </button>
+                    <button type="button" class="ver-item-btn" id="ver-MEDIUM" onclick="selectVersion('MEDIUM')">
+                        <span class="ver-ring-dot"></span> MEDIUM
+                    </button>
+                    <button type="button" class="ver-item-btn selected" id="ver-HIGH" onclick="selectVersion('HIGH')">
+                        <span class="ver-ring-dot"></span> HIGH
+                    </button>
+                </div>
+
+                <!-- Center HOLD & DROP + Stepper -->
+                <div class="center-drop-col">
+                    <button
+                        type="button"
+                        class="hold-drop-ring-btn"
+                        id="holdDropBtn"
+                        onpointerdown="startHoldDrop()"
+                        onpointerup="stopHoldDrop()"
+                        onpointerleave="stopHoldDrop()"
+                    >
+                        <div class="hold-drop-inner">
+                            <span>HOLD</span>
+                            <span style="color:#38bdf8;font-size:10px;">&amp;</span>
+                            <span>DROP</span>
+                        </div>
+                    </button>
+
+                    <div class="stepper-bar-line">
+                        <button type="button" class="plx-step-btn" onclick="stepAmount(-1)">-</button>
+                        <div class="plx-bet-center-box">
+                            <div id="centerBetVal">2.00</div>
+                            <div style="font-size:9px;color:#94a3b8;">ETB</div>
+                        </div>
+                        <button type="button" class="plx-step-btn" onclick="stepAmount(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Quick Amount Chips -->
+                <div class="amount-chips-col">
+                    <div style="font-size:10px;font-weight:800;color:#cbd5e1;">Amount</div>
+                    <button type="button" class="amt-chip-btn" onclick="setExactAmount(1)">1</button>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" class="amt-chip-btn" onclick="setExactAmount(5)">5</button>
+                        <button type="button" class="amt-chip-btn" onclick="setExactAmount(10)">10</button>
+                    </div>
+                    <button type="button" class="amt-chip-btn active-chip" onclick="setExactAmount(25)">25</button>
+                </div>
+            </div>
+
+            <div class="total-bet-pill-bar" id="totalBetPillBar">
+                TOTAL BET 2.00 ETB X 1 = 2.00 ETB
+            </div>
+
+            <div class="bottom-bal-win-row">
+                <div class="bw-box">
+                    <div class="bw-lbl">BALANCE</div>
+                    <div class="bw-val" id="bottomBalVal">0.75 ETB</div>
+                </div>
+                <div class="bw-box">
+                    <div class="bw-lbl">WIN</div>
+                    <div class="bw-val" id="bottomWinVal">0 ETB</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const VERSION_BUCKETS = {
+            LOW:    [5.6, 2.1, 1.4, 1.1, 1.0, 0.7, 0.5, 0.7, 1.0, 1.1, 1.4, 2.1, 5.6],
+            MEDIUM: [25,  10,  4,   2,   1.2, 0.5, 0.2, 0.5, 1.2, 2,   4,   10,  25],
+            HIGH:   [1000,100, 20,  10,  4,   2,   0.2, 0.2, 0.2, 0.2, 0.2, 2,   4]
+        };
+
+        let selectedVersion = "HIGH";
+        let betAmount = 2.00;
+        let lastWin = 0;
+        let holdDropTimer = null;
+        let hopperAngle = 0;
+        let toastTimer = null;
+
+        let appState = JSON.parse(localStorage.getItem("ketel_bit_full_state")) || {
+            loggedIn: false,
+            phone: "",
+            balance: 0.75,
+            credit: 0,
+            activeStreakIndex: 0,
+            registeredUsers: []
+        };
+
+        // Canvas setup for spinning background orbs, pyramid pegs & falling balls
+        const canvas = document.getElementById("plinkoCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const PEG_ROWS = 9;
+        const pegs = [];
+        function buildPegs() {
+            pegs.length = 0;
+            const startY = 26;
+            const rowGap = 28;
+            for (let r = 0; r < PEG_ROWS; r++) {
+                const count = r + 3;
+                const spacing = 26;
+                const rowWidth = (count - 1) * spacing;
+                const startX = (canvas.width - rowWidth) / 2;
+                for (let c = 0; c < count; c++) {
+                    pegs.push({
+                        x: startX + c * spacing,
+                        y: startY + r * rowGap,
+                        rad: 3.2
+                    });
+                }
+            }
+        }
+        buildPegs();
+
+        // Spinning background orbs inside the Plinko board
+        const bgOrbs = Array.from({ length: 14 }, (_, i) => ({
+            angle: (i / 14) * Math.PI * 2,
+            orbitR: 38 + (i % 5) * 26,
+            cx: canvas.width * (0.22 + (i % 3) * 0.28),
+            cy: 90 + (i % 4) * 50,
+            rad: 3 + (i % 4) * 2,
+            speed: (i % 2 === 0 ? 1 : -1) * (0.55 + (i % 3) * 0.25),
+            color: i % 3 === 0 ? "rgba(56,189,248,0.25)" : i % 3 === 1 ? "rgba(244,114,182,0.22)" : "rgba(139,92,246,0.24)"
+        }));
+
+        const activeBalls = [];
+
+        function getBucketClass(val) {
+            if (val >= 100) return "b-high";
+            if (val >= 10)  return "b-mid";
+            if (val >= 2)   return "b-low";
+            return "b-min";
+        }
+
+        function renderBuckets() {
+            const mults = VERSION_BUCKETS[selectedVersion];
+            const grid = document.getElementById("bucketsRowGrid");
+            grid.innerHTML = mults.map((m, idx) => `
+                <div class="bucket-cell ${getBucketClass(m)}" id="plxBucket-${idx}">
+                    ${m}<br>x
+                </div>
+            `).join("");
+        }
+
+        function saveState() {
+            localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
+            syncUI();
+        }
+
+        function syncUI() {
+            const bal = Number(appState.balance || 0);
+            document.getElementById("topBarBal").textContent = bal.toFixed(2);
+            document.getElementById("bottomBalVal").textContent = `${bal.toFixed(2)} ETB`;
+            document.getElementById("bottomWinVal").textContent = `${lastWin.toFixed(2)} ETB`;
+            document.getElementById("centerBetVal").textContent = betAmount.toFixed(2);
+            document.getElementById("totalBetPillBar").textContent =
+                `TOTAL BET ${betAmount.toFixed(2)} ETB X 1 = ${betAmount.toFixed(2)} ETB`;
+
+            const char = (appState.phone && appState.phone.trim())
+                ? appState.phone.trim().charAt(0).toUpperCase()
+                : "L";
+            document.getElementById("headerAvatar").textContent = char;
+
+            ["LOW", "MEDIUM", "HIGH"].forEach(v => {
+                document.getElementById(`ver-${v}`).classList.toggle("selected", selectedVersion === v);
+            });
+        }
+
+        function showToast(msg, isWin = false) {
+            const el = document.getElementById("toastAlert");
+            document.getElementById("toastMsg").textContent = msg;
+            el.classList.toggle("win", isWin);
+            el.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+        }
+
+        function hideToast() {
+            document.getElementById("toastAlert").classList.add("hidden");
+        }
+
+        function selectVersion(ver) {
+            selectedVersion = ver;
+            renderBuckets();
+            syncUI();
+        }
+
+        function stepAmount(d) {
+            betAmount = Math.max(0.50, Number((betAmount + d).toFixed(2)));
+            syncUI();
+        }
+
+        function setExactAmount(val) {
+            betAmount = Number(val.toFixed(2));
+            syncUI();
+        }
+
+        function dropPlinkoBall(isBonus = false) {
+            const bal = Number(appState.balance || 0);
+            const stake = isBonus ? Number((betAmount * 2).toFixed(2)) : betAmount;
+
+            if (bal < stake || stake <= 0) {
+                stopHoldDrop();
+                showToast("Insufficient balance");
+                return;
+            }
+
+            appState.balance = Number((bal - stake).toFixed(2));
+            saveState();
+
+            activeBalls.push({
+                x: canvas.width / 2 + (Math.random() - 0.5) * 14,
+                y: 10,
+                vx: (Math.random() - 0.5) * 1.4,
+                vy: 1.5,
+                rad: 5.5,
+                stake,
+                color: isBonus ? "#facc15" : "#ec4899"
+            });
+        }
+
+        function startHoldDrop() {
+            dropPlinkoBall(false);
+            clearInterval(holdDropTimer);
+            holdDropTimer = setInterval(() => {
+                dropPlinkoBall(false);
+            }, 650);
+        }
+
+        function stopHoldDrop() {
+            clearInterval(holdDropTimer);
+        }
+
+        function settleBallInBucket(ball) {
+            const mults = VERSION_BUCKETS[selectedVersion];
+            const bucketWidth = canvas.width / mults.length;
+            const idx = Math.max(0, Math.min(mults.length - 1, Math.floor(ball.x / bucketWidth)));
+            const mult = mults[idx];
+
+            const bucketEl = document.getElementById(`plxBucket-${idx}`);
+            if (bucketEl) {
+                bucketEl.classList.add("hit-flash");
+                setTimeout(() => bucketEl.classList.remove("hit-flash"), 350);
+            }
+
+            const payout = Number((ball.stake * mult).toFixed(2));
+            lastWin = payout;
+            appState.balance = Number((Number(appState.balance || 0) + payout).toFixed(2));
+            saveState();
+
+            if (payout >= ball.stake) {
+                showToast(`Landed ${mult}x • Won ${payout.toFixed(2)} ETB`, true);
+            }
+        }
+
+        // Main animation loop: spinning background elements, top hopper, pegs & balls
+        let lastFrameTs = null;
+        function plinkoFrameLoop(now) {
+            if (lastFrameTs === null) lastFrameTs = now;
+            const dt = Math.min(0.05, (now - lastFrameTs) / 1000);
+            lastFrameTs = now;
+
+            // Spin top hopper disc
+            hopperAngle = (hopperAngle + 140 * dt) % 360;
+            const hopperDisc = document.getElementById("hopperSpinnerDisc");
+            if (hopperDisc) {
+                hopperDisc.style.transform = `rotate(${hopperAngle.toFixed(1)}deg)`;
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. Draw spinning background orbs
+            bgOrbs.forEach(orb => {
+                orb.angle += orb.speed * dt;
+                const ox = orb.cx + Math.cos(orb.angle) * orb.orbitR;
+                const oy = orb.cy + Math.sin(orb.angle) * orb.orbitR;
+                ctx.beginPath();
+                ctx.arc(ox, oy, orb.rad, 0, Math.PI * 2);
+                ctx.fillStyle = orb.color;
+                ctx.fill();
+            });
+
+            // 2. Draw pyramid pegs
+            pegs.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.rad, 0, Math.PI * 2);
+                ctx.fillStyle = "#818cf8";
+                ctx.fill();
+            });
+
+            // 3. Update & draw falling Plinko balls
+            for (let i = activeBalls.length - 1; i >= 0; i--) {
+                const b = activeBalls[i];
+                b.vy += 0.24;
+                b.x += b.vx;
+                b.y += b.vy;
+
+                // Keep inside horizontal walls
+                if (b.x < b.rad + 6) { b.x = b.rad + 6; b.vx = Math.abs(b.vx) * 0.7; }
+                if (b.x > canvas.width - b.rad - 6) { b.x = canvas.width - b.rad - 6; b.vx = -Math.abs(b.vx) * 0.7; }
+
+                // Peg bounce physics
+                for (let j = 0; j < pegs.length; j++) {
+                    const p = pegs[j];
+                    const dx = b.x - p.x;
+                    const dy = b.y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    const minDist = b.rad + p.rad;
+                    if (dist < minDist && dist > 0.001) {
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        b.x = p.x + nx * minDist;
+                        b.y = p.y + ny * minDist;
+                        const bounce = 0.68;
+                        b.vx = (b.vx + nx * 2.2 + (Math.random() - 0.5) * 1.4) * bounce;
+                        b.vy = Math.abs(b.vy) * -0.45 + 1.4;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.rad, 0, Math.PI * 2);
+                ctx.fillStyle = b.color;
+                ctx.fill();
+
+                if (b.y >= canvas.height - b.rad - 2) {
+                    settleBallInBucket(b);
+                    activeBalls.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(plinkoFrameLoop);
+        }
+
+        // Live clock tick
+        setInterval(() => {
+            const d = new Date();
+            const hh = String(d.getHours()).padStart(2, "0");
+            const mm = String(d.getMinutes()).padStart(2, "0");
+            const ss = String(d.getSeconds()).padStart(2, "0");
+            document.getElementById("liveClockText").textContent = `${hh} : ${mm} : ${ss}`;
+        }, 1000);
+
+        renderBuckets();
+        syncUI();
+        requestAnimationFrame(plinkoFrameLoop);
+    </script>
+</body>
+</html>
+```[cite: 14]
+
+<FollowUp label="Would you like the background orbs and rings to spin faster or add more falling balls when holding HOLD & DROP?" query="Make the background spinning elements faster and drop balls quicker on HOLD & DROP in Plinko X."/>
