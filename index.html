@@ -1017,22 +1017,6 @@
             color: #ffb74d;
         }
 
-        .tourn-play-box {
-            background: #140d09;
-            border: 1px solid var(--border-warm);
-            border-radius: 12px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .tourn-play-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
         .standings-scroll-box {
             max-height: 410px;
             overflow-y: auto;
@@ -1442,17 +1426,6 @@
                     <div class="time-unit-box" id="tournH">16<span>H</span></div>
                     <div class="time-unit-box" id="tournM">14<span>M</span></div>
                     <div class="time-unit-box" id="tournS">29<span>S</span></div>
-                </div>
-
-                <div class="tourn-play-box">
-                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
-                        <span>Your Points: <strong style="color:#00e676;" id="yourTournPtsText">0</strong></span>
-                        <span style="color:#ffb74d;" id="yourTournRankText">Unranked</span>
-                    </div>
-                    <div class="tourn-play-row">
-                        <input type="number" class="input-ctrl" id="tournPlayAmtInput" placeholder="ETB played (e.g. 100 or 10000 or 74800)" min="1" style="padding:8px 10px;font-size:12.5px;">
-                        <button type="button" class="btn-primary-full" style="width:auto;padding:8px 12px;font-size:12px;white-space:nowrap;" onclick="addTournamentPlayPoints()">+ Add Play</button>
-                    </div>
                 </div>
 
                 <div class="three-action-row">
@@ -2398,21 +2371,6 @@
             return "1,000 ETB";
         }
 
-        function addTournamentPlayPoints() {
-            const amt = parseFloat(document.getElementById("tournPlayAmtInput").value);
-            if (isNaN(amt) || amt <= 0) {
-                showToast("Error: Enter a valid ETB amount (e.g. 100 or 10000)");
-                return;
-            }
-            const earnedPts = Math.round(amt);
-            appState.yourTournamentPts = Number(appState.yourTournamentPts || 0) + earnedPts;
-            appState.gameRounds = Number(appState.gameRounds || 0) + 1;
-            document.getElementById("tournPlayAmtInput").value = "";
-            saveAppState();
-            renderStandingsBoard(currentStandingsTab);
-            showToast(`+${earnedPts.toLocaleString()} pts added (${earnedPts} ETB = ${earnedPts} pts)`, true);
-        }
-
         function switchTournamentTab(tabName) {
             currentStandingsTab = tabName;
             document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +160 pts / 18m • Top 100`;
@@ -2421,20 +2379,6 @@
 
         function renderStandingsBoard(tabName) {
             const ranked = buildSortedTournamentPlayers(tabName);
-            const youEntry = ranked.find(p => p.isYou);
-
-            const yourPtsEl = document.getElementById("yourTournPtsText");
-            const yourRankEl = document.getElementById("yourTournRankText");
-            if (yourPtsEl) yourPtsEl.textContent = Number(appState.yourTournamentPts || 0).toLocaleString();
-            if (yourRankEl) {
-                if (youEntry) {
-                    yourRankEl.textContent = `Rank #${youEntry.rank} (${getPrizeForRank(youEntry.rank)})`;
-                } else if (Number(appState.yourTournamentPts || 0) > 0) {
-                    yourRankEl.textContent = "Outside Top 100";
-                } else {
-                    yourRankEl.textContent = "0 pts • Play to rank";
-                }
-            }
 
             const podiumBox = document.getElementById("podium3Box");
             if (podiumBox) {
@@ -2672,3 +2616,4 @@
     </script>
 </body>
 </html>
+```[cite: 4]
