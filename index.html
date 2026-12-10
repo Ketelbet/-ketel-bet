@@ -1556,7 +1556,7 @@
                     <div class="step-num-circle">2</div>
                     <div style="flex:1;">
                         <div style="font-size:13px;font-weight:900;">Paste the confirmation SMS</div>
-                        <div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">Must contain Transaction ID and receiver 0997791266. Each SMS & Transaction ID works once only.</div>
+                        <div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">Must contain Transaction ID and receiver 0997791266 (or 2519****1266). Each SMS & Transaction ID works once only.</div>
                         <div style="font-size:11px;color:#ffb74d;margin-top:4px;">Example: <strong>Paid 5000.00 ETB to 0997791266. Transaction ID: CE535PPHGP</strong></div>
                         <textarea class="sms-textarea" id="confirmSmsInput" placeholder="Paste full confirmation SMS with Transaction ID & 0997791266"></textarea>
                     </div>
@@ -1883,6 +1883,30 @@
             };
         }
 
+        function syncGlobalGameBalances(bal) {
+            const val = Number(bal || 0).toFixed(2);
+            const numVal = Number(val);
+            try {
+                localStorage.setItem("balance", val);
+                localStorage.setItem("userBalance", val);
+                localStorage.setItem("walletBalance", val);
+                localStorage.setItem("ketel_balance", val);
+                localStorage.setItem("aviator_balance", val);
+                localStorage.setItem("game_balance", val);
+                ALL_41_GAMES.forEach(g => {
+                    localStorage.setItem("balance_" + g.folder, val);
+                });
+            } catch (e) {}
+            window.KETEL_BIT_BALANCE = numVal;
+            document.querySelectorAll("iframe").forEach(frame => {
+                try {
+                    if (frame.contentWindow && typeof frame.contentWindow.postMessage === "function") {
+                        frame.contentWindow.postMessage({ type: "KETEL_BIT_BALANCE_UPDATE", balance: numVal }, "*");
+                    }
+                } catch (e) {}
+            });
+        }
+
         /* Game Balance & Tournament Points Helper (1 ETB = 1 Point) */
         window.KetelBitWallet = {
             getBalance: function () {
@@ -1925,7 +1949,11 @@
         window.addEventListener("message", function (event) {
             const data = event && event.data;
             if (!data || typeof data !== "object") return;
-            if (data.type === "KETEL_BIT_PLAY" && Number(data.amount) > 0) {
+            if (data.type === "KETEL_BIT_GET_BALANCE" || data.type === "GET_BALANCE") {
+                if (event.source && typeof event.source.postMessage === "function") {
+                    event.source.postMessage({ type: "KETEL_BIT_BALANCE_UPDATE", balance: Number(appState.balance || 0) }, "*");
+                }
+            } else if (data.type === "KETEL_BIT_PLAY" && Number(data.amount) > 0) {
                 window.KetelBitWallet.recordPlay(Number(data.amount), data.game || "Game");
             } else if (data.type === "KETEL_BIT_WIN" && Number(data.amount) > 0) {
                 window.KetelBitWallet.addWin(Number(data.amount), data.game || "Game");
@@ -1934,6 +1962,18 @@
                 if (event.source && typeof event.source.postMessage === "function") {
                     event.source.postMessage({ type: "KETEL_BIT_BET_RESULT", ...res }, "*");
                 }
+            }
+        });
+
+        window.addEventListener("storage", function (e) {
+            if (e && e.key === "ketel_bit_full_state" && e.newValue) {
+                try {
+                    const updated = JSON.parse(e.newValue);
+                    if (updated && typeof updated === "object") {
+                        appState = updated;
+                        syncUI();
+                    }
+                } catch (err) {}
             }
         });
 
@@ -2006,6 +2046,7 @@
             if (invEl) {
                 invEl.textContent = INVITE_LINK;
             }
+            syncGlobalGameBalances(appState.balance);
         }
 
         function handleLogout() {
@@ -2285,7 +2326,9 @@
         }
 
         function openGameFolder(folderName) {
-            window.location.href = `./${folderName}/index.html`;
+            saveAppState();
+            const bal = Number(appState.balance || 0).toFixed(2);
+            window.location.href = `./${folderName}/index.html?balance=${encodeURIComponent(bal)}`;
         }
 
         function makeMainGameCard(game, idx) {
@@ -2537,6 +2580,17 @@
             resetDepositEntryView();
         }
 
+        function isMatchingAgentTelebirrPhone(rawPhoneToken) {
+            const cleaned = String(rawPhoneToken || "").replace(/\s+/g, "");
+            if (cleaned === "0997791266" || cleaned === "251997791266" || cleaned === "+251997791266") {
+                return true;
+            }
+            if (/^(?:\+?251|0)9[0-9*]{4}1266$/.test(cleaned) && cleaned.includes("*")) {
+                return true;
+            }
+            return false;
+        }
+
         function confirmDepositAuto() {
             const amt = parseFloat(document.getElementById("depAmtInput").value);
             const rawSms = document.getElementById("confirmSmsInput").value.trim();
@@ -2561,97 +2615,67 @@
                 return;
             }
 
-            if (!rawSms || rawSms.length < 5) {
-                rejectDeposit("Please paste the confirmation SMS or Transaction ID.");
+            if (!rawSms || rawSms.length < 10) {
+                rejectDeposit("Please paste the full confirmation SMS.");
                 return;
             }
 
-            // 1. Check if SMS mentions another receiver phone number (excluding user's own logged-in phone if shown as sender)
-            const normalizeEthPhone = (p) => {
-                const digits = p.replace(/\D/g, "");
-                if (digits.startsWith("2519") && digits.length === 12) return "0" + digits.slice(3);
-                if (digits.startsWith("09") && digits.length === 10) return digits;
-                return digits;
-            };
-
-            const phoneMatches = rawSms.match(/(?:\+?251|0)9[\d\s-]{8,11}/g) || [];
-            const detectedPhones = [...new Set(phoneMatches.map(normalizeEthPhone).filter(p => /^09\d{8}$/.test(p)))];
-            const loggedPhone = (appState.loggedIn && appState.phone) ? normalizeEthPhone(appState.phone) : "";
-
-            // Check explicit "to <phone>" or "ለ <phone>" target first
-            const recipientMatch = rawSms.match(/(?:to|ለ)\s*((?:\+?251|0)9[\d\s-]{8,11})/i);
-            if (recipientMatch && recipientMatch[1]) {
-                const targetPhone = normalizeEthPhone(recipientMatch[1]);
-                if (/^09\d{8}$/.test(targetPhone) && targetPhone !== AGENT_RECEIVER_PHONE) {
-                    rejectDeposit(`Deposit failed: Payment was sent to another number (${targetPhone}) instead of ${AGENT_RECEIVER_PHONE}.`);
-                    return;
-                }
-            }
-
-            if (detectedPhones.length > 0) {
-                const hasAgentPhone = detectedPhones.includes(AGENT_RECEIVER_PHONE);
-                const otherRecipientPhones = detectedPhones.filter(p => p !== AGENT_RECEIVER_PHONE && p !== loggedPhone);
-
-                if (otherRecipientPhones.length > 0) {
-                    rejectDeposit(`Deposit failed: Another phone number (${otherRecipientPhones[0]}) detected instead of ${AGENT_RECEIVER_PHONE}.`);
-                    return;
-                }
-                if (!hasAgentPhone) {
-                    rejectDeposit(`Deposit failed: SMS must be sent to ${AGENT_RECEIVER_PHONE}.`);
-                    return;
-                }
-            } else if (rawSms.length > 20) {
-                // Full SMS text pasted without any receiver phone number
-                rejectDeposit(`Deposit failed: Receiver phone number ${AGENT_RECEIVER_PHONE} not found in SMS.`);
+            const phoneMatches = rawSms.match(/(?:\+?251|0)9[0-9*]{8}/g) || [];
+            const hasAgentPhone = phoneMatches.some(p => isMatchingAgentTelebirrPhone(p));
+            if (!hasAgentPhone) {
+                rejectDeposit(`Deposit failed: SMS must be transferred to ${AGENT_RECEIVER_PHONE} (or 2519****1266).`);
                 return;
             }
 
-            // 2. Extract Transaction ID (supports labeled formats like "Transaction ID: XXX", "Ref: XXX", "Txn ID is XXX", or standalone/embedded IDs)
+            const foreignPhones = phoneMatches.filter(p => !isMatchingAgentTelebirrPhone(p));
+            if (foreignPhones.length > 0) {
+                rejectDeposit(`Deposit failed: Another phone number (${foreignPhones[0]}) detected instead of ${AGENT_RECEIVER_PHONE}.`);
+                return;
+            }
+
+            const transferredAmtMatch = rawSms.match(/(?:transferred|paid|sent)\s+(?:ETB\s*)?([0-9,]+(?:\.\d{1,2})?)\s*(?:ETB)?/i);
+            if (transferredAmtMatch && transferredAmtMatch[1]) {
+                const smsAmt = parseFloat(transferredAmtMatch[1].replace(/,/g, ""));
+                if (!isNaN(smsAmt) && Math.abs(smsAmt - amt) > 0.01) {
+                    rejectDeposit(`Deposit failed: SMS amount (${smsAmt.toFixed(2)} ETB) does not match entered deposit (${amt.toFixed(2)} ETB).`);
+                    return;
+                }
+            }
+
             let txId = "";
-            const labeledPatterns = [
-                /(?:transaction\s*(?:id|no|number|ref|reference|#)?|txn\s*(?:id|no|#)?|ref(?:erence)?\s*(?:no|number|id|#)?|የግብይት\s*(?:ቁጥር|መለያ))\s*(?:is|:|-|#)?\s*([A-Z0-9]{5,20})/i
-            ];
-            for (const pat of labeledPatterns) {
-                const m = rawSms.match(pat);
-                if (m && m[1] && !/^(?:id|no|number|is|to|etb|birr)$/i.test(m[1])) {
-                    txId = m[1].toUpperCase();
-                    break;
-                }
+            const txLabeledMatch = rawSms.match(/(?:transaction\s*(?:id|no|number|#)?\s*(?:is|:|\-)?\s*)([A-Z0-9]{6,16})/i);
+            const receiptUrlMatch = rawSms.match(/ethiotelecom\.et\/receipt\/([A-Z0-9]{6,16})/i);
+
+            if (txLabeledMatch && txLabeledMatch[1]) {
+                txId = txLabeledMatch[1].toUpperCase();
+            } else if (receiptUrlMatch && receiptUrlMatch[1]) {
+                txId = receiptUrlMatch[1].toUpperCase();
+            } else {
+                const tokens = rawSms.replace(/[^A-Za-z0-9]/g, " ").split(/\s+/);
+                const candidate = tokens.find(t =>
+                    t.length >= 6 &&
+                    t.length <= 15 &&
+                    /[A-Z]/i.test(t) &&
+                    /\d/.test(t) &&
+                    !/^09\d{8}$/.test(t) &&
+                    !/^2519\d{8}$/.test(t) &&
+                    !/^\d+(?:\.\d+)?ETB$/i.test(t)
+                );
+                if (candidate) txId = candidate.toUpperCase();
             }
 
             if (!txId) {
-                // Check if user pasted a standalone Transaction ID directly
-                const directClean = rawSms.replace(/[^A-Za-z0-9]/g, "");
-                if (/^[A-Z0-9]{6,20}$/i.test(rawSms.trim()) && !/^09\d{8}$/.test(directClean) && !/^2519\d{8}$/.test(directClean)) {
-                    txId = rawSms.trim().toUpperCase();
-                } else {
-                    const tokens = rawSms.replace(/[^A-Za-z0-9]/g, " ").split(/\s+/);
-                    const candidate = tokens.find(t =>
-                        t.length >= 6 &&
-                        t.length <= 20 &&
-                        (/[A-Z]/i.test(t) && /\d/.test(t) || /^[A-Z]{8,16}$/i.test(t)) &&
-                        !/^09\d{8}$/.test(t) &&
-                        !/^2519\d{8}$/.test(t) &&
-                        !/^\d+(?:\.\d+)?ETB$/i.test(t) &&
-                        !/^(?:TELEBIRR|TRANSACTION|CONFIRMED|SUCCESSFUL|RECEIVED|BALANCE|ACCOUNT|AMOUNT)$/i.test(t)
-                    );
-                    if (candidate) txId = candidate.toUpperCase();
-                }
-            }
-
-            if (!txId) {
-                rejectDeposit("Deposit failed: Valid Transaction ID not found.");
+                rejectDeposit("Deposit failed: Valid Transaction ID not found in SMS.");
                 return;
             }
 
-            // 3. Enforce strictly single-use per Transaction ID and per SMS across all accounts/phones
             const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
             if (appState.usedSmsList.includes(normalizedSms)) {
-                rejectDeposit("Deposit failed: This SMS has already been used and cannot be reused.");
+                rejectDeposit("Deposit failed: This SMS has already been used.");
                 return;
             }
             if (appState.usedTransactions.includes(txId)) {
-                rejectDeposit(`Deposit failed: Transaction ID ${txId} has already been used and cannot be reused.`);
+                rejectDeposit(`Deposit failed: Transaction ID ${txId} has already been used.`);
                 return;
             }
 
