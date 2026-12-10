@@ -1017,6 +1017,16 @@
             color: #ffb74d;
         }
 
+        .tourn-play-box {
+            background: #140d09;
+            border: 1px solid var(--border-warm);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
         .standings-scroll-box {
             max-height: 410px;
             overflow-y: auto;
@@ -1428,6 +1438,12 @@
                     <div class="time-unit-box" id="tournS">29<span>S</span></div>
                 </div>
 
+                <div class="tourn-play-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;">
+                        <span>Your Points: <strong style="color:#00e676;" id="yourTournPtsText">0</strong></span>
+                    </div>
+                </div>
+
                 <div class="three-action-row">
                     <button type="button" class="btn-primary-full" id="btnTabToday" style="padding:9px;font-size:12.5px;" onclick="switchTournamentTab('TODAY')">TODAY</button>
                     <button type="button" class="btn-sec-full" id="btnTabYesterday" style="padding:9px;font-size:12.5px;" onclick="switchTournamentTab('YESTERDAY')">YESTERDAY</button>
@@ -1831,7 +1847,9 @@
         if (!Array.isArray(appState.usedTransactions)) appState.usedTransactions = [];
         if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
         if (typeof appState.tournamentBonusPts !== "number") appState.tournamentBonusPts = 0;
-        if (typeof appState.yourTournamentPts !== "number") appState.yourTournamentPts = 0;
+        if (typeof appState.yourTournamentPts !== "number" || Number(appState.gameRounds || 0) <= 0) {
+            appState.yourTournamentPts = 0;
+        }
         if (typeof appState.lastTournamentTickMs !== "number" || appState.lastTournamentTickMs <= 0) {
             appState.lastTournamentTickMs = Date.now();
         }
@@ -1871,8 +1889,9 @@
                 return Number(appState.balance || 0);
             },
             recordPlay: function (etbAmount, gameTitle) {
-                const pts = Math.max(0, Math.round(Number(etbAmount || 0)));
-                if (pts <= 0) return { ok: false };
+                const played = Math.max(0, Number(etbAmount || 0));
+                if (played <= 0) return { ok: false };
+                const pts = Math.round(played);
                 appState.yourTournamentPts = Number(appState.yourTournamentPts || 0) + pts;
                 appState.gameRounds = Number(appState.gameRounds || 0) + 1;
                 saveAppState();
@@ -2312,6 +2331,13 @@
             });
         }
 
+        function getPlayedPoints() {
+            if (Number(appState.gameRounds || 0) <= 0) {
+                return 0;
+            }
+            return Math.max(0, Math.round(Number(appState.yourTournamentPts || 0)));
+        }
+
         function buildSortedTournamentPlayers(tabName) {
             const tabOffset = tabName === "YESTERDAY" ? -420 : tabName === "ARCHIVE" ? -840 : 0;
             const liveBonus = Number(appState.tournamentBonusPts || 0) + tabOffset;
@@ -2340,7 +2366,7 @@
                 });
             }
 
-            const youPts = Number(appState.yourTournamentPts || 0);
+            const youPts = getPlayedPoints();
             if (youPts > 0) {
                 const youLabel = (appState.loggedIn && appState.phone) ? `You (${appState.phone})` : "You";
                 players.push({
@@ -2379,6 +2405,10 @@
 
         function renderStandingsBoard(tabName) {
             const ranked = buildSortedTournamentPlayers(tabName);
+            const youPts = getPlayedPoints();
+
+            const yourPtsEl = document.getElementById("yourTournPtsText");
+            if (yourPtsEl) yourPtsEl.textContent = youPts.toLocaleString();
 
             const podiumBox = document.getElementById("podium3Box");
             if (podiumBox) {
@@ -2616,4 +2646,3 @@
     </script>
 </body>
 </html>
-```[cite: 4]
