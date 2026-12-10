@@ -989,15 +989,36 @@
             border-radius: 12px;
             padding: 12px 6px;
             text-align: center;
-            font-size: 13.5px;
+            font-size: 13px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
+        }
+
+        .podium-card.you-leader {
+            border-color: #00e676;
+            background: rgba(0, 230, 118, 0.12);
         }
 
         .podium-card strong:first-child {
             font-size: 16px;
             color: #ffb74d;
+        }
+
+        .tourn-play-box {
+            background: #140d09;
+            border: 1px solid var(--border-warm);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tourn-play-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
         }
 
         .standings-scroll-box {
@@ -1018,6 +1039,11 @@
             align-items: center;
             justify-content: space-between;
             font-size: 14px;
+        }
+
+        .rank-row.you-row {
+            border-color: #00e676;
+            background: rgba(0, 230, 118, 0.12);
         }
 
         .copy-line {
@@ -1394,16 +1420,28 @@
             </div>
         </section>
 
-        <!-- 6. STANDINGS / TOURNAMENT PAGE -->
+        <!-- 6. STANDINGS / TOURNAMENT PAGE (Dynamic Live Ranking: 1 ETB = 1 Pt, Top 100 Only) -->
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
                 <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
-                <div style="font-size:12.5px;color:var(--text-sub);" id="standingsTabLabel">TODAY • +160 pts every 18 mins • Ranks #4 to #100</div>
+                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +160 pts / 18m • Top 100</div>
 
                 <div class="timer-3box">
                     <div class="time-unit-box" id="tournH">16<span>H</span></div>
                     <div class="time-unit-box" id="tournM">14<span>M</span></div>
                     <div class="time-unit-box" id="tournS">29<span>S</span></div>
+                </div>
+
+                <!-- Live Play/Bet Points Box (1 ETB = 1 Point) -->
+                <div class="tourn-play-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
+                        <span>Your Points: <strong style="color:#00e676;" id="yourTournPtsText">0</strong></span>
+                        <span style="color:#ffb74d;" id="yourTournRankText">Unranked</span>
+                    </div>
+                    <div class="tourn-play-row">
+                        <input type="number" class="input-ctrl" id="tournPlayAmtInput" placeholder="ETB played (e.g. 100 or 10000 or 74800)" min="1" style="padding:8px 10px;font-size:12.5px;">
+                        <button type="button" class="btn-primary-full" style="width:auto;padding:8px 12px;font-size:12px;white-space:nowrap;" onclick="addTournamentPlayPoints()">+ Add Play</button>
+                    </div>
                 </div>
 
                 <div class="three-action-row">
@@ -1412,27 +1450,10 @@
                     <button type="button" class="btn-sec-full" id="btnTabArchive" style="padding:9px;font-size:12.5px;" onclick="switchTournamentTab('ARCHIVE')">ARCHIVE</button>
                 </div>
 
-                <div class="podium-3">
-                    <div class="podium-card">
-                        <strong>#1</strong>
-                        <span style="font-weight:800;">100@</span>
-                        <span style="color:#ffb300;font-weight:900;" id="podiumPts1">74,624</span>
-                        <span style="color:#00e676;font-weight:900;font-size:13px;">150,000 ETB</span>
-                    </div>
-                    <div class="podium-card">
-                        <strong>#2</strong>
-                        <span style="font-weight:800;">Nesant</span>
-                        <span style="color:#ffb300;font-weight:900;" id="podiumPts2">69,830</span>
-                        <span style="color:#00e676;font-weight:900;font-size:13px;">100,000 ETB</span>
-                    </div>
-                    <div class="podium-card">
-                        <strong>#3</strong>
-                        <span style="font-weight:800;">Nablis</span>
-                        <span style="color:#ffb300;font-weight:900;" id="podiumPts3">42,520</span>
-                        <span style="color:#00e676;font-weight:900;font-size:13px;">75,000 ETB</span>
-                    </div>
-                </div>
+                <!-- Dynamic Top 3 Podium -->
+                <div class="podium-3" id="podium3Box"></div>
 
+                <!-- Dynamic Ranks #4 to #100 (Players outside Top 100 are automatically dropped) -->
                 <div class="standings-scroll-box" id="standingsRowsList"></div>
             </div>
         </section>
@@ -1814,6 +1835,7 @@
             usedTransactions: [],
             usedSmsList: [],
             tournamentBonusPts: 0,
+            yourTournamentPts: 0,
             lastTournamentTickMs: Date.now()
         };
 
@@ -1821,6 +1843,7 @@
         if (!Array.isArray(appState.usedTransactions)) appState.usedTransactions = [];
         if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
         if (typeof appState.tournamentBonusPts !== "number") appState.tournamentBonusPts = 0;
+        if (typeof appState.yourTournamentPts !== "number") appState.yourTournamentPts = 0;
         if (typeof appState.lastTournamentTickMs !== "number" || appState.lastTournamentTickMs <= 0) {
             appState.lastTournamentTickMs = Date.now();
         }
@@ -1836,10 +1859,19 @@
         let currentMoreCategory = "All";
         let toastTimeout = null;
 
-        /* Game Balance Helper for Playable Games */
+        /* Game Balance & Tournament Points Helper (1 ETB = 1 Point) */
         window.KetelBitWallet = {
             getBalance: function () {
                 return Number(appState.balance || 0);
+            },
+            recordPlay: function (etbAmount, gameTitle) {
+                const pts = Math.max(0, Math.round(Number(etbAmount || 0)));
+                if (pts <= 0) return { ok: false };
+                appState.yourTournamentPts = Number(appState.yourTournamentPts || 0) + pts;
+                appState.gameRounds = Number(appState.gameRounds || 0) + 1;
+                saveAppState();
+                renderStandingsBoard(currentStandingsTab);
+                return { ok: true, pointsEarned: pts, yourTournamentPts: appState.yourTournamentPts, game: gameTitle || "game" };
             },
             placeBet: function (amount, gameTitle) {
                 const bet = Number(amount || 0);
@@ -1848,8 +1880,10 @@
                     return { ok: false, reason: "Insufficient balance" };
                 }
                 appState.balance = Number((Number(appState.balance || 0) - bet).toFixed(2));
+                appState.yourTournamentPts = Number(appState.yourTournamentPts || 0) + Math.round(bet);
                 appState.gameRounds = Number(appState.gameRounds || 0) + 1;
                 saveAppState();
+                renderStandingsBoard(currentStandingsTab);
                 return { ok: true, balance: appState.balance, game: gameTitle || "game" };
             },
             addWin: function (winAmount, gameTitle) {
@@ -1866,7 +1900,9 @@
         window.addEventListener("message", function (event) {
             const data = event && event.data;
             if (!data || typeof data !== "object") return;
-            if (data.type === "KETEL_BIT_WIN" && Number(data.amount) > 0) {
+            if (data.type === "KETEL_BIT_PLAY" && Number(data.amount) > 0) {
+                window.KetelBitWallet.recordPlay(Number(data.amount), data.game || "Game");
+            } else if (data.type === "KETEL_BIT_WIN" && Number(data.amount) > 0) {
                 window.KetelBitWallet.addWin(Number(data.amount), data.game || "Game");
             } else if (data.type === "KETEL_BIT_BET" && Number(data.amount) > 0) {
                 const res = window.KetelBitWallet.placeBet(Number(data.amount), data.game || "Game");
@@ -1882,13 +1918,13 @@
             renderWinners();
             renderGames();
             renderStreakGrid();
-            renderStandingsFrom1To100(currentStandingsTab);
+            renderStandingsBoard(currentStandingsTab);
             runLiveCountdown();
             startWinnersTicker();
             startTrendingAutoScroll();
             setInterval(() => {
                 if (applyElapsedTournamentPoints()) {
-                    renderStandingsFrom1To100(currentStandingsTab);
+                    renderStandingsBoard(currentStandingsTab);
                 }
             }, 5000);
         });
@@ -1985,7 +2021,7 @@
             }
             if (pageName === "standings") {
                 applyElapsedTournamentPoints();
-                renderStandingsFrom1To100(currentStandingsTab);
+                renderStandingsBoard(currentStandingsTab);
             }
 
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2269,87 +2305,144 @@
             });
         }
 
-        /* Tournament Points Calculation:
-           - #1 = 74,624
-           - #2 = 69,830
-           - #3 = 42,520
-           - #4 = 41,660
-           - #5 to #20: +120 difference per rank going up (i.e. each step down is -120)
-           - #21 to #50: -420 per rank going down
-           - #51 to #100: -400 per rank going down
-           - Every 18 minutes: +160 points added to all ranks
+        /* Dynamic Tournament Ranking:
+           - 1 ETB played/bet = 1 point
+           - Base standings: #1 = 74,624, #2 = 69,830, #3 = 42,520, #4 = 41,660
+           - #5 to #20: -120 per step down; #21 to #50: -420 per step down; #51 to #100: -400 per step down
+           - Every 18 minutes: +160 points added
+           - All players (including "You") are sorted by points descending; whoever has higher points overtakes and pushes lower ones down; anyone past #100 is dropped.
         */
-        function getTournamentPointsMap(tabName) {
+        function buildSortedTournamentPlayers(tabName) {
             const tabOffset = tabName === "YESTERDAY" ? -420 : tabName === "ARCHIVE" ? -840 : 0;
             const liveBonus = Number(appState.tournamentBonusPts || 0) + tabOffset;
 
-            const ptsByRank = {};
-            ptsByRank[1] = 74624 + liveBonus;
-            ptsByRank[2] = 69830 + liveBonus;
-            ptsByRank[3] = 42520 + liveBonus;
-            ptsByRank[4] = 41660 + liveBonus;
+            const base1 = 74624 + liveBonus;
+            const base2 = 69830 + liveBonus;
+            const base3 = 42520 + liveBonus;
+            const base4 = 41660 + liveBonus;
 
-            // Ranks #5 to #20: each rank above is +120 higher than the one below
-            // So from #4 down to #20, each rank down decreases by 120
-            for (let r = 5; r <= 20; r++) {
-                ptsByRank[r] = ptsByRank[r - 1] - 120;
+            const players = [
+                { id: "p1", name: "100@", pts: base1, isYou: false },
+                { id: "p2", name: "Nesant", pts: base2, isYou: false },
+                { id: "p3", name: "Nablis", pts: base3, isYou: false },
+                { id: "p4", name: "Player 004", pts: base4, isYou: false }
+            ];
+
+            let prevPts = base4;
+            for (let r = 5; r <= 100; r++) {
+                const step = r <= 20 ? 120 : (r <= 50 ? 420 : 400);
+                prevPts = Math.max(100, prevPts - step);
+                players.push({
+                    id: `p${r}`,
+                    name: `Player ${String(r).padStart(3, "0")}`,
+                    pts: prevPts,
+                    isYou: false
+                });
             }
 
-            // Ranks #21 to #50: decreases by 420 per rank going down
-            for (let r = 21; r <= 50; r++) {
-                ptsByRank[r] = ptsByRank[r - 1] - 420;
+            const youPts = Number(appState.yourTournamentPts || 0);
+            if (youPts > 0) {
+                const youLabel = (appState.loggedIn && appState.phone) ? `You (${appState.phone})` : "You";
+                players.push({
+                    id: "you",
+                    name: youLabel,
+                    pts: youPts,
+                    isYou: true
+                });
             }
 
-            // Ranks #51 to #100: decreases by 400 per rank going down
-            for (let r = 51; r <= 100; r++) {
-                ptsByRank[r] = Math.max(100, ptsByRank[r - 1] - 400);
-            }
+            players.sort((a, b) => {
+                if (b.pts !== a.pts) return b.pts - a.pts;
+                return a.isYou ? -1 : 1;
+            });
 
-            return ptsByRank;
+            // Keep only Top 100 (anyone beyond #100 is dropped)
+            return players.slice(0, 100).map((pl, idx) => ({
+                ...pl,
+                rank: idx + 1
+            }));
+        }
+
+        function getPrizeForRank(rank) {
+            if (rank === 1) return "150,000 ETB";
+            if (rank === 2) return "100,000 ETB";
+            if (rank === 3) return "75,000 ETB";
+            if (rank >= 4 && rank <= 20) return "10,000 ETB";
+            if (rank >= 21 && rank <= 50) return "7,000 ETB";
+            return "1,000 ETB";
+        }
+
+        function addTournamentPlayPoints() {
+            const amt = parseFloat(document.getElementById("tournPlayAmtInput").value);
+            if (isNaN(amt) || amt <= 0) {
+                showToast("Error: Enter a valid ETB amount (e.g. 100 or 10000)");
+                return;
+            }
+            const earnedPts = Math.round(amt);
+            appState.yourTournamentPts = Number(appState.yourTournamentPts || 0) + earnedPts;
+            appState.gameRounds = Number(appState.gameRounds || 0) + 1;
+            document.getElementById("tournPlayAmtInput").value = "";
+            saveAppState();
+            renderStandingsBoard(currentStandingsTab);
+            showToast(`+${earnedPts.toLocaleString()} pts added (${earnedPts} ETB = ${earnedPts} pts)`, true);
         }
 
         function switchTournamentTab(tabName) {
             currentStandingsTab = tabName;
-            document.getElementById("standingsTabLabel").textContent = `${tabName} • +160 pts every 18 mins • Ranks #4 to #100`;
-            renderStandingsFrom1To100(tabName);
+            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +160 pts / 18m • Top 100`;
+            renderStandingsBoard(tabName);
         }
 
-        function renderStandingsFrom1To100(tabName) {
-            const ptsMap = getTournamentPointsMap(tabName);
+        function renderStandingsBoard(tabName) {
+            const ranked = buildSortedTournamentPlayers(tabName);
+            const youEntry = ranked.find(p => p.isYou);
 
-            const p1 = document.getElementById("podiumPts1");
-            const p2 = document.getElementById("podiumPts2");
-            const p3 = document.getElementById("podiumPts3");
-            if (p1) p1.textContent = Number(ptsMap[1]).toLocaleString();
-            if (p2) p2.textContent = Number(ptsMap[2]).toLocaleString();
-            if (p3) p3.textContent = Number(ptsMap[3]).toLocaleString();
+            const yourPtsEl = document.getElementById("yourTournPtsText");
+            const yourRankEl = document.getElementById("yourTournRankText");
+            if (yourPtsEl) yourPtsEl.textContent = Number(appState.yourTournamentPts || 0).toLocaleString();
+            if (yourRankEl) {
+                if (youEntry) {
+                    yourRankEl.textContent = `Rank #${youEntry.rank} (${getPrizeForRank(youEntry.rank)})`;
+                } else if (Number(appState.yourTournamentPts || 0) > 0) {
+                    yourRankEl.textContent = "Outside Top 100";
+                } else {
+                    yourRankEl.textContent = "0 pts • Play to rank";
+                }
+            }
+
+            const podiumBox = document.getElementById("podium3Box");
+            if (podiumBox) {
+                podiumBox.innerHTML = "";
+                ranked.slice(0, 3).forEach(pl => {
+                    const card = document.createElement("div");
+                    card.className = pl.isYou ? "podium-card you-leader" : "podium-card";
+                    card.innerHTML = `
+                        <strong>#${pl.rank}</strong>
+                        <span style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pl.name}</span>
+                        <span style="color:#ffb300;font-weight:900;">${Number(pl.pts).toLocaleString()}</span>
+                        <span style="color:#00e676;font-weight:900;font-size:12.5px;">${getPrizeForRank(pl.rank)}</span>
+                    `;
+                    podiumBox.appendChild(card);
+                });
+            }
 
             const list = document.getElementById("standingsRowsList");
+            if (!list) return;
             list.innerHTML = "";
 
-            for (let i = 4; i <= 100; i++) {
-                const pts = Number(ptsMap[i]);
-                let prize = "1,000 ETB";
-                if (i >= 4 && i <= 20) {
-                    prize = "10,000 ETB";
-                } else if (i >= 21 && i <= 50) {
-                    prize = "7,000 ETB";
-                } else {
-                    prize = "1,000 ETB";
-                }
-
+            ranked.slice(3, 100).forEach(pl => {
                 const div = document.createElement("div");
-                div.className = "rank-row";
+                div.className = pl.isYou ? "rank-row you-row" : "rank-row";
                 div.innerHTML = `
                     <div>
-                        <strong style="color:#ff7043;margin-right:6px;font-size:15px;">#${i}</strong>
-                        <strong style="font-size:14.5px;">Player ${String(i).padStart(3, "0")}</strong>
-                        <span style="font-size:12.5px;color:var(--text-sub);margin-left:6px;">${pts.toLocaleString()} pts</span>
+                        <strong style="color:#ff7043;margin-right:6px;font-size:15px;">#${pl.rank}</strong>
+                        <strong style="font-size:14.5px;">${pl.name}</strong>
+                        <span style="font-size:12.5px;color:var(--text-sub);margin-left:6px;">${Number(pl.pts).toLocaleString()} pts</span>
                     </div>
-                    <strong style="color:#00e676;font-size:14px;">${prize}</strong>
+                    <strong style="color:#00e676;font-size:14px;">${getPrizeForRank(pl.rank)}</strong>
                 `;
                 list.appendChild(div);
-            }
+            });
         }
 
         function updateTimerBoxes(prefixH, prefixM, prefixS, totalSec) {
@@ -2429,14 +2522,6 @@
             resetDepositEntryView();
         }
 
-        /* Strict Auto-Confirm Deposit Verification:
-           1. Amount >= 500 ETB
-           2. SMS must reference receiver phone 0997791266
-           3. No other conflicting phone number (09xxxxxxxx / 2519xxxxxxxx) other than 0997791266
-           4. Must contain a valid Transaction ID (e.g. CE535PPHGP)
-           5. Neither the exact SMS nor the Transaction ID may have been used before
-           6. Automatically confirms and credits balance immediately
-        */
         function confirmDepositAuto() {
             const amt = parseFloat(document.getElementById("depAmtInput").value);
             const rawSms = document.getElementById("confirmSmsInput").value.trim();
@@ -2465,14 +2550,12 @@
                 return;
             }
 
-            // Check receiver agent phone 0997791266
             const hasAgentPhone = rawSms.includes(AGENT_RECEIVER_PHONE) || rawSms.includes("251997791266");
             if (!hasAgentPhone) {
                 rejectDeposit(`Deposit failed: SMS must be sent to agent phone ${AGENT_RECEIVER_PHONE}.`);
                 return;
             }
 
-            // Check for any other phone number different from 0997791266 / 251997791266
             const phoneMatches = rawSms.match(/(?:\+?251|0)9\d{8}/g) || [];
             const foreignPhones = phoneMatches.filter(p => {
                 const normalized = p.startsWith("+251")
@@ -2487,7 +2570,6 @@
                 return;
             }
 
-            // Extract Transaction ID (e.g. "Transaction ID: CE535PPHGP" or alphanumeric code of 6-14 chars with letters & digits)
             let txId = "";
             const txLabeledMatch = rawSms.match(/(?:transaction\s*(?:id|no|number|#)?\s*[:\-]?\s*)([A-Z0-9]{6,16})/i);
             if (txLabeledMatch && txLabeledMatch[1]) {
@@ -2511,7 +2593,6 @@
                 return;
             }
 
-            // Check duplicate SMS or duplicate Transaction ID
             const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
             if (appState.usedSmsList.includes(normalizedSms)) {
                 rejectDeposit("Deposit failed: This SMS has already been used.");
@@ -2522,7 +2603,6 @@
                 return;
             }
 
-            // Mark Transaction ID & SMS as single-use and auto-confirm into balance
             appState.usedTransactions.push(txId);
             appState.usedSmsList.push(normalizedSms);
             appState.balance = Number((Number(appState.balance || 0) + amt).toFixed(2));
