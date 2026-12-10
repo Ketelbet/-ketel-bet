@@ -653,6 +653,18 @@
             display: block;
         }
 
+        .bonus-pill-tag {
+            display: inline-block;
+            background: rgba(0, 230, 118, 0.14);
+            border: 1px solid rgba(0, 230, 118, 0.45);
+            color: #00e676;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 999px;
+            margin-top: 4px;
+        }
+
         .dep-top-bar {
             background: var(--bg-card);
             border: 1px solid var(--border-warm);
@@ -1241,11 +1253,11 @@
                 <button type="button" class="carousel-nav-btn right" onclick="moveSlide(1)">›</button>
 
                 <div class="promo-slide active">
-                    <img src="banner.multigame1.jpg" alt="Banner 1" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('100% BONUS', '100% bonus on your first deposit', '#7c2d12', '#fb923c');">
+                    <img src="banner.multigame1.jpg" alt="Banner 1" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('100% BONUS', '100% bonus on 5,000+ ETB deposit (2x)', '#7c2d12', '#fb923c');">
                     <div class="promo-fallback-overlay">
-                        <span class="promo-tag">100% Bonus</span>
-                        <div class="promo-title">100% Bonus</div>
-                        <div class="promo-text">100% bonus on your first deposit in ቅጠል ቢት.</div>
+                        <span class="promo-tag">100% Bonus (5,000+ ETB)</span>
+                        <div class="promo-title">100% Double Bonus</div>
+                        <div class="promo-text">Deposit 5,000 ETB or more and get 100% bonus (10,000 ETB total).</div>
                     </div>
                 </div>
 
@@ -1338,7 +1350,7 @@
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-compass" style="color:#ff7043;"></i><span>More Games</span></div>
-                    <span class="sec-sub">All 41 game folders in 2-column layout with full images.</span>
+                    <span class="sec-sub">Tap any game to play with your balance.</span>
                 </div>
 
                 <div class="provider-row">
@@ -1420,7 +1432,7 @@
             </div>
         </section>
 
-        <!-- 6. STANDINGS / TOURNAMENT PAGE (Dynamic Live Ranking: 1 ETB = 1 Pt, Top 100 Only) -->
+        <!-- 6. STANDINGS / TOURNAMENT PAGE -->
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
                 <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
@@ -1432,7 +1444,6 @@
                     <div class="time-unit-box" id="tournS">29<span>S</span></div>
                 </div>
 
-                <!-- Live Play/Bet Points Box (1 ETB = 1 Point) -->
                 <div class="tourn-play-box">
                     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
                         <span>Your Points: <strong style="color:#00e676;" id="yourTournPtsText">0</strong></span>
@@ -1450,10 +1461,7 @@
                     <button type="button" class="btn-sec-full" id="btnTabArchive" style="padding:9px;font-size:12.5px;" onclick="switchTournamentTab('ARCHIVE')">ARCHIVE</button>
                 </div>
 
-                <!-- Dynamic Top 3 Podium -->
                 <div class="podium-3" id="podium3Box"></div>
-
-                <!-- Dynamic Ranks #4 to #100 (Players outside Top 100 are automatically dropped) -->
                 <div class="standings-scroll-box" id="standingsRowsList"></div>
             </div>
         </section>
@@ -1469,7 +1477,7 @@
             </div>
         </section>
 
-        <!-- 8. DEPOSIT PAGE (Auto-Confirm, Unique SMS & TX ID, Receiver 0997791266 Only) -->
+        <!-- 8. DEPOSIT PAGE (100% Double Bonus on 5,000+ ETB, Auto-Confirm) -->
         <section class="page-panel" id="page-deposit">
             <div class="dep-top-bar">
                 <div style="display:flex;align-items:center;gap:9px;">
@@ -1502,7 +1510,8 @@
                     <div class="dep-orange-badge"><i class="fa-solid fa-money-bill-transfer"></i></div>
                     <div>
                         <div style="font-size:16px;font-weight:900;">Deposit</div>
-                        <div style="font-size:11.5px;color:var(--text-sub);">Minimum 500 ETB • Instant auto-confirmation to 0997791266</div>
+                        <div style="font-size:11.5px;color:var(--text-sub);">Min 500 ETB • 5,000+ ETB gets 100% Double Bonus (2x)</div>
+                        <span class="bonus-pill-tag">5,000 ETB Deposit = 10,000 ETB Balance</span>
                     </div>
                 </div>
 
@@ -1511,7 +1520,7 @@
                     <option value="Telebirr">Telebirr</option>
                 </select>
 
-                <input type="number" class="input-ctrl" id="depAmtInput" placeholder="Enter amount (Min 500 ETB)" min="500" oninput="checkDepositMinNotice()">
+                <input type="number" class="input-ctrl" id="depAmtInput" placeholder="Enter amount (Min 500 ETB • 5000+ = 2x)" min="500" oninput="checkDepositMinNotice()">
 
                 <div class="limit-alert-box" id="depMinAlert">Minimum deposit is 500 ETB. You cannot deposit below 500 ETB.</div>
 
@@ -1524,16 +1533,17 @@
                     <div class="dep-orange-badge"><i class="fa-solid fa-money-bill-transfer"></i></div>
                     <div>
                         <div style="font-size:16px;font-weight:900;">Instant Auto-Confirm Deposit</div>
-                        <div style="font-size:11.5px;color:var(--text-sub);">Single-use Transaction ID & SMS to 0997791266 only</div>
+                        <div style="font-size:11.5px;color:var(--text-sub);" id="depBonusRuleSubtitle">Single-use Transaction ID & SMS to 0997791266 only</div>
                     </div>
                 </div>
 
                 <div class="dep-summary-card">
                     <div class="dep-summary-top">
-                        <span><i class="fa-regular fa-file-lines" style="color:#ff7043;margin-right:4px;"></i>DEPOSIT</span>
+                        <span><i class="fa-regular fa-file-lines" style="color:#ff7043;margin-right:4px;"></i>DEPOSIT & BONUS</span>
                         <span class="awaiting-pill" id="depStatusPill">● Ready to verify</span>
                     </div>
-                    <div style="font-size:26px;font-weight:900;color:#fff;" id="depActiveAmtDisplay">0 ETB</div>
+                    <div style="font-size:24px;font-weight:900;color:#fff;" id="depActiveAmtDisplay">0 ETB</div>
+                    <div style="font-size:12px;color:#00e676;font-weight:800;" id="depTotalCreditPreview">Total credited: 0.00 ETB</div>
                     <div style="font-size:11px;color:var(--text-sub);">Telebirr • Receiver: 0997791266</div>
                 </div>
 
@@ -1558,7 +1568,7 @@
                     <div style="flex:1;">
                         <div style="font-size:13px;font-weight:900;">Paste the confirmation SMS</div>
                         <div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">Must contain Transaction ID and receiver 0997791266. Each SMS & Transaction ID works once only.</div>
-                        <div style="font-size:11px;color:#ffb74d;margin-top:4px;">Example: <strong>Paid 500.00 ETB to 0997791266. Transaction ID: CE535PPHGP</strong></div>
+                        <div style="font-size:11px;color:#ffb74d;margin-top:4px;">Example: <strong>Paid 5000.00 ETB to 0997791266. Transaction ID: CE535PPHGP</strong></div>
                         <textarea class="sms-textarea" id="confirmSmsInput" placeholder="Paste full confirmation SMS with Transaction ID & 0997791266"></textarea>
                     </div>
                 </div>
@@ -1572,6 +1582,10 @@
                         <i class="fa-regular fa-circle-check"></i> Auto-Confirm
                     </button>
                 </div>
+
+                <button type="button" class="btn-primary-full" id="playNowAfterDepBtn" style="display:none;background:linear-gradient(135deg,#00c853,#007e33);" onclick="goPage('home')">
+                    <i class="fa-solid fa-gamepad"></i> Choose & Play Any Game Now
+                </button>
             </div>
         </section>
 
@@ -1795,9 +1809,10 @@
         }
 
         const MIN_TRANSACTION_ETB = 500;
+        const BONUS_THRESHOLD_ETB = 5000; // 5,000 ETB and above gets 100% bonus (2x)
         const AGENT_RECEIVER_PHONE = "0997791266";
-        const TOURNAMENT_STEP_MS = 18 * 60 * 1000; // Every 18 minutes
-        const TOURNAMENT_STEP_PTS = 160; // +160 points every 18 minutes
+        const TOURNAMENT_STEP_MS = 18 * 60 * 1000;
+        const TOURNAMENT_STEP_PTS = 160;
         const INVITE_LINK = "https://ketelbit.app/invite";
 
         const WINNERS_ITEMS = [
@@ -1858,6 +1873,24 @@
         let currentStandingsTab = "TODAY";
         let currentMoreCategory = "All";
         let toastTimeout = null;
+
+        function computeDepositCredit(depositAmt) {
+            const base = Number(depositAmt || 0);
+            if (base >= BONUS_THRESHOLD_ETB) {
+                return {
+                    baseAmount: base,
+                    bonusAmount: base, // 100% bonus
+                    totalCredited: base * 2,
+                    hasBonus: true
+                };
+            }
+            return {
+                baseAmount: base,
+                bonusAmount: 0,
+                totalCredited: base,
+                hasBonus: false
+            };
+        }
 
         /* Game Balance & Tournament Points Helper (1 ETB = 1 Point) */
         window.KetelBitWallet = {
@@ -2032,6 +2065,7 @@
             document.getElementById("depositConfirmPanel").style.display = "none";
             document.getElementById("depositFailBox").classList.remove("show");
             document.getElementById("depositSuccessBox").classList.remove("show");
+            document.getElementById("playNowAfterDepBtn").style.display = "none";
             document.getElementById("depStatusPill").textContent = "● Ready to verify";
             document.getElementById("depStatusPill").classList.remove("confirmed-pill");
             document.getElementById("depMinAlert").classList.remove("show");
@@ -2305,13 +2339,6 @@
             });
         }
 
-        /* Dynamic Tournament Ranking:
-           - 1 ETB played/bet = 1 point
-           - Base standings: #1 = 74,624, #2 = 69,830, #3 = 42,520, #4 = 41,660
-           - #5 to #20: -120 per step down; #21 to #50: -420 per step down; #51 to #100: -400 per step down
-           - Every 18 minutes: +160 points added
-           - All players (including "You") are sorted by points descending; whoever has higher points overtakes and pushes lower ones down; anyone past #100 is dropped.
-        */
         function buildSortedTournamentPlayers(tabName) {
             const tabOffset = tabName === "YESTERDAY" ? -420 : tabName === "ARCHIVE" ? -840 : 0;
             const liveBonus = Number(appState.tournamentBonusPts || 0) + tabOffset;
@@ -2356,7 +2383,6 @@
                 return a.isYou ? -1 : 1;
             });
 
-            // Keep only Top 100 (anyone beyond #100 is dropped)
             return players.slice(0, 100).map((pl, idx) => ({
                 ...pl,
                 rank: idx + 1
@@ -2505,12 +2531,27 @@
                 return;
             }
 
+            const calc = computeDepositCredit(amt);
             alertBox.classList.remove("show");
             document.getElementById("depositFailBox").classList.remove("show");
             document.getElementById("depositSuccessBox").classList.remove("show");
-            document.getElementById("depActiveAmtDisplay").textContent = `${amt} ETB`;
+            document.getElementById("playNowAfterDepBtn").style.display = "none";
+
+            document.getElementById("depActiveAmtDisplay").textContent = `${amt.toLocaleString()} ETB`;
+            if (calc.hasBonus) {
+                document.getElementById("depTotalCreditPreview").textContent =
+                    `100% Bonus Active! +${calc.bonusAmount.toLocaleString()} ETB Bonus = ${calc.totalCredited.toLocaleString()}.00 ETB Balance`;
+                document.getElementById("depBonusRuleSubtitle").textContent =
+                    `5,000+ ETB qualifies for 100% bonus (2x) • To ${AGENT_RECEIVER_PHONE}`;
+            } else {
+                document.getElementById("depTotalCreditPreview").textContent =
+                    `Credited to balance: ${calc.totalCredited.toFixed(2)} ETB (100% bonus starts at 5,000 ETB)`;
+                document.getElementById("depBonusRuleSubtitle").textContent =
+                    `Single-use Transaction ID & SMS to ${AGENT_RECEIVER_PHONE} only`;
+            }
+
             document.getElementById("depStep1Heading").textContent =
-                `Send ${amt} ETB to ${AGENT_RECEIVER_PHONE}`;
+                `Send ${amt.toLocaleString()} ETB to ${AGENT_RECEIVER_PHONE}`;
             document.getElementById("depStatusPill").textContent = "● Ready to verify";
             document.getElementById("depStatusPill").classList.remove("confirmed-pill");
             document.getElementById("depositEntryBox").style.display = "none";
@@ -2531,6 +2572,7 @@
 
             failBox.classList.remove("show");
             successBox.classList.remove("show");
+            document.getElementById("playNowAfterDepBtn").style.display = "none";
 
             function rejectDeposit(reason) {
                 pill.textContent = "✕ Rejected";
@@ -2603,19 +2645,29 @@
                 return;
             }
 
+            const calc = computeDepositCredit(amt);
             appState.usedTransactions.push(txId);
             appState.usedSmsList.push(normalizedSms);
-            appState.balance = Number((Number(appState.balance || 0) + amt).toFixed(2));
+            appState.balance = Number((Number(appState.balance || 0) + calc.totalCredited).toFixed(2));
+            appState.credit = Number((Number(appState.credit || 0) + calc.bonusAmount).toFixed(2));
             appState.walletCount = Number(appState.walletCount || 0) + 1;
             saveAppState();
 
-            pill.textContent = "● Confirmed";
+            pill.textContent = calc.hasBonus ? "● 100% Bonus Confirmed" : "● Confirmed";
             pill.classList.add("confirmed-pill");
-            successBox.textContent =
-                `Auto-confirmed! ${amt.toFixed(2)} ETB added to balance (TX: ${txId} • To: ${AGENT_RECEIVER_PHONE}).`;
+
+            if (calc.hasBonus) {
+                successBox.textContent =
+                    `Auto-confirmed! ${amt.toLocaleString()} ETB + ${calc.bonusAmount.toLocaleString()} ETB (100% Bonus) = ${calc.totalCredited.toLocaleString()}.00 ETB added to balance (TX: ${txId}). You can now play any game!`;
+            } else {
+                successBox.textContent =
+                    `Auto-confirmed! ${calc.totalCredited.toFixed(2)} ETB added to balance (TX: ${txId} • To: ${AGENT_RECEIVER_PHONE}). You can now play any game!`;
+            }
+
             successBox.classList.add("show");
+            document.getElementById("playNowAfterDepBtn").style.display = "block";
             document.getElementById("confirmSmsInput").value = "";
-            showToast(`+${amt.toFixed(2)} ETB deposited automatically!`, true);
+            showToast(`+${calc.totalCredited.toFixed(2)} ETB ready in your balance!`, true);
         }
     </script>
 </body>
