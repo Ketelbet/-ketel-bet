@@ -197,6 +197,10 @@
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
         }
 
+        .toast-banner.success-toast {
+            background: #0d7a43;
+        }
+
         .toast-banner.hidden {
             display: none;
         }
@@ -473,7 +477,7 @@
             border-color: transparent;
         }
 
-        /* Horizontal Scroller for Featured (Manual), Trending (Auto), Best (Manual) - Compact Smaller Size */
+        /* Horizontal Scroller for Featured (Manual), Trending (Auto), Best (Manual) */
         .games-horizontal-row {
             display: flex;
             gap: 8px;
@@ -508,29 +512,33 @@
             font-size: 10.5px;
         }
 
-        /* Compact 3-Column Grid for All Games (More Games) */
+        /* 2-Column Grid for All Games (More Games) - Full Uncropped Image */
         .games-all-compact-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 7px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
         }
 
         .games-all-compact-grid .game-box {
-            padding: 5px;
-            gap: 4px;
+            padding: 6px;
+            gap: 5px;
         }
 
         .games-all-compact-grid .game-img-frame {
-            min-height: 76px;
-            height: 76px;
+            height: 104px;
+            min-height: 104px;
+            padding: 4px;
         }
 
         .games-all-compact-grid .game-img-frame img {
-            max-height: 70px;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            object-fit: contain;
         }
 
         .games-all-compact-grid .game-label {
-            font-size: 10.5px;
+            font-size: 11.5px;
         }
 
         .game-box {
@@ -630,6 +638,21 @@
             display: block;
         }
 
+        .success-alert-box {
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px solid rgba(0, 230, 118, 0.55);
+            color: #69f0ae;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            display: none;
+        }
+
+        .success-alert-box.show {
+            display: block;
+        }
+
         .dep-top-bar {
             background: var(--bg-card);
             border: 1px solid var(--border-warm);
@@ -717,6 +740,12 @@
             font-weight: 800;
             padding: 3px 8px;
             border-radius: 999px;
+        }
+
+        .awaiting-pill.confirmed-pill {
+            background: rgba(0, 230, 118, 0.16);
+            border-color: rgba(0, 230, 118, 0.55);
+            color: #00e676;
         }
 
         .dep-step-row {
@@ -1167,7 +1196,7 @@
                 <div class="balance-capsule">
                     <span id="topBalText">0.00</span>
                     <span class="etb-badge">ETB</span>
-                    <button type="button" class="hud-icon-btn" onclick="showToast('Balance refreshed')" title="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button type="button" class="hud-icon-btn" onclick="showToast('Balance refreshed', true)" title="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
                 </div>
                 <button type="button" class="top-plus-btn" onclick="goPage('deposit')" title="Deposit">+</button>
             </div>
@@ -1252,7 +1281,7 @@
                 <div class="winners-scroller" id="winnersScroller"></div>
             </div>
 
-            <!-- Featured Games (6 Games - Manual Horizontal Scroll, Smaller Size) -->
+            <!-- Featured Games -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-crown" style="color:#ffb300;"></i><span>Featured Games</span></div>
@@ -1261,7 +1290,7 @@
                 <div class="games-horizontal-row" id="featuredGrid"></div>
             </div>
 
-            <!-- Trending Games (6 Games - Auto-Scrolling Horizontal Row, Smaller Size) -->
+            <!-- Trending Games -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-fire" style="color:#ff5722;"></i><span>Trending Games</span></div>
@@ -1270,7 +1299,7 @@
                 <div class="games-horizontal-row" id="trendingGrid"></div>
             </div>
 
-            <!-- Best Games (5 Games - Manual Horizontal Scroll, Smaller Size) -->
+            <!-- Best Games -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-star" style="color:#ffb300;"></i><span>Best Games</span></div>
@@ -1279,11 +1308,11 @@
                 <div class="games-horizontal-row" id="bestGrid"></div>
             </div>
 
-            <!-- More Games (All 41 Playable Game Folders - Smaller Size) -->
+            <!-- More Games (All 41 Playable Game Folders - 2 Columns, Full Image) -->
             <div>
                 <div class="sec-header">
                     <div class="sec-title-row"><i class="fa-solid fa-compass" style="color:#ff7043;"></i><span>More Games</span></div>
-                    <span class="sec-sub">All 41 game folders ready to open.</span>
+                    <span class="sec-sub">All 41 game folders in 2-column layout with full images.</span>
                 </div>
 
                 <div class="provider-row">
@@ -1365,11 +1394,11 @@
             </div>
         </section>
 
-        <!-- 6. STANDINGS / TOURNAMENT PAGE (Rank #1-#3 & #4-#100 Updated Prizes & Enlarged) -->
+        <!-- 6. STANDINGS / TOURNAMENT PAGE -->
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
                 <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
-                <div style="font-size:13px;color:var(--text-sub);" id="standingsTabLabel">TODAY • Ranks #4 to #100</div>
+                <div style="font-size:12.5px;color:var(--text-sub);" id="standingsTabLabel">TODAY • +160 pts every 18 mins • Ranks #4 to #100</div>
 
                 <div class="timer-3box">
                     <div class="time-unit-box" id="tournH">16<span>H</span></div>
@@ -1387,19 +1416,19 @@
                     <div class="podium-card">
                         <strong>#1</strong>
                         <span style="font-weight:800;">100@</span>
-                        <span style="color:#ffb300;font-weight:900;">5,879</span>
+                        <span style="color:#ffb300;font-weight:900;" id="podiumPts1">74,624</span>
                         <span style="color:#00e676;font-weight:900;font-size:13px;">150,000 ETB</span>
                     </div>
                     <div class="podium-card">
                         <strong>#2</strong>
                         <span style="font-weight:800;">Nesant</span>
-                        <span style="color:#ffb300;font-weight:900;">2,361</span>
+                        <span style="color:#ffb300;font-weight:900;" id="podiumPts2">69,830</span>
                         <span style="color:#00e676;font-weight:900;font-size:13px;">100,000 ETB</span>
                     </div>
                     <div class="podium-card">
                         <strong>#3</strong>
                         <span style="font-weight:800;">Nablis</span>
-                        <span style="color:#ffb300;font-weight:900;">1,963</span>
+                        <span style="color:#ffb300;font-weight:900;" id="podiumPts3">42,520</span>
                         <span style="color:#00e676;font-weight:900;font-size:13px;">75,000 ETB</span>
                     </div>
                 </div>
@@ -1419,7 +1448,7 @@
             </div>
         </section>
 
-        <!-- 8. DEPOSIT PAGE (Minimum 500 ETB) -->
+        <!-- 8. DEPOSIT PAGE (Auto-Confirm, Unique SMS & TX ID, Receiver 0997791266 Only) -->
         <section class="page-panel" id="page-deposit">
             <div class="dep-top-bar">
                 <div style="display:flex;align-items:center;gap:9px;">
@@ -1452,7 +1481,7 @@
                     <div class="dep-orange-badge"><i class="fa-solid fa-money-bill-transfer"></i></div>
                     <div>
                         <div style="font-size:16px;font-weight:900;">Deposit</div>
-                        <div style="font-size:11.5px;color:var(--text-sub);">Minimum deposit is 500 ETB. Recharge and enjoy your games</div>
+                        <div style="font-size:11.5px;color:var(--text-sub);">Minimum 500 ETB • Instant auto-confirmation to 0997791266</div>
                     </div>
                 </div>
 
@@ -1468,23 +1497,23 @@
                 <button type="button" class="btn-primary-full" onclick="prepareDepositStep()">Continue</button>
             </div>
 
-            <!-- Full Reference Flow Box -->
+            <!-- Auto-Confirm SMS & Transaction Verification Box -->
             <div class="dep-panel-box" id="depositConfirmPanel" style="display:none;">
                 <div class="dep-title-row">
                     <div class="dep-orange-badge"><i class="fa-solid fa-money-bill-transfer"></i></div>
                     <div>
-                        <div style="font-size:16px;font-weight:900;">Deposit</div>
-                        <div style="font-size:11.5px;color:var(--text-sub);">Recharge and enjoy your favorite games</div>
+                        <div style="font-size:16px;font-weight:900;">Instant Auto-Confirm Deposit</div>
+                        <div style="font-size:11.5px;color:var(--text-sub);">Single-use Transaction ID & SMS to 0997791266 only</div>
                     </div>
                 </div>
 
                 <div class="dep-summary-card">
                     <div class="dep-summary-top">
                         <span><i class="fa-regular fa-file-lines" style="color:#ff7043;margin-right:4px;"></i>DEPOSIT</span>
-                        <span class="awaiting-pill" id="depStatusPill">● Awaiting payment</span>
+                        <span class="awaiting-pill" id="depStatusPill">● Ready to verify</span>
                     </div>
                     <div style="font-size:26px;font-weight:900;color:#fff;" id="depActiveAmtDisplay">0 ETB</div>
-                    <div style="font-size:11px;color:var(--text-sub);">Telebirr</div>
+                    <div style="font-size:11px;color:var(--text-sub);">Telebirr • Receiver: 0997791266</div>
                 </div>
 
                 <div class="dep-step-row">
@@ -1507,18 +1536,19 @@
                     <div class="step-num-circle">2</div>
                     <div style="flex:1;">
                         <div style="font-size:13px;font-weight:900;">Paste the confirmation SMS</div>
-                        <div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">Copy the SMS you received after paying and paste it below.</div>
-                        <div style="font-size:11px;color:#ffb74d;margin-top:4px;">Example Transaction ID: <strong>CE535PPHGP</strong></div>
-                        <textarea class="sms-textarea" id="confirmSmsInput" placeholder="Confirmation SMS"></textarea>
+                        <div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">Must contain Transaction ID and receiver 0997791266. Each SMS & Transaction ID works once only.</div>
+                        <div style="font-size:11px;color:#ffb74d;margin-top:4px;">Example: <strong>Paid 500.00 ETB to 0997791266. Transaction ID: CE535PPHGP</strong></div>
+                        <textarea class="sms-textarea" id="confirmSmsInput" placeholder="Paste full confirmation SMS with Transaction ID & 0997791266"></textarea>
                     </div>
                 </div>
 
-                <div id="depositWaitNote" style="font-size:12.5px;color:#ffb74d;font-weight:800;"></div>
+                <div class="limit-alert-box" id="depositFailBox"></div>
+                <div class="success-alert-box" id="depositSuccessBox"></div>
 
                 <div class="dep-footer-actions">
                     <button type="button" class="dep-cancel-btn" onclick="cancelDepositStep()">Cancel</button>
-                    <button type="button" class="dep-confirm-btn" onclick="confirmDepositWait()">
-                        <i class="fa-regular fa-circle-check"></i> Confirm
+                    <button type="button" class="dep-confirm-btn" onclick="confirmDepositAuto()">
+                        <i class="fa-regular fa-circle-check"></i> Auto-Confirm
                     </button>
                 </div>
             </div>
@@ -1609,12 +1639,12 @@
                 <div style="font-size:16px;font-weight:900;">Recent Transactions</div>
                 <div style="font-size:12.5px;color:var(--text-sub);">Game rounds and wallet movement</div>
                 <div class="two-tx-row">
-                    <button type="button" class="tx-btn game-active" onclick="showToast('Game rounds: 0')">
-                        <div style="font-size:14.5px;">GAME <span style="float:right;">0</span></div>
+                    <button type="button" class="tx-btn game-active" onclick="showToast(`Game rounds: ${appState.gameRounds || 0}`, true)">
+                        <div style="font-size:14.5px;">GAME <span style="float:right;" id="profGameCount">0</span></div>
                         <div style="font-size:11.5px;opacity:0.95;margin-top:3px;">Bets, wins, and rounds</div>
                     </button>
                     <button type="button" class="tx-btn" onclick="goPage('deposit')">
-                        <div style="font-size:14.5px;">WALLET <span style="float:right;">0</span></div>
+                        <div style="font-size:14.5px;">WALLET <span style="float:right;" id="profWalletCount">0</span></div>
                         <div style="font-size:11.5px;color:var(--text-sub);margin-top:3px;">Deposits, withdrawals, rewards</div>
                     </button>
                 </div>
@@ -1664,7 +1694,7 @@
                 <div style="font-size:16px;font-weight:800;color:#ffb74d;margin-top:10px;">Opening soon</div>
                 <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">A Shamo is about to open. Keep the app open to be first in line.</div>
             </div>
-            <button type="button" class="btn-sec-full" onclick="showToast('Checking Shamo drop...')">
+            <button type="button" class="btn-sec-full" onclick="showToast('Checking Shamo drop...', true)">
                 <i class="fa-solid fa-rotate-right"></i> REFRESH
             </button>
             <div class="rank-row">
@@ -1680,7 +1710,6 @@
     <script>
         /* All 41 Playable Game Folders (17 Original + 24 Additional) */
         const ALL_41_GAMES = [
-            // 17 Main Games (game1.jpg - game17.jpg)
             { title: "aviator", folder: "aviator", img: "game1.jpg", cat: "Crash", c1: "#991b1b", c2: "#f97316" },
             { title: "keno", folder: "keno", img: "game2.jpg", cat: "Casual", c1: "#1e3a8a", c2: "#38bdf8" },
             { title: "bingo", folder: "bingo", img: "game3.jpg", cat: "Casual", c1: "#065f46", c2: "#34d399" },
@@ -1699,7 +1728,6 @@
             { title: "penalty", folder: "penalty", img: "game16.jpg", cat: "Casual", c1: "#14532d", c2: "#4ade80" },
             { title: "chickenroad", folder: "chickenroad", img: "game17.jpg", cat: "Crash", c1: "#92400e", c2: "#fbbf24" },
 
-            // 24 Additional Game Folders (game18.jpg - game41.jpg)
             { title: "bingo 1", folder: "bingo 1", img: "game18.jpg", cat: "Casual", c1: "#047857", c2: "#6ee7b7" },
             { title: "cards2", folder: "cards2", img: "game19.jpg", cat: "Card", c1: "#7e22ce", c2: "#e879f9" },
             { title: "cargame", folder: "cargame", img: "game20.jpg", cat: "Crash", c1: "#b91c1c", c2: "#fca5a5" },
@@ -1746,6 +1774,9 @@
         }
 
         const MIN_TRANSACTION_ETB = 500;
+        const AGENT_RECEIVER_PHONE = "0997791266";
+        const TOURNAMENT_STEP_MS = 18 * 60 * 1000; // Every 18 minutes
+        const TOURNAMENT_STEP_PTS = 160; // +160 points every 18 minutes
         const INVITE_LINK = "https://ketelbit.app/invite";
 
         const WINNERS_ITEMS = [
@@ -1776,12 +1807,22 @@
             phone: "",
             balance: 0,
             credit: 0,
+            gameRounds: 0,
+            walletCount: 0,
             activeStreakIndex: 0,
-            registeredUsers: []
+            registeredUsers: [],
+            usedTransactions: [],
+            usedSmsList: [],
+            tournamentBonusPts: 0,
+            lastTournamentTickMs: Date.now()
         };
 
-        if (!Array.isArray(appState.registeredUsers)) {
-            appState.registeredUsers = [];
+        if (!Array.isArray(appState.registeredUsers)) appState.registeredUsers = [];
+        if (!Array.isArray(appState.usedTransactions)) appState.usedTransactions = [];
+        if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
+        if (typeof appState.tournamentBonusPts !== "number") appState.tournamentBonusPts = 0;
+        if (typeof appState.lastTournamentTickMs !== "number" || appState.lastTournamentTickMs <= 0) {
+            appState.lastTournamentTickMs = Date.now();
         }
 
         let timerTargetMs = Number(localStorage.getItem("ketel_bit_timer_target"));
@@ -1795,20 +1836,79 @@
         let currentMoreCategory = "All";
         let toastTimeout = null;
 
+        /* Game Balance Helper for Playable Games */
+        window.KetelBitWallet = {
+            getBalance: function () {
+                return Number(appState.balance || 0);
+            },
+            placeBet: function (amount, gameTitle) {
+                const bet = Number(amount || 0);
+                if (bet <= 0) return { ok: false, reason: "Invalid bet amount" };
+                if (Number(appState.balance || 0) < bet) {
+                    return { ok: false, reason: "Insufficient balance" };
+                }
+                appState.balance = Number((Number(appState.balance || 0) - bet).toFixed(2));
+                appState.gameRounds = Number(appState.gameRounds || 0) + 1;
+                saveAppState();
+                return { ok: true, balance: appState.balance, game: gameTitle || "game" };
+            },
+            addWin: function (winAmount, gameTitle) {
+                const win = Number(winAmount || 0);
+                if (win <= 0) return { ok: false, balance: appState.balance };
+                appState.balance = Number((Number(appState.balance || 0) + win).toFixed(2));
+                appState.gameRounds = Number(appState.gameRounds || 0) + 1;
+                saveAppState();
+                showToast(`+${win.toFixed(2)} ETB added to balance from ${gameTitle || "Game"}!`, true);
+                return { ok: true, balance: appState.balance };
+            }
+        };
+
+        window.addEventListener("message", function (event) {
+            const data = event && event.data;
+            if (!data || typeof data !== "object") return;
+            if (data.type === "KETEL_BIT_WIN" && Number(data.amount) > 0) {
+                window.KetelBitWallet.addWin(Number(data.amount), data.game || "Game");
+            } else if (data.type === "KETEL_BIT_BET" && Number(data.amount) > 0) {
+                const res = window.KetelBitWallet.placeBet(Number(data.amount), data.game || "Game");
+                if (event.source && typeof event.source.postMessage === "function") {
+                    event.source.postMessage({ type: "KETEL_BIT_BET_RESULT", ...res }, "*");
+                }
+            }
+        });
+
         document.addEventListener("DOMContentLoaded", () => {
+            applyElapsedTournamentPoints();
             syncUI();
             renderWinners();
             renderGames();
             renderStreakGrid();
-            renderStandingsFrom4To100("TODAY");
+            renderStandingsFrom1To100(currentStandingsTab);
             runLiveCountdown();
             startWinnersTicker();
             startTrendingAutoScroll();
+            setInterval(() => {
+                if (applyElapsedTournamentPoints()) {
+                    renderStandingsFrom1To100(currentStandingsTab);
+                }
+            }, 5000);
         });
 
         function saveAppState() {
             localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
             syncUI();
+        }
+
+        function applyElapsedTournamentPoints() {
+            const now = Date.now();
+            const elapsed = now - Number(appState.lastTournamentTickMs || now);
+            if (elapsed >= TOURNAMENT_STEP_MS) {
+                const ticks = Math.floor(elapsed / TOURNAMENT_STEP_MS);
+                appState.tournamentBonusPts = Number(appState.tournamentBonusPts || 0) + (ticks * TOURNAMENT_STEP_PTS);
+                appState.lastTournamentTickMs = Number(appState.lastTournamentTickMs || now) + (ticks * TOURNAMENT_STEP_MS);
+                localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
+                return true;
+            }
+            return false;
         }
 
         function syncUI() {
@@ -1823,6 +1923,11 @@
             document.getElementById("profBalText").textContent = `${balStr} ETB`;
             document.getElementById("profCredText").textContent = `${credStr} ETB`;
             document.getElementById("wdBalText").textContent = `${balStr} ETB`;
+
+            const gCnt = document.getElementById("profGameCount");
+            const wCnt = document.getElementById("profWalletCount");
+            if (gCnt) gCnt.textContent = String(appState.gameRounds || 0);
+            if (wCnt) wCnt.textContent = String(appState.walletCount || 0);
 
             document.getElementById("profNameText").textContent = isLogged ? activePhone : "Logged Out";
             document.getElementById("profAvatarLetter").textContent = isLogged ? activePhone.charAt(0).toUpperCase() : "L";
@@ -1846,16 +1951,17 @@
             appState.loggedIn = false;
             appState.phone = "";
             saveAppState();
-            showToast("Logged out");
+            showToast("Logged out", true);
             goPage("profile");
         }
 
-        function showToast(msg) {
+        function showToast(msg, isSuccess = false) {
             const el = document.getElementById("toastBanner");
             document.getElementById("toastText").textContent = msg;
+            el.classList.toggle("success-toast", Boolean(isSuccess));
             el.classList.remove("hidden");
             clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => el.classList.add("hidden"), 2800);
+            toastTimeout = setTimeout(() => el.classList.add("hidden"), 3200);
         }
 
         function hideToast() {
@@ -1877,6 +1983,10 @@
             if (pageName === "withdraw") {
                 document.getElementById("wdMinAlert").classList.remove("show");
             }
+            if (pageName === "standings") {
+                applyElapsedTournamentPoints();
+                renderStandingsFrom1To100(currentStandingsTab);
+            }
 
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -1884,8 +1994,10 @@
         function resetDepositEntryView() {
             document.getElementById("depositEntryBox").style.display = "flex";
             document.getElementById("depositConfirmPanel").style.display = "none";
-            document.getElementById("depositWaitNote").textContent = "";
-            document.getElementById("depStatusPill").textContent = "● Awaiting payment";
+            document.getElementById("depositFailBox").classList.remove("show");
+            document.getElementById("depositSuccessBox").classList.remove("show");
+            document.getElementById("depStatusPill").textContent = "● Ready to verify";
+            document.getElementById("depStatusPill").classList.remove("confirmed-pill");
             document.getElementById("depMinAlert").classList.remove("show");
         }
 
@@ -1938,7 +2050,7 @@
             document.getElementById("regPassInput").value = "";
             document.getElementById("regConfirmPassInput").value = "";
             saveAppState();
-            showToast("Registered successfully");
+            showToast("Registered successfully", true);
             goPage("home");
         }
 
@@ -1970,7 +2082,7 @@
             document.getElementById("loginPhoneInput").value = "09";
             document.getElementById("loginPassInput").value = "";
             saveAppState();
-            showToast("Logged in successfully");
+            showToast("Logged in successfully", true);
             goPage("home");
         }
 
@@ -2017,11 +2129,18 @@
                 showToast("Minimum withdrawal is 500 ETB. You cannot withdraw below 500 ETB.");
                 return;
             }
+            if (amt > Number(appState.balance || 0)) {
+                showToast("Error: Insufficient balance for withdrawal.");
+                return;
+            }
 
             alertBox.classList.remove("show");
+            appState.balance = Number((Number(appState.balance || 0) - amt).toFixed(2));
+            appState.walletCount = Number(appState.walletCount || 0) + 1;
+            saveAppState();
             document.getElementById("wdStatusText").textContent =
-                `${method} withdraw request for ${amt.toFixed(2)} ETB submitted. Wait for confirmation.`;
-            showToast("Withdraw request sent");
+                `${method} withdraw request for ${amt.toFixed(2)} ETB confirmed and deducted from balance.`;
+            showToast("Withdraw confirmed", true);
         }
 
         function renderWinners() {
@@ -2060,7 +2179,6 @@
             }, 1900);
         }
 
-        /* Auto-Scroll for Trending Games Only */
         function startTrendingAutoScroll() {
             const trendWrap = document.getElementById("trendingGrid");
             setInterval(() => {
@@ -2151,19 +2269,66 @@
             });
         }
 
-        function switchTournamentTab(tabName) {
-            currentStandingsTab = tabName;
-            document.getElementById("standingsTabLabel").textContent = `${tabName} • Ranks #4 to #100`;
-            renderStandingsFrom4To100(tabName);
+        /* Tournament Points Calculation:
+           - #1 = 74,624
+           - #2 = 69,830
+           - #3 = 42,520
+           - #4 = 41,660
+           - #5 to #20: +120 difference per rank going up (i.e. each step down is -120)
+           - #21 to #50: -420 per rank going down
+           - #51 to #100: -400 per rank going down
+           - Every 18 minutes: +160 points added to all ranks
+        */
+        function getTournamentPointsMap(tabName) {
+            const tabOffset = tabName === "YESTERDAY" ? -420 : tabName === "ARCHIVE" ? -840 : 0;
+            const liveBonus = Number(appState.tournamentBonusPts || 0) + tabOffset;
+
+            const ptsByRank = {};
+            ptsByRank[1] = 74624 + liveBonus;
+            ptsByRank[2] = 69830 + liveBonus;
+            ptsByRank[3] = 42520 + liveBonus;
+            ptsByRank[4] = 41660 + liveBonus;
+
+            // Ranks #5 to #20: each rank above is +120 higher than the one below
+            // So from #4 down to #20, each rank down decreases by 120
+            for (let r = 5; r <= 20; r++) {
+                ptsByRank[r] = ptsByRank[r - 1] - 120;
+            }
+
+            // Ranks #21 to #50: decreases by 420 per rank going down
+            for (let r = 21; r <= 50; r++) {
+                ptsByRank[r] = ptsByRank[r - 1] - 420;
+            }
+
+            // Ranks #51 to #100: decreases by 400 per rank going down
+            for (let r = 51; r <= 100; r++) {
+                ptsByRank[r] = Math.max(100, ptsByRank[r - 1] - 400);
+            }
+
+            return ptsByRank;
         }
 
-        function renderStandingsFrom4To100(tabName) {
+        function switchTournamentTab(tabName) {
+            currentStandingsTab = tabName;
+            document.getElementById("standingsTabLabel").textContent = `${tabName} • +160 pts every 18 mins • Ranks #4 to #100`;
+            renderStandingsFrom1To100(tabName);
+        }
+
+        function renderStandingsFrom1To100(tabName) {
+            const ptsMap = getTournamentPointsMap(tabName);
+
+            const p1 = document.getElementById("podiumPts1");
+            const p2 = document.getElementById("podiumPts2");
+            const p3 = document.getElementById("podiumPts3");
+            if (p1) p1.textContent = Number(ptsMap[1]).toLocaleString();
+            if (p2) p2.textContent = Number(ptsMap[2]).toLocaleString();
+            if (p3) p3.textContent = Number(ptsMap[3]).toLocaleString();
+
             const list = document.getElementById("standingsRowsList");
             list.innerHTML = "";
-            const offset = tabName === "YESTERDAY" ? 40 : tabName === "ARCHIVE" ? 80 : 0;
 
             for (let i = 4; i <= 100; i++) {
-                const pts = Math.max(150, 2100 - ((i - 4) * 18) - offset);
+                const pts = Number(ptsMap[i]);
                 let prize = "1,000 ETB";
                 if (i >= 4 && i <= 20) {
                     prize = "10,000 ETB";
@@ -2218,14 +2383,14 @@
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(val).catch(() => {});
             }
-            showToast(`Copied: ${val}`);
+            showToast(`Copied: ${val}`, true);
         }
 
         function copyValue(val) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(val).catch(() => {});
             }
-            showToast(`Copied: ${val}`);
+            showToast(`Copied: ${val}`, true);
         }
 
         function prepareDepositStep() {
@@ -2248,11 +2413,13 @@
             }
 
             alertBox.classList.remove("show");
+            document.getElementById("depositFailBox").classList.remove("show");
+            document.getElementById("depositSuccessBox").classList.remove("show");
             document.getElementById("depActiveAmtDisplay").textContent = `${amt} ETB`;
             document.getElementById("depStep1Heading").textContent =
-                `Send ${amt} ETB to this Telebirr account`;
-            document.getElementById("depositWaitNote").textContent = "";
-            document.getElementById("depStatusPill").textContent = "● Awaiting payment";
+                `Send ${amt} ETB to ${AGENT_RECEIVER_PHONE}`;
+            document.getElementById("depStatusPill").textContent = "● Ready to verify";
+            document.getElementById("depStatusPill").classList.remove("confirmed-pill");
             document.getElementById("depositEntryBox").style.display = "none";
             document.getElementById("depositConfirmPanel").style.display = "flex";
         }
@@ -2262,10 +2429,113 @@
             resetDepositEntryView();
         }
 
-        function confirmDepositWait() {
-            document.getElementById("depStatusPill").textContent = "● Pending confirmation";
-            document.getElementById("depositWaitNote").textContent =
-                "Wait for confirmation.";
+        /* Strict Auto-Confirm Deposit Verification:
+           1. Amount >= 500 ETB
+           2. SMS must reference receiver phone 0997791266
+           3. No other conflicting phone number (09xxxxxxxx / 2519xxxxxxxx) other than 0997791266
+           4. Must contain a valid Transaction ID (e.g. CE535PPHGP)
+           5. Neither the exact SMS nor the Transaction ID may have been used before
+           6. Automatically confirms and credits balance immediately
+        */
+        function confirmDepositAuto() {
+            const amt = parseFloat(document.getElementById("depAmtInput").value);
+            const rawSms = document.getElementById("confirmSmsInput").value.trim();
+            const failBox = document.getElementById("depositFailBox");
+            const successBox = document.getElementById("depositSuccessBox");
+            const pill = document.getElementById("depStatusPill");
+
+            failBox.classList.remove("show");
+            successBox.classList.remove("show");
+
+            function rejectDeposit(reason) {
+                pill.textContent = "✕ Rejected";
+                pill.classList.remove("confirmed-pill");
+                failBox.textContent = `Rejected: ${reason}`;
+                failBox.classList.add("show");
+                showToast(reason);
+            }
+
+            if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
+                rejectDeposit("Minimum deposit is 500 ETB.");
+                return;
+            }
+
+            if (!rawSms || rawSms.length < 10) {
+                rejectDeposit("Please paste the full confirmation SMS.");
+                return;
+            }
+
+            // Check receiver agent phone 0997791266
+            const hasAgentPhone = rawSms.includes(AGENT_RECEIVER_PHONE) || rawSms.includes("251997791266");
+            if (!hasAgentPhone) {
+                rejectDeposit(`Deposit failed: SMS must be sent to agent phone ${AGENT_RECEIVER_PHONE}.`);
+                return;
+            }
+
+            // Check for any other phone number different from 0997791266 / 251997791266
+            const phoneMatches = rawSms.match(/(?:\+?251|0)9\d{8}/g) || [];
+            const foreignPhones = phoneMatches.filter(p => {
+                const normalized = p.startsWith("+251")
+                    ? "0" + p.slice(4)
+                    : p.startsWith("251")
+                        ? "0" + p.slice(3)
+                        : p;
+                return normalized !== AGENT_RECEIVER_PHONE;
+            });
+            if (foreignPhones.length > 0) {
+                rejectDeposit(`Deposit failed: Another phone number (${foreignPhones[0]}) detected instead of ${AGENT_RECEIVER_PHONE}.`);
+                return;
+            }
+
+            // Extract Transaction ID (e.g. "Transaction ID: CE535PPHGP" or alphanumeric code of 6-14 chars with letters & digits)
+            let txId = "";
+            const txLabeledMatch = rawSms.match(/(?:transaction\s*(?:id|no|number|#)?\s*[:\-]?\s*)([A-Z0-9]{6,16})/i);
+            if (txLabeledMatch && txLabeledMatch[1]) {
+                txId = txLabeledMatch[1].toUpperCase();
+            } else {
+                const tokens = rawSms.replace(/[^A-Za-z0-9]/g, " ").split(/\s+/);
+                const candidate = tokens.find(t =>
+                    t.length >= 6 &&
+                    t.length <= 15 &&
+                    /[A-Z]/i.test(t) &&
+                    /\d/.test(t) &&
+                    !/^09\d{8}$/.test(t) &&
+                    !/^2519\d{8}$/.test(t) &&
+                    !/^\d+(?:\.\d+)?ETB$/i.test(t)
+                );
+                if (candidate) txId = candidate.toUpperCase();
+            }
+
+            if (!txId) {
+                rejectDeposit("Deposit failed: Valid Transaction ID not found in SMS.");
+                return;
+            }
+
+            // Check duplicate SMS or duplicate Transaction ID
+            const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
+            if (appState.usedSmsList.includes(normalizedSms)) {
+                rejectDeposit("Deposit failed: This SMS has already been used.");
+                return;
+            }
+            if (appState.usedTransactions.includes(txId)) {
+                rejectDeposit(`Deposit failed: Transaction ID ${txId} has already been used.`);
+                return;
+            }
+
+            // Mark Transaction ID & SMS as single-use and auto-confirm into balance
+            appState.usedTransactions.push(txId);
+            appState.usedSmsList.push(normalizedSms);
+            appState.balance = Number((Number(appState.balance || 0) + amt).toFixed(2));
+            appState.walletCount = Number(appState.walletCount || 0) + 1;
+            saveAppState();
+
+            pill.textContent = "● Confirmed";
+            pill.classList.add("confirmed-pill");
+            successBox.textContent =
+                `Auto-confirmed! ${amt.toFixed(2)} ETB added to balance (TX: ${txId} • To: ${AGENT_RECEIVER_PHONE}).`;
+            successBox.classList.add("show");
+            document.getElementById("confirmSmsInput").value = "";
+            showToast(`+${amt.toFixed(2)} ETB deposited automatically!`, true);
         }
     </script>
 </body>
