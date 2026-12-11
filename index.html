@@ -1430,12 +1430,12 @@
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
                 <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
-                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +160 pts / 18m • Top 100</div>
+                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +300 pts / 10m • -40,000 pts / 24h • Top 100</div>
 
                 <div class="timer-3box">
-                    <div class="time-unit-box" id="tournH">16<span>H</span></div>
-                    <div class="time-unit-box" id="tournM">14<span>M</span></div>
-                    <div class="time-unit-box" id="tournS">29<span>S</span></div>
+                    <div class="time-unit-box" id="tournH">24<span>H</span></div>
+                    <div class="time-unit-box" id="tournM">00<span>M</span></div>
+                    <div class="time-unit-box" id="tournS">00<span>S</span></div>
                 </div>
 
                 <div class="tourn-play-box">
@@ -1800,8 +1800,10 @@
         const MIN_TRANSACTION_ETB = 500;
         const BONUS_THRESHOLD_ETB = 5000; // 5,000 ETB and above gets 100% bonus (2x)
         const AGENT_RECEIVER_PHONE = "0997791266";
-        const TOURNAMENT_STEP_MS = 18 * 60 * 1000;
-        const TOURNAMENT_STEP_PTS = 160;
+        const TOURNAMENT_CYCLE_MS = 24 * 60 * 60 * 1000; // 24 Hours cycle
+        const TOURNAMENT_STEP_MS = 10 * 60 * 1000; // Every 10 minutes
+        const TOURNAMENT_STEP_PTS = 300; // +300 points every 10 minutes
+        const TOURNAMENT_RESET_DEDUCT_PTS = 40000; // Deduct 40,000 points when 24h finishes
         const INVITE_LINK = "https://ketelbit.app/invite";
 
         const WINNERS_ITEMS = [
@@ -1825,7 +1827,45 @@
             { day: "SUN", date: 13 }
         ];
 
-        const INITIAL_COUNTDOWN_SEC = (16 * 3600) + (14 * 60) + 49;
+        const INITIAL_COUNTDOWN_SEC = 24 * 3600;
+
+        const GLOBAL_USED_TX_KEY = "ketel_bit_global_used_tx_v1";
+        const GLOBAL_USED_SMS_KEY = "ketel_bit_global_used_sms_v1";
+
+        function getGlobalUsedTxList() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(GLOBAL_USED_TX_KEY) || "[]");
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function getGlobalUsedSmsList() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(GLOBAL_USED_SMS_KEY) || "[]");
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function markGlobalTxAndSmsUsed(txId, normalizedSms) {
+            const txList = getGlobalUsedTxList();
+            if (txId && !txList.includes(txId)) {
+                txList.push(txId);
+            }
+            const smsList = getGlobalUsedSmsList();
+            if (normalizedSms && !smsList.includes(normalizedSms)) {
+                smsList.push(normalizedSms);
+            }
+            try {
+                localStorage.setItem(GLOBAL_USED_TX_KEY, JSON.stringify(txList));
+                localStorage.setItem(GLOBAL_USED_SMS_KEY, JSON.stringify(smsList));
+            } catch (e) {}
+            if (txId && !appState.usedTransactions.includes(txId)) appState.usedTransactions.push(txId);
+            if (normalizedSms && !appState.usedSmsList.includes(normalizedSms)) appState.usedSmsList.push(normalizedSms);
+        }
 
         let appState = JSON.parse(localStorage.getItem("ketel_bit_full_state")) || {
             loggedIn: false,
@@ -1846,12 +1886,22 @@
         if (!Array.isArray(appState.registeredUsers)) appState.registeredUsers = [];
         if (!Array.isArray(appState.usedTransactions)) appState.usedTransactions = [];
         if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
+        appState.usedTransactions = Array.from(new Set([...appState.usedTransactions, ...getGlobalUsedTxList()]));
+        appState.usedSmsList = Array.from(new Set([...appState.usedSmsList, ...getGlobalUsedSmsList()]));
         if (typeof appState.tournamentBonusPts !== "number") appState.tournamentBonusPts = 0;
-        if (typeof appState.yourTournamentPts !== "number" || Number(appState.gameRounds || 0) <= 0) {
-            appState.yourTournamentPts = 0;
-        }
+        if (typeof appState.yourTournamentPts !== "number") appState.yourTournamentPts = 0;
         if (typeof appState.lastTournamentTickMs !== "number" || appState.lastTournamentTickMs <= 0) {
             appState.lastTournamentTickMs = Date.now();
+        }
+        // When logged out, active balance & points must remain 0 until user logs back in
+        if (!appState.loggedIn || !appState.phone) {
+            appState.loggedIn = false;
+            appState.phone = "";
+            appState.balance = 0;
+            appState.credit = 0;
+            appState.yourTournamentPts = 0;
+            appState.gameRounds = 0;
+            appState.walletCount = 0;
         }
 
         let timerTargetMs = Number(localStorage.getItem("ketel_bit_timer_target"));
@@ -1994,22 +2044,74 @@
             }, 5000);
         });
 
+        function persistCurrentUserAccountData() {
+            if (appState.loggedIn && appState.phone && Array.isArray(appState.registeredUsers)) {
+                const idx = appState.registeredUsers.findIndex(u => u.phone === appState.phone);
+                if (idx !== -1) {
+                    appState.registeredUsers[idx] = {
+                        ...appState.registeredUsers[idx],
+                        balance: Number(appState.balance || 0),
+                        credit: Number(appState.credit || 0),
+                        yourTournamentPts: Number(appState.yourTournamentPts || 0),
+                        gameRounds: Number(appState.gameRounds || 0),
+                        walletCount: Number(appState.walletCount || 0)
+                    };
+                }
+            }
+        }
+
         function saveAppState() {
+            persistCurrentUserAccountData();
             localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
             syncUI();
         }
 
+        function handleTournament24HourReset() {
+            appState.tournamentBonusPts = Number(appState.tournamentBonusPts || 0) - TOURNAMENT_RESET_DEDUCT_PTS;
+            appState.yourTournamentPts = Math.max(0, Number(appState.yourTournamentPts || 0) - TOURNAMENT_RESET_DEDUCT_PTS);
+            if (Array.isArray(appState.registeredUsers)) {
+                appState.registeredUsers = appState.registeredUsers.map(u => ({
+                    ...u,
+                    yourTournamentPts: Math.max(0, Number(u.yourTournamentPts || 0) - TOURNAMENT_RESET_DEDUCT_PTS)
+                }));
+            }
+            saveAppState();
+            renderStandingsBoard(currentStandingsTab);
+        }
+
         function applyElapsedTournamentPoints() {
             const now = Date.now();
+            let changed = false;
+
+            if (timerTargetMs && now >= timerTargetMs) {
+                const expiredMs = now - timerTargetMs;
+                const completedCycles = Math.floor(expiredMs / TOURNAMENT_CYCLE_MS) + 1;
+                const totalDeduct = completedCycles * TOURNAMENT_RESET_DEDUCT_PTS;
+                appState.tournamentBonusPts = Number(appState.tournamentBonusPts || 0) - totalDeduct;
+                appState.yourTournamentPts = Math.max(0, Number(appState.yourTournamentPts || 0) - totalDeduct);
+                if (Array.isArray(appState.registeredUsers)) {
+                    appState.registeredUsers = appState.registeredUsers.map(u => ({
+                        ...u,
+                        yourTournamentPts: Math.max(0, Number(u.yourTournamentPts || 0) - totalDeduct)
+                    }));
+                }
+                timerTargetMs = timerTargetMs + (completedCycles * TOURNAMENT_CYCLE_MS);
+                localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
+                changed = true;
+            }
+
             const elapsed = now - Number(appState.lastTournamentTickMs || now);
             if (elapsed >= TOURNAMENT_STEP_MS) {
                 const ticks = Math.floor(elapsed / TOURNAMENT_STEP_MS);
                 appState.tournamentBonusPts = Number(appState.tournamentBonusPts || 0) + (ticks * TOURNAMENT_STEP_PTS);
                 appState.lastTournamentTickMs = Number(appState.lastTournamentTickMs || now) + (ticks * TOURNAMENT_STEP_MS);
-                localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
-                return true;
+                changed = true;
             }
-            return false;
+
+            if (changed) {
+                saveAppState();
+            }
+            return changed;
         }
 
         function syncUI() {
@@ -2050,9 +2152,16 @@
         }
 
         function handleLogout() {
+            persistCurrentUserAccountData();
             appState.loggedIn = false;
             appState.phone = "";
+            appState.balance = 0;
+            appState.credit = 0;
+            appState.yourTournamentPts = 0;
+            appState.gameRounds = 0;
+            appState.walletCount = 0;
             saveAppState();
+            renderStandingsBoard(currentStandingsTab);
             showToast("Logged out", true);
             goPage("profile");
         }
@@ -2146,13 +2255,27 @@
                 return;
             }
 
-            appState.registeredUsers.push({ phone: phone, password: pass });
+            appState.registeredUsers.push({
+                phone: phone,
+                password: pass,
+                balance: 0,
+                credit: 0,
+                yourTournamentPts: 0,
+                gameRounds: 0,
+                walletCount: 0
+            });
             appState.loggedIn = true;
             appState.phone = phone;
+            appState.balance = 0;
+            appState.credit = 0;
+            appState.yourTournamentPts = 0;
+            appState.gameRounds = 0;
+            appState.walletCount = 0;
             document.getElementById("regPhoneInput").value = "09";
             document.getElementById("regPassInput").value = "";
             document.getElementById("regConfirmPassInput").value = "";
             saveAppState();
+            renderStandingsBoard(currentStandingsTab);
             showToast("Registered successfully", true);
             goPage("home");
         }
@@ -2182,9 +2305,15 @@
 
             appState.loggedIn = true;
             appState.phone = phone;
+            appState.balance = Number(matchedUser.balance || 0);
+            appState.credit = Number(matchedUser.credit || 0);
+            appState.yourTournamentPts = Number(matchedUser.yourTournamentPts || 0);
+            appState.gameRounds = Number(matchedUser.gameRounds || 0);
+            appState.walletCount = Number(matchedUser.walletCount || 0);
             document.getElementById("loginPhoneInput").value = "09";
             document.getElementById("loginPassInput").value = "";
             saveAppState();
+            renderStandingsBoard(currentStandingsTab);
             showToast("Logged in successfully", true);
             goPage("home");
         }
@@ -2375,32 +2504,31 @@
         }
 
         function getPlayedPoints() {
-            if (Number(appState.gameRounds || 0) <= 0) {
+            if (!appState.loggedIn || !appState.phone) {
                 return 0;
             }
             return Math.max(0, Math.round(Number(appState.yourTournamentPts || 0)));
         }
 
         function buildSortedTournamentPlayers(tabName) {
-            const tabOffset = tabName === "YESTERDAY" ? -420 : tabName === "ARCHIVE" ? -840 : 0;
+            const tabOffset = tabName === "YESTERDAY" ? -300 : tabName === "ARCHIVE" ? -600 : 0;
             const liveBonus = Number(appState.tournamentBonusPts || 0) + tabOffset;
 
-            const base1 = 74624 + liveBonus;
-            const base2 = 69830 + liveBonus;
-            const base3 = 42520 + liveBonus;
-            const base4 = 41660 + liveBonus;
+            const base1 = Math.max(0, 18000 + liveBonus);
+            const base2 = Math.max(0, 17400 + liveBonus);
+            const base3 = Math.max(0, 16800 + liveBonus);
 
             const players = [
                 { id: "p1", name: "100@", pts: base1, isYou: false },
                 { id: "p2", name: "Nesant", pts: base2, isYou: false },
-                { id: "p3", name: "Nablis", pts: base3, isYou: false },
-                { id: "p4", name: "Player 004", pts: base4, isYou: false }
+                { id: "p3", name: "Nablis", pts: base3, isYou: false }
             ];
 
-            let prevPts = base4;
-            for (let r = 5; r <= 100; r++) {
-                const step = r <= 20 ? 120 : (r <= 50 ? 420 : 400);
-                prevPts = Math.max(100, prevPts - step);
+            let prevPts = base3;
+            for (let r = 4; r <= 100; r++) {
+                // Rank 4..20: -370 each | Rank 21..50: -140 each | Rank 51..100: -86 each
+                const step = r <= 20 ? 370 : (r <= 50 ? 140 : 86);
+                prevPts = Math.max(0, prevPts - step);
                 players.push({
                     id: `p${r}`,
                     name: `Player ${String(r).padStart(3, "0")}`,
@@ -2442,7 +2570,7 @@
 
         function switchTournamentTab(tabName) {
             currentStandingsTab = tabName;
-            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +160 pts / 18m • Top 100`;
+            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +300 pts / 10m • -40,000 pts / 24h • Top 100`;
             renderStandingsBoard(tabName);
         }
 
@@ -2506,6 +2634,7 @@
                     timerTargetMs = now + (INITIAL_COUNTDOWN_SEC * 1000);
                     localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
                     diffSec = INITIAL_COUNTDOWN_SEC;
+                    handleTournament24HourReset();
                 }
                 updateTimerBoxes("tournH", "tournM", "tournS", diffSec);
                 updateTimerBoxes("cbH", "cbM", "cbS", diffSec);
@@ -2591,117 +2720,145 @@
             return false;
         }
 
-        function confirmDepositAuto() {
-            const amt = parseFloat(document.getElementById("depAmtInput").value);
-            const rawSms = document.getElementById("confirmSmsInput").value.trim();
-            const failBox = document.getElementById("depositFailBox");
-            const successBox = document.getElementById("depositSuccessBox");
-            const pill = document.getElementById("depStatusPill");
+        let isDepositProcessing = false;
 
-            failBox.classList.remove("show");
-            successBox.classList.remove("show");
-            document.getElementById("playNowAfterDepBtn").style.display = "none";
-
-            function rejectDeposit(reason) {
-                pill.textContent = "✕ Rejected";
-                pill.classList.remove("confirmed-pill");
-                failBox.textContent = `Rejected: ${reason}`;
-                failBox.classList.add("show");
-                showToast(reason);
+        function extractAllTransactionIdsFromSms(rawSms) {
+            const ids = new Set();
+            const txLabeledMatches = rawSms.matchAll(/(?:transaction\s*(?:id|no|number|#)?\s*(?:is|:|\-)?\s*)([A-Z0-9]{6,16})/gi);
+            for (const m of txLabeledMatches) {
+                if (m && m[1]) ids.add(m[1].toUpperCase());
             }
-
-            if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
-                rejectDeposit("Minimum deposit is 500 ETB.");
-                return;
+            const receiptUrlMatches = rawSms.matchAll(/ethiotelecom\.et\/receipt\/([A-Z0-9]{6,16})/gi);
+            for (const m of receiptUrlMatches) {
+                if (m && m[1]) ids.add(m[1].toUpperCase());
             }
-
-            if (!rawSms || rawSms.length < 10) {
-                rejectDeposit("Please paste the full confirmation SMS.");
-                return;
-            }
-
-            const phoneMatches = rawSms.match(/(?:\+?251|0)9[0-9*]{8}/g) || [];
-            const hasAgentPhone = phoneMatches.some(p => isMatchingAgentTelebirrPhone(p));
-            if (!hasAgentPhone) {
-                rejectDeposit(`Deposit failed: SMS must be transferred to ${AGENT_RECEIVER_PHONE} (or 2519****1266).`);
-                return;
-            }
-
-            const foreignPhones = phoneMatches.filter(p => !isMatchingAgentTelebirrPhone(p));
-            if (foreignPhones.length > 0) {
-                rejectDeposit(`Deposit failed: Another phone number (${foreignPhones[0]}) detected instead of ${AGENT_RECEIVER_PHONE}.`);
-                return;
-            }
-
-            const transferredAmtMatch = rawSms.match(/(?:transferred|paid|sent)\s+(?:ETB\s*)?([0-9,]+(?:\.\d{1,2})?)\s*(?:ETB)?/i);
-            if (transferredAmtMatch && transferredAmtMatch[1]) {
-                const smsAmt = parseFloat(transferredAmtMatch[1].replace(/,/g, ""));
-                if (!isNaN(smsAmt) && Math.abs(smsAmt - amt) > 0.01) {
-                    rejectDeposit(`Deposit failed: SMS amount (${smsAmt.toFixed(2)} ETB) does not match entered deposit (${amt.toFixed(2)} ETB).`);
-                    return;
-                }
-            }
-
-            let txId = "";
-            const txLabeledMatch = rawSms.match(/(?:transaction\s*(?:id|no|number|#)?\s*(?:is|:|\-)?\s*)([A-Z0-9]{6,16})/i);
-            const receiptUrlMatch = rawSms.match(/ethiotelecom\.et\/receipt\/([A-Z0-9]{6,16})/i);
-
-            if (txLabeledMatch && txLabeledMatch[1]) {
-                txId = txLabeledMatch[1].toUpperCase();
-            } else if (receiptUrlMatch && receiptUrlMatch[1]) {
-                txId = receiptUrlMatch[1].toUpperCase();
-            } else {
-                const tokens = rawSms.replace(/[^A-Za-z0-9]/g, " ").split(/\s+/);
-                const candidate = tokens.find(t =>
+            const tokens = rawSms.replace(/[^A-Za-z0-9]/g, " ").split(/\s+/);
+            for (const t of tokens) {
+                if (
                     t.length >= 6 &&
                     t.length <= 15 &&
                     /[A-Z]/i.test(t) &&
                     /\d/.test(t) &&
                     !/^09\d{8}$/.test(t) &&
                     !/^2519\d{8}$/.test(t) &&
-                    !/^\d+(?:\.\d+)?ETB$/i.test(t)
-                );
-                if (candidate) txId = candidate.toUpperCase();
+                    !/^\d+(?:\.\d+)?ETB$/i.test(t) &&
+                    !/^ETB\d+/i.test(t)
+                ) {
+                    ids.add(t.toUpperCase());
+                }
             }
+            return Array.from(ids);
+        }
 
-            if (!txId) {
-                rejectDeposit("Deposit failed: Valid Transaction ID not found in SMS.");
-                return;
+        function confirmDepositAuto() {
+            if (isDepositProcessing) return;
+            isDepositProcessing = true;
+
+            try {
+                const amt = parseFloat(document.getElementById("depAmtInput").value);
+                const rawSms = document.getElementById("confirmSmsInput").value.trim();
+                const failBox = document.getElementById("depositFailBox");
+                const successBox = document.getElementById("depositSuccessBox");
+                const pill = document.getElementById("depStatusPill");
+
+                failBox.classList.remove("show");
+                successBox.classList.remove("show");
+                document.getElementById("playNowAfterDepBtn").style.display = "none";
+
+                function rejectDeposit(reason) {
+                    pill.textContent = "✕ Rejected";
+                    pill.classList.remove("confirmed-pill");
+                    failBox.textContent = `Rejected: ${reason}`;
+                    failBox.classList.add("show");
+                    showToast(reason);
+                }
+
+                if (!appState.loggedIn || !appState.phone) {
+                    rejectDeposit("Please Login or Register first before depositing.");
+                    return;
+                }
+
+                if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
+                    rejectDeposit("Minimum deposit is 500 ETB.");
+                    return;
+                }
+
+                if (!rawSms || rawSms.length < 10) {
+                    rejectDeposit("Please paste the full confirmation SMS.");
+                    return;
+                }
+
+                const phoneMatches = rawSms.match(/(?:\+?251|0)9[0-9*]{8}/g) || [];
+                const hasAgentPhone = phoneMatches.some(p => isMatchingAgentTelebirrPhone(p));
+                if (!hasAgentPhone) {
+                    rejectDeposit(`Deposit failed: SMS must be transferred to ${AGENT_RECEIVER_PHONE} (or 2519****1266).`);
+                    return;
+                }
+
+                const foreignPhones = phoneMatches.filter(p => !isMatchingAgentTelebirrPhone(p));
+                if (foreignPhones.length > 0) {
+                    rejectDeposit(`Deposit failed: Another phone number (${foreignPhones[0]}) detected instead of ${AGENT_RECEIVER_PHONE}.`);
+                    return;
+                }
+
+                const transferredAmtMatch = rawSms.match(/(?:transferred|paid|sent)\s+(?:ETB\s*)?([0-9,]+(?:\.\d{1,2})?)\s*(?:ETB)?/i);
+                if (transferredAmtMatch && transferredAmtMatch[1]) {
+                    const smsAmt = parseFloat(transferredAmtMatch[1].replace(/,/g, ""));
+                    if (!isNaN(smsAmt) && Math.abs(smsAmt - amt) > 0.01) {
+                        rejectDeposit(`Deposit failed: SMS amount (${smsAmt.toFixed(2)} ETB) does not match entered deposit (${amt.toFixed(2)} ETB).`);
+                        return;
+                    }
+                }
+
+                const allTxIds = extractAllTransactionIdsFromSms(rawSms);
+                if (allTxIds.length === 0) {
+                    rejectDeposit("Deposit failed: Valid Transaction ID not found in SMS.");
+                    return;
+                }
+
+                const primaryTxId = allTxIds[0];
+                const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
+                const globalUsedSms = getGlobalUsedSmsList();
+                const globalUsedTx = getGlobalUsedTxList();
+
+                if (appState.usedSmsList.includes(normalizedSms) || globalUsedSms.includes(normalizedSms)) {
+                    rejectDeposit("Deposit failed: This SMS has already been used.");
+                    return;
+                }
+
+                const reusedTx = allTxIds.find(id => appState.usedTransactions.includes(id) || globalUsedTx.includes(id));
+                if (reusedTx) {
+                    rejectDeposit(`Deposit failed: Transaction ID ${reusedTx} has already been used.`);
+                    return;
+                }
+
+                // Lock every extracted TX ID and the SMS permanently BEFORE crediting balance
+                allTxIds.forEach(id => markGlobalTxAndSmsUsed(id, normalizedSms));
+
+                const calc = computeDepositCredit(amt);
+                appState.balance = Number((Number(appState.balance || 0) + calc.totalCredited).toFixed(2));
+                appState.credit = Number((Number(appState.credit || 0) + calc.bonusAmount).toFixed(2));
+                appState.walletCount = Number(appState.walletCount || 0) + 1;
+                saveAppState();
+
+                pill.textContent = calc.hasBonus ? "● 100% Bonus Confirmed" : "● Confirmed";
+                pill.classList.add("confirmed-pill");
+
+                if (calc.hasBonus) {
+                    successBox.textContent =
+                        `Auto-confirmed! ${amt.toLocaleString()} ETB + ${calc.bonusAmount.toLocaleString()} ETB (100% Bonus) = ${calc.totalCredited.toLocaleString()}.00 ETB added to balance (TX: ${primaryTxId}). You can now play any game!`;
+                } else {
+                    successBox.textContent =
+                        `Auto-confirmed! ${calc.totalCredited.toFixed(2)} ETB added to balance (TX: ${primaryTxId} • To: ${AGENT_RECEIVER_PHONE}). You can now play any game!`;
+                }
+
+                successBox.classList.add("show");
+                document.getElementById("playNowAfterDepBtn").style.display = "block";
+                document.getElementById("confirmSmsInput").value = "";
+                showToast(`+${calc.totalCredited.toFixed(2)} ETB ready in your balance!`, true);
+            } finally {
+                isDepositProcessing = false;
             }
-
-            const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
-            if (appState.usedSmsList.includes(normalizedSms)) {
-                rejectDeposit("Deposit failed: This SMS has already been used.");
-                return;
-            }
-            if (appState.usedTransactions.includes(txId)) {
-                rejectDeposit(`Deposit failed: Transaction ID ${txId} has already been used.`);
-                return;
-            }
-
-            const calc = computeDepositCredit(amt);
-            appState.usedTransactions.push(txId);
-            appState.usedSmsList.push(normalizedSms);
-            appState.balance = Number((Number(appState.balance || 0) + calc.totalCredited).toFixed(2));
-            appState.credit = Number((Number(appState.credit || 0) + calc.bonusAmount).toFixed(2));
-            appState.walletCount = Number(appState.walletCount || 0) + 1;
-            saveAppState();
-
-            pill.textContent = calc.hasBonus ? "● 100% Bonus Confirmed" : "● Confirmed";
-            pill.classList.add("confirmed-pill");
-
-            if (calc.hasBonus) {
-                successBox.textContent =
-                    `Auto-confirmed! ${amt.toLocaleString()} ETB + ${calc.bonusAmount.toLocaleString()} ETB (100% Bonus) = ${calc.totalCredited.toLocaleString()}.00 ETB added to balance (TX: ${txId}). You can now play any game!`;
-            } else {
-                successBox.textContent =
-                    `Auto-confirmed! ${calc.totalCredited.toFixed(2)} ETB added to balance (TX: ${txId} • To: ${AGENT_RECEIVER_PHONE}). You can now play any game!`;
-            }
-
-            successBox.classList.add("show");
-            document.getElementById("playNowAfterDepBtn").style.display = "block";
-            document.getElementById("confirmSmsInput").value = "";
-            showToast(`+${calc.totalCredited.toFixed(2)} ETB ready in your balance!`, true);
         }
     </script>
 </body>
