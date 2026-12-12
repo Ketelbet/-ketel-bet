@@ -1430,7 +1430,7 @@
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
                 <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
-                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +300 pts / 10m • -40,000 pts / 24h • Top 100</div>
+                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +1500/+400/+200 pts / 30m • 24h Reset • Top 100</div>
 
                 <div class="timer-3box">
                     <div class="time-unit-box" id="tournH">24<span>H</span></div>
@@ -1798,12 +1798,10 @@
         }
 
         const MIN_TRANSACTION_ETB = 500;
-        const BONUS_THRESHOLD_ETB = 5000; // 5,000 ETB and above gets 100% bonus (2x)
+        const BONUS_THRESHOLD_ETB = 5000;
         const AGENT_RECEIVER_PHONE = "0997791266";
         const TOURNAMENT_CYCLE_MS = 24 * 60 * 60 * 1000; // 24 Hours cycle
-        const TOURNAMENT_STEP_MS = 10 * 60 * 1000; // Every 10 minutes
-        const TOURNAMENT_STEP_PTS = 300; // +300 points every 10 minutes
-        const TOURNAMENT_RESET_DEDUCT_PTS = 40000; // Deduct 40,000 points when 24h finishes
+        const TOURNAMENT_STEP_MS = 30 * 60 * 1000; // Every 30 minutes
         const INVITE_LINK = "https://ketelbit.app/invite";
 
         const WINNERS_ITEMS = [
@@ -1878,7 +1876,7 @@
             registeredUsers: [],
             usedTransactions: [],
             usedSmsList: [],
-            tournamentBonusPts: 0,
+            tournamentHalfHourTicks: 0,
             yourTournamentPts: 0,
             lastTournamentTickMs: Date.now()
         };
@@ -1888,12 +1886,13 @@
         if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
         appState.usedTransactions = Array.from(new Set([...appState.usedTransactions, ...getGlobalUsedTxList()]));
         appState.usedSmsList = Array.from(new Set([...appState.usedSmsList, ...getGlobalUsedSmsList()]));
-        if (typeof appState.tournamentBonusPts !== "number") appState.tournamentBonusPts = 0;
+        if (typeof appState.tournamentHalfHourTicks !== "number" || appState.tournamentHalfHourTicks < 0) {
+            appState.tournamentHalfHourTicks = 0;
+        }
         if (typeof appState.yourTournamentPts !== "number") appState.yourTournamentPts = 0;
         if (typeof appState.lastTournamentTickMs !== "number" || appState.lastTournamentTickMs <= 0) {
             appState.lastTournamentTickMs = Date.now();
         }
-        // When logged out, active balance & points must remain 0 until user logs back in
         if (!appState.loggedIn || !appState.phone) {
             appState.loggedIn = false;
             appState.phone = "";
@@ -1920,7 +1919,7 @@
             if (base >= BONUS_THRESHOLD_ETB) {
                 return {
                     baseAmount: base,
-                    bonusAmount: base, // 100% bonus
+                    bonusAmount: base,
                     totalCredited: base * 2,
                     hasBonus: true
                 };
@@ -2066,13 +2065,14 @@
             syncUI();
         }
 
-        function handleTournament24HourReset() {
-            appState.tournamentBonusPts = Number(appState.tournamentBonusPts || 0) - TOURNAMENT_RESET_DEDUCT_PTS;
-            appState.yourTournamentPts = Math.max(0, Number(appState.yourTournamentPts || 0) - TOURNAMENT_RESET_DEDUCT_PTS);
+        function resetTournamentToStart() {
+            appState.tournamentHalfHourTicks = 0;
+            appState.yourTournamentPts = 0;
+            appState.lastTournamentTickMs = Date.now();
             if (Array.isArray(appState.registeredUsers)) {
                 appState.registeredUsers = appState.registeredUsers.map(u => ({
                     ...u,
-                    yourTournamentPts: Math.max(0, Number(u.yourTournamentPts || 0) - TOURNAMENT_RESET_DEDUCT_PTS)
+                    yourTournamentPts: 0
                 }));
             }
             saveAppState();
@@ -2086,24 +2086,24 @@
             if (timerTargetMs && now >= timerTargetMs) {
                 const expiredMs = now - timerTargetMs;
                 const completedCycles = Math.floor(expiredMs / TOURNAMENT_CYCLE_MS) + 1;
-                const totalDeduct = completedCycles * TOURNAMENT_RESET_DEDUCT_PTS;
-                appState.tournamentBonusPts = Number(appState.tournamentBonusPts || 0) - totalDeduct;
-                appState.yourTournamentPts = Math.max(0, Number(appState.yourTournamentPts || 0) - totalDeduct);
+                timerTargetMs = timerTargetMs + (completedCycles * TOURNAMENT_CYCLE_MS);
+                localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
+                appState.tournamentHalfHourTicks = 0;
+                appState.yourTournamentPts = 0;
+                appState.lastTournamentTickMs = now;
                 if (Array.isArray(appState.registeredUsers)) {
                     appState.registeredUsers = appState.registeredUsers.map(u => ({
                         ...u,
-                        yourTournamentPts: Math.max(0, Number(u.yourTournamentPts || 0) - totalDeduct)
+                        yourTournamentPts: 0
                     }));
                 }
-                timerTargetMs = timerTargetMs + (completedCycles * TOURNAMENT_CYCLE_MS);
-                localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
                 changed = true;
             }
 
             const elapsed = now - Number(appState.lastTournamentTickMs || now);
             if (elapsed >= TOURNAMENT_STEP_MS) {
                 const ticks = Math.floor(elapsed / TOURNAMENT_STEP_MS);
-                appState.tournamentBonusPts = Number(appState.tournamentBonusPts || 0) + (ticks * TOURNAMENT_STEP_PTS);
+                appState.tournamentHalfHourTicks = Number(appState.tournamentHalfHourTicks || 0) + ticks;
                 appState.lastTournamentTickMs = Number(appState.lastTournamentTickMs || now) + (ticks * TOURNAMENT_STEP_MS);
                 changed = true;
             }
@@ -2510,29 +2510,48 @@
             return Math.max(0, Math.round(Number(appState.yourTournamentPts || 0)));
         }
 
+        function getBaseRankPoints(rank) {
+            if (rank === 1) return 4200;
+            if (rank === 2) return 4140;
+            if (rank === 3) return 3980;
+            let pts = 3980;
+            for (let r = 4; r <= rank; r++) {
+                if (r <= 20) {
+                    pts -= 76;
+                } else if (r <= 50) {
+                    pts -= 42;
+                } else {
+                    pts -= 110;
+                }
+            }
+            return Math.max(0, pts);
+        }
+
+        function getHalfHourIncrementForRank(rank) {
+            if (rank <= 20) return 1500;
+            if (rank <= 50) return 400;
+            return 200;
+        }
+
         function buildSortedTournamentPlayers(tabName) {
-            const tabOffset = tabName === "YESTERDAY" ? -300 : tabName === "ARCHIVE" ? -600 : 0;
-            const liveBonus = Number(appState.tournamentBonusPts || 0) + tabOffset;
+            const tabTicksOffset = tabName === "YESTERDAY" ? -1 : tabName === "ARCHIVE" ? -2 : 0;
+            const halfHourTicks = Math.max(0, Number(appState.tournamentHalfHourTicks || 0) + tabTicksOffset);
 
-            const base1 = Math.max(0, 18000 + liveBonus);
-            const base2 = Math.max(0, 17400 + liveBonus);
-            const base3 = Math.max(0, 16800 + liveBonus);
+            const namesByRank = {
+                1: "100@",
+                2: "Nesant",
+                3: "Nablis"
+            };
 
-            const players = [
-                { id: "p1", name: "100@", pts: base1, isYou: false },
-                { id: "p2", name: "Nesant", pts: base2, isYou: false },
-                { id: "p3", name: "Nablis", pts: base3, isYou: false }
-            ];
-
-            let prevPts = base3;
-            for (let r = 4; r <= 100; r++) {
-                // Rank 4..20: -370 each | Rank 21..50: -140 each | Rank 51..100: -86 each
-                const step = r <= 20 ? 370 : (r <= 50 ? 140 : 86);
-                prevPts = Math.max(0, prevPts - step);
+            const players = [];
+            for (let r = 1; r <= 100; r++) {
+                const basePts = getBaseRankPoints(r);
+                const incPer30m = getHalfHourIncrementForRank(r);
+                const totalPts = Math.max(0, basePts + (halfHourTicks * incPer30m));
                 players.push({
                     id: `p${r}`,
-                    name: `Player ${String(r).padStart(3, "0")}`,
-                    pts: prevPts,
+                    name: namesByRank[r] || `Player ${String(r).padStart(3, "0")}`,
+                    pts: totalPts,
                     isYou: false
                 });
             }
@@ -2570,7 +2589,7 @@
 
         function switchTournamentTab(tabName) {
             currentStandingsTab = tabName;
-            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +300 pts / 10m • -40,000 pts / 24h • Top 100`;
+            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +1500/+400/+200 pts / 30m • 24h Reset • Top 100`;
             renderStandingsBoard(tabName);
         }
 
@@ -2634,7 +2653,7 @@
                     timerTargetMs = now + (INITIAL_COUNTDOWN_SEC * 1000);
                     localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
                     diffSec = INITIAL_COUNTDOWN_SEC;
-                    handleTournament24HourReset();
+                    resetTournamentToStart();
                 }
                 updateTimerBoxes("tournH", "tournM", "tournS", diffSec);
                 updateTimerBoxes("cbH", "cbM", "cbS", diffSec);
@@ -2832,7 +2851,6 @@
                     return;
                 }
 
-                // Lock every extracted TX ID and the SMS permanently BEFORE crediting balance
                 allTxIds.forEach(id => markGlobalTxAndSmsUsed(id, normalizedSms));
 
                 const calc = computeDepositCredit(amt);
