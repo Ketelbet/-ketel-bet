@@ -1430,7 +1430,7 @@
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
                 <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
-                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +1500/+400/+200 pts / 30m • 24h Reset • Top 100</div>
+                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +1490/+840/+790 pts / 1h • 24h Reset • Top 100</div>
 
                 <div class="timer-3box">
                     <div class="time-unit-box" id="tournH">24<span>H</span></div>
@@ -1801,7 +1801,7 @@
         const BONUS_THRESHOLD_ETB = 5000;
         const AGENT_RECEIVER_PHONE = "0997791266";
         const TOURNAMENT_CYCLE_MS = 24 * 60 * 60 * 1000; // 24 Hours cycle
-        const TOURNAMENT_STEP_MS = 30 * 60 * 1000; // Every 30 minutes
+        const TOURNAMENT_STEP_MS = 60 * 60 * 1000; // Every 1 hour
         const INVITE_LINK = "https://ketelbit.app/invite";
 
         const WINNERS_ITEMS = [
@@ -2511,26 +2511,26 @@
         }
 
         function getBaseRankPoints(rank) {
-            if (rank === 1) return 4200;
-            if (rank === 2) return 4140;
-            if (rank === 3) return 3980;
-            let pts = 3980;
+            if (rank === 1) return 4490;
+            if (rank === 2) return 4240;
+            if (rank === 3) return 3996;
+            let pts = 3996;
             for (let r = 4; r <= rank; r++) {
                 if (r <= 20) {
-                    pts -= 76;
+                    pts -= 64;
                 } else if (r <= 50) {
-                    pts -= 42;
+                    pts -= 66;
                 } else {
-                    pts -= 110;
+                    pts -= 39;
                 }
             }
             return Math.max(0, pts);
         }
 
         function getHalfHourIncrementForRank(rank) {
-            if (rank <= 20) return 1500;
-            if (rank <= 50) return 400;
-            return 200;
+            if (rank <= 20) return 1490;
+            if (rank <= 50) return 840;
+            return 790;
         }
 
         function buildSortedTournamentPlayers(tabName) {
@@ -2589,7 +2589,7 @@
 
         function switchTournamentTab(tabName) {
             currentStandingsTab = tabName;
-            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +1500/+400/+200 pts / 30m • 24h Reset • Top 100`;
+            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +1490/+840/+790 pts / 1h • 24h Reset • Top 100`;
             renderStandingsBoard(tabName);
         }
 
