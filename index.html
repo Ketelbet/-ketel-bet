@@ -1214,7 +1214,7 @@
                         <path d="M28 20 L34 21" stroke="#c8e6c9" stroke-width="1.3" stroke-linecap="round" fill="none" />
                     </svg>
                 </div>
-                <div class="brand-title"><span>ቅጠል</span><span>ቢት</span></div>
+
             </div>
 
             <!-- Guest Login / Register Buttons -->
@@ -1886,6 +1886,12 @@
         if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
         appState.usedTransactions = Array.from(new Set([...appState.usedTransactions, ...getGlobalUsedTxList()]));
         appState.usedSmsList = Array.from(new Set([...appState.usedSmsList, ...getGlobalUsedSmsList()]));
+        if (appState.standingsRuleVersion !== "v2_4490_hourly") {
+            appState.standingsRuleVersion = "v2_4490_hourly";
+            appState.tournamentHalfHourTicks = 0;
+            appState.lastTournamentTickMs = Date.now();
+            localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
+        }
         if (typeof appState.tournamentHalfHourTicks !== "number" || appState.tournamentHalfHourTicks < 0) {
             appState.tournamentHalfHourTicks = 0;
         }
