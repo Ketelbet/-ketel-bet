@@ -1,3 +1,214 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Customize
+Labs
+New notebook
+የዲፖዚት ማረጋገጫ ኮድ ማስተካከያ
+Krar Mezmur Guide
+* ። * ። * ። * **24 ሰዓት ሲሞላ:** ሰዓቱ ሲጠናቀቅ ወደ መነሻ
+The Complete Fixed Web App Code Here is the complete, corrected code implementing all the exact standing points, ranking intervals, and 30-minute score increments
+የተስተካከሉ ነገሮች (Fixed Features) * **ቅጠል ቤት (Leaf House) Standing / Leaderboard Ranks & Point Logic**:
+የኮድ ማስተካከያና ማሻሻያ
+የዲፖዚት ማስተካከያ ኮድ
+የቅጠል ቢት ኮድ ማስተካከያ
+የቢቲንግ ሳይት ዝግጅት
+Conversation with Gemini
+አንድ ትራንዛክሽን ነበር ወይም ኤስኤምኤሱ የሚያገለግለው አንዴ ብቻ ነው ከዛ በኋላ ሌላ ሰው ቢሞክረው ውድቅ እንዲሆን አንዴ ዲፖዚት የተደረገ በሌላ ስልክ ዲፖዚት እንዳይደረግ ታደርጋለህ ወይም አንድ ትራንዛክሽን ነበር ወይም አንድ ጊዜ የተደረገ ክፍያ አንዴ ብቻ እንዲያገለግል ታደርጋለህ። ዲፖዚቱ ትክክለኛውን ትራንዛክሽን ነበር ወይም ትክክለኛውን ኤስኤምኤስ አስገብቼ ዲፖዚት አልሰralኝም እና ትክክለኛውን ዲፖዚት ሲገባ እንዲሰራ ታደርገዋለህ። ማለት እኔ እንዳይሰራ አግደው ያልኩት ከዚህ በፊት የተጠቀምንበት ትራንዛክሽን ነበር ከሆነ ወይም ወደ ሌላ ቁጥር የተላከ ከሆነ ነው እንጂ የሚሰራውን አትቀበል አላልኩም። ስለዚህ አሁን ይህንን ትራንዛክሽን ነበር አልሰራልኝ ስላለ እንዲሰራ አድርገህ ታስገባዋለህ። ትክክለኛውን ብቻ እንዲሰራ አድርገህ ማለት ነው የምታስገባው። በሌላ ቁጥር ከሆነ ወይም ተደጋግሞ የገባ ከሆነ እንዳይሰራ ታደርገዋለህ።
+
+አሁን በላከው index (30).html ፋይል ውስጥ ያለውን የዲፖዚት ማረጋገጫ (confirmDepositAuto) ስንመለከት፣ ቀደም ሲል ጥቅም ላይ የዋሉ ትራንዛክሽን ቁጥሮች (usedTransactions) እና ኤስኤምኤሶች (usedSmsList) እንዳይደገሙ፣ እንዲሁም ወደ ሌላ ስልክ (0997791266 / 251997791266 ካልሆነ) የተላከ እንዳይሰራ የሚከለክል ኮድ አለው።   
+index (30).html
+
+ነገር ግን ትክክለኛ የሆነ አዲስ ትራንዛክሽን ነበር ወይም ኤስኤምኤስ ገብቶ እንዳይሰራ ሊያደርጉ የሚችሉ ነገሮች (ለምሳሌ የTransaction ID ቅርጸት/ርዝመት፣ ወይም በኤስኤምኤሱ ውስጥ ቁጥር ብቻ ወይም ፊደልና ቁጥር የተቀላቀለ ኮድ መኖር፣ ወይም በተለያዩ ስልኮች/አካውንቶች አንድ ኮድ አንዴ ብቻ እንዲያገለግል ማድረግ) በትክክል እንዲሰሩ እና አላስፈላጊ ውድቅ ማድረግ (false rejection) እንዳይኖር የተስተካከለውን confirmDepositAuto ስክሪፕት ከታች አዘጋጅቻለሁ።
+
+የተስተካከለው የዲፖዚት ማረጋገጫ ኮድ (confirmDepositAuto)
+በፋይልህ ውስጥ ያለውን የ confirmDepositAuto function በሚከተለው በመተካት መጠቀም ትችላለህ፦
+
+JavaScript
+function extractTransactionId(rawSms) {
+    // 1. ግልጽ የሆነ Transaction ID / Txn / Ref መለያ ካለ
+    const labeledMatch = rawSms.match(
+        /(?:transaction\s*(?:id|no|number|#)?|txn\s*(?:id|no)?|ref(?:erence)?\s*(?:no|id)?|receipt\s*(?:no|id)?)\s*[:\-]?\s*([A-Z0-9_-]{5,20})/i
+    );
+    if (labeledMatch && labeledMatch[1]) {
+        return labeledMatch[1].toUpperCase();
+    }
+
+    // 2. በኤስኤምኤሱ ውስጥ ያሉ ኮዶችን መፈለግ (ስልክ ቁጥርን እና መጠንን በማግለል)
+    const tokens = rawSms
+        .replace(/(\d+(?:\.\d+)?)\s*(?:etb|birr)/gi, " ")
+        .replace(/(?:\+?251|0)9\d{8}/g, " ")
+        .replace(/[^A-Za-z0-9]/g, " ")
+        .split(/\s+/)
+        .filter(Boolean);
+
+    // በቅድሚያ ፊደል እና ቁጥር ያላቸውን ኮዶች መፈለግ (ለምሳሌ CE535PPHGP)
+    const alphaNumCode = tokens.find(t =>
+        t.length >= 5 &&
+        t.length <= 18 &&
+        /[A-Z]/i.test(t) &&
+        /\d/.test(t)
+    );
+    if (alphaNumCode) return alphaNumCode.toUpperCase();
+
+    // ካልተገኘ ከ 6 እስከ 16 አሃዝ ያለውን የትራንዛክሽን ቁጥር መፈለግ
+    const numericCode = tokens.find(t => /^\d{6,16}$/.test(t));
+    if (numericCode) return numericCode;
+
+    return "";
+}
+
+function confirmDepositAuto() {
+    const amt = parseFloat(document.getElementById("depAmtInput").value);
+    const rawSms = document.getElementById("confirmSmsInput").value.trim();
+    const failBox = document.getElementById("depositFailBox");
+    const successBox = document.getElementById("depositSuccessBox");
+    const pill = document.getElementById("depStatusPill");
+
+    failBox.classList.remove("show");
+    successBox.classList.remove("show");
+    document.getElementById("playNowAfterDepBtn").style.display = "none";
+
+    function rejectDeposit(reason) {
+        pill.textContent = "✕ Rejected";
+        pill.classList.remove("confirmed-pill");
+        failBox.textContent = `Rejected: ${reason}`;
+        failBox.classList.add("show");
+        showToast(reason);
+    }
+
+    if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
+        rejectDeposit(`Minimum deposit is ${MIN_TRANSACTION_ETB} ETB.`);
+        return;
+    }
+
+    if (!rawSms || rawSms.length < 6) {
+        rejectDeposit("Please paste the full confirmation SMS.");
+        return;
+    }
+
+    // ወደ ትክክለኛው የተቀባይ ስልክ (0997791266) መላኩን ማረጋገጥ
+    const hasAgentPhone =
+        rawSms.includes(AGENT_RECEIVER_PHONE) ||
+        rawSms.includes("251997791266") ||
+        rawSms.includes("+251997791266");
+
+    if (!hasAgentPhone) {
+        rejectDeposit(`Deposit failed: SMS must be sent to ${AGENT_RECEIVER_PHONE}.`);
+        return;
+    }
+
+    // ወደ ሌላ ስልክ ቁጥር የተላከ ከሆነ ውድቅ ማድረግ
+    const phoneMatches = rawSms.match(/(?:\+?251|0)9\d{8}/g) || [];
+    const foreignPhones = phoneMatches.filter(p => {
+        const normalized = p.startsWith("+251")
+            ? "0" + p.slice(4)
+            : p.startsWith("251")
+                ? "0" + p.slice(3)
+                : p;
+        return normalized !== AGENT_RECEIVER_PHONE;
+    });
+
+    if (foreignPhones.length > 0) {
+        rejectDeposit(`Deposit failed: Another phone number (${foreignPhones[0]}) detected instead of ${AGENT_RECEIVER_PHONE}.`);
+        return;
+    }
+
+    const txId = extractTransactionId(rawSms);
+    if (!txId) {
+        rejectDeposit("Deposit failed: Valid Transaction ID not found in SMS.");
+        return;
+    }
+
+    // አንዴ ብቻ እንዲሰራ ማድረግ (በሌላ ጊዜ ወይም በሌላ ሰው/ስልክ ቢደገም ውድቅ ይሆናል)
+    const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
+    if (appState.usedSmsList.includes(normalizedSms)) {
+        rejectDeposit("Deposit failed: This SMS has already been used.");
+        return;
+    }
+    if (appState.usedTransactions.includes(txId)) {
+        rejectDeposit(`Deposit failed: Transaction ID ${txId} has already been used.`);
+        return;
+    }
+
+    const calc = computeDepositCredit(amt);
+    appState.usedTransactions.push(txId);
+    appState.usedSmsList.push(normalizedSms);
+    appState.balance = Number((Number(appState.balance || 0) + calc.totalCredited).toFixed(2));
+    appState.credit = Number((Number(appState.credit || 0) + calc.bonusAmount).toFixed(2));
+    appState.walletCount = Number(appState.walletCount || 0) + 1;
+    saveAppState();
+
+    pill.textContent = calc.hasBonus ? "● 100% Bonus Confirmed" : "● Confirmed";
+    pill.classList.add("confirmed-pill");
+
+    if (calc.hasBonus) {
+        successBox.textContent =
+            `Auto-confirmed! ${amt.toLocaleString()} ETB + ${calc.bonusAmount.toLocaleString()} ETB (100% Bonus) = ${calc.totalCredited.toLocaleString()}.00 ETB added to balance (TX: ${txId}). You can now play any game!`;
+    } else {
+        successBox.textContent =
+            `Auto-confirmed! ${calc.totalCredited.toFixed(2)} ETB added to balance (TX: ${txId} • To: ${AGENT_RECEIVER_PHONE}). You can now play any game!`;
+    }
+
+    successBox.classList.add("show");
+    document.getElementById("playNowAfterDepBtn").style.display = "block";
+    document.getElementById("confirmSmsInput").value = "";
+    showToast(`+${calc.totalCredited.toFixed(2)} ETB ready in your balance!`, true);
+}
+ይህ ለውጥ የሚያደርጋቸው ነገሮች
+አንድ ጊዜ ብቻ መሥራት: አንድ Transaction ID ወይም ኤስኤምኤስ አንዴ ዲፖዚት ካደረገ በኋላ appState.usedTransactions እና appState.usedSmsList ውስጥ ስለሚቀመጥ፣ ቆይቶም ሆነ ሌላ ሰው/ስልክ ቢያስገባው ውድቅ (Rejected) ይሆናል።
+
+የተቀባይ ቁጥር ጥብቅ ፍተሻ: ኤስኤምኤሱ 0997791266 (ወይም 251997791266) መያዙን ያረጋግጣል፤ ከዚያ ውጪ ሌላ ስልክ ቁጥር ካለው አይቀበልም።
+
+ትክክለኛውን ትራንዛክሽን መቀበል: በኤስኤምኤሱ ውስጥ ያለውን Transaction ID (ፊደልና ቁጥር የተቀላቀለ ወይም የቁጥር ኮድ) በተሻለ ሁኔታ ስለሚለይ፣ ትክክለኛ እና ቀደም ሲል ያልተጠቀምንበት ዲፖዚት ሲገባ ወዲያውኑ ባላንስ ላይ ይጨምራል።
+
+(ማሳሰቢያ፦ ይህ ማረጋገጫ አሁን በብራውዘር localStorage ላይ የሚሰራ ሲሆን፣ በተለያዩ መሣሪያዎች ወይም ሰርቨር ላይ በእርግጥ እንዳይደገም ሙሉ ደህንነት ከፈለግክ የusedTransactions ዝርዝርን በኋላ ላይ በbackend/database ማረጋገጥ ይቻላል።)
+
+አስተካክለህ ትልክልኛለህ ሞሉ ለሞሉ ሁሉን ነገር አስተካክለህ ያልኩህን ብቻ አስተካክለህ ሌላ ነገር ምንም እንዳትነካ። አንድ ትራንዛክሽን ነበር ወይም ኤስኤምኤሱ የሚያገለግለው አንዴ ብቻ ነው ከዛ በኋላ ሌላ ሰው ቢሞክረው ውድቅ እንዲሆን አንዴ ዲፖዚት የተደረገ በሌላ ስልክ ዲፖዚት እንዳይደረግ ታደርጋለህ ወይም አንድ ትራንዛክሽን ነበር ወይም አንድ ጊዜ የተደረገ ክፍያ አንዴ ብቻ እንዲያገለግል ታደርጋለህ። ዲፖዚቱ ትክክለኛውን ትራንዛክሽን ነበር ወይም ትክክለኛውን ኤስኤምኤስ አስገብቼ ዲፖዚት አልሰralኝም እና ትክክለኛውን ዲፖዚት ሲገባ እንዲሰራ ታደርገዋለህ። ማለት እኔ እንዳይሰራ አግደው ያልኩት ከዚህ በፊት የተጠቀምንበት ትራንዛክሽን ነበር ከሆነ ወይም ወደ ሌላ ቁጥር የተላከ ከሆነ ነው እንጂ የሚሰራውን አትቀበል አላልኩም። ስለዚህ አሁን ይህንን ትራንዛክሽን ነበር አልሰራልኝ ስላለ እንዲሰራ አድርገህ ታስገባዋለህ። ትክክለኛውን ብቻ እንዲሰራ አድርገህ ማለት ነው የምታስገባው። በሌላ ቁጥር ከሆነ ወይም ተደጋግሞ የገባ ከሆነ እንዳይሰራ ታደርገዋለህ።
+
+የተስተካከለው ሙሉ HTML ፋይል ዝግጁ ነው
+
+HTML icon
+index
+ HTML 
+በላከው index (30).html ላይ ሌላ ምንም ነገር ሳይነካ የዲፖዚት ማረጋገጫው (confirmDepositAuto) ብቻ እንዲስተካከል ተደርጓል፦
+
+ትክክለኛ ትራንዛክሽን ነበር እና ኤስኤምኤስ እንዲቀበል፦ በኤስኤምኤሱ ውስጥ ያለው የትራንዛክሽን ኮድ (Transaction ID, Txn, Ref, Receipt ወይም ፊደልና ቁጥር / ቁጥር ብቻ ያለው መለያ) በትክክል ተለይቶ እንዲነበብ እና ወደ 0997791266 የተላከ ትክክለኛ ክፍያ ወዲያውኑ ባላንስ ላይ እንዲገባ ተደርጓል።
+
+አንድ ጊዜ ብቻ እንዲያገለግል፦ አንድ ትራንዛክሽን ነበር ወይም ኤስኤምኤስ አንዴ ዲፖዚት ከተደረገበት በኋላ ተመዝግቦ ስለሚቀመጥ፣ ቆይቶም ሆነ ሌላ ሰው/ስልክ ቢሞክረው ወዲያውኑ ውድቅ (Rejected) ይሆናል።
+
+ወደ ሌላ ቁጥር የተላከ እንዳይሰራ፦ ከ 0997791266 ውጪ ወደ ሌላ ስልክ ቁጥር የተላከ ኤስኤምኤስ ከገባ አይቀበልም።
+
+confirm agent የሚል ይሄንን ታስተካክለዋለህ። ሁሉን ትራንዛክሽን እንዲቀበል ታደርገዋለህ። ትራንዛክሽን ነበር እና ኤስ ኤም ኤስ በኤጀንቱ ስልክ ብቻ የተላከ ኤስ ኤም ኤስ ትቀበላለህ። ሊንኩን አንብቦ ትክክለኛነቱን የሚያረጋግጥ አንዴ ብቻ የተላከ መሆን አለበት። አንዴ ብቻ የሚጠቀሙበት መሆን አለበት ማለት ለአንዴ ብቻ የሚያገለግል ትራንዛክሽን ይሄንን ታስተካክለህ ሁለተኛ ጊዜ ሲሞክሩት እንዳይሰራ ታደርጋለህ። ሌላ ምን ታስተካክላለህ መሰለህ? ይቺን ብቻ አስካክለህ ሌላ ምንም እንዳትነካ ምንም እንዳትነካ ይሄን ግን ትራንዛክሽኑን አስካክለው ማለት ትራንዛክሽን ሲገባበት ኤስ ኤም ኤስ ሲገባበት እንዲሰራ አድርግ። ይሄንን አስካክለህ ሙሉ ስታክለህ ኮርስ ስጠኝ።
+
+የተስተካከለው ሙሉ HTML ፋይል ዝግጁ ነው
+
+HTML icon
+index
+ HTML 
+በላከው index (57).html ላይ ሌላ ምንም ነገር ሳይነካ የ Auto-Confirm የዲፖዚት ማረጋገጫ ክፍል ብቻ እንዲስተካከል ተደርጓል፦
+
+ሁሉንም ትራንዛክሽን ነበር እና ኤስኤምኤስ እንዲያነብ፦ Transaction ID, Txn, Ref, Receipt ወይም በኤስኤምኤሱ ውስጥ የሚገኝ ማንኛውንም ትክክለኛ የትራንዛክሽን መለያ ለይቶ እንዲያነብና ወዲያውኑ ወደ ባላንስ እንዲያስገባ ተደርጓል።
+
+በኤጀንቱ ስልክ ብቻ የተላከ እንዲሆን፦ ክፍያው ወደ 0997791266 (ወይም 2519****1266) የተላከ መሆኑን ብቻ ያረጋግጣል፤ ሌላ ስልክ ቁጥር ካለ ወዲያውኑ ውድቅ ያደርጋል።
+
+ሊንኩን አንብቦ ትክክለኛነቱን እንዲያረጋግጥ፦ በኤስኤምኤሱ ውስጥ የደረሰኝ ሊንክ (https://.../receipt/...) ካለ ትክክለኛነቱን እና በሊንኩ ውስጥ ያለው ትራንዛክሽን ID ከኤስኤምኤሱ ጋር መመሳሰሉን ያረጋግጣል።
+
+አንዴ ብቻ የሚያገለግል (Single-Use)፦ አንድ ኤስኤምኤስ ወይም ትራንዛክሽን ID አንዴ ዲፖዚት ከተደረገበት በኋላ በቋሚነት ተመዝግቦ ስለሚቀመጥ፣ ሁለተኛ ጊዜ ቢሞከር በፍጹም አይሰራም።   
+index (57).html
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Analyzing
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2729,11 +2940,11 @@
         }
 
         function isMatchingAgentTelebirrPhone(rawPhoneToken) {
-            const cleaned = String(rawPhoneToken || "").replace(/\s+/g, "");
+            const cleaned = String(rawPhoneToken || "").replace(/[\s\-]/g, "");
             if (cleaned === "0997791266" || cleaned === "251997791266" || cleaned === "+251997791266") {
                 return true;
             }
-            if (/^(?:\+?251|0)9[0-9*]{4}1266$/.test(cleaned) && cleaned.includes("*")) {
+            if (/^(?:\+?251|0)9[0-9*xX#]{4}1266$/.test(cleaned) && /[*xX#]/.test(cleaned)) {
                 return true;
             }
             return false;
@@ -2743,30 +2954,79 @@
 
         function extractAllTransactionIdsFromSms(rawSms) {
             const ids = new Set();
-            const txLabeledMatches = rawSms.matchAll(/(?:transaction\s*(?:id|no|number|#)?\s*(?:is|:|\-)?\s*)([A-Z0-9]{6,16})/gi);
-            for (const m of txLabeledMatches) {
-                if (m && m[1]) ids.add(m[1].toUpperCase());
-            }
-            const receiptUrlMatches = rawSms.matchAll(/ethiotelecom\.et\/receipt\/([A-Z0-9]{6,16})/gi);
+
+            // 1. Receipt links (e.g. transactioninfo.ethiotelecom.et/receipt/CE535PPHGP or any .../receipt/ID)
+            const receiptUrlMatches = rawSms.matchAll(/https?:\/\/[^\s]+\/receipt\/([A-Z0-9_-]{5,24})/gi);
             for (const m of receiptUrlMatches) {
                 if (m && m[1]) ids.add(m[1].toUpperCase());
             }
-            const tokens = rawSms.replace(/[^A-Za-z0-9]/g, " ").split(/\s+/);
+
+            // 2. Explicit labels: Transaction ID, Txn ID, Ref No, Receipt No, etc.
+            const txLabeledMatches = rawSms.matchAll(/(?:transaction\s*(?:id|no|number|#)?|txn\s*(?:id|no)?|ref(?:erence)?\s*(?:no|id)?|receipt\s*(?:no|id)?)\s*(?:is|:|\-|#)?\s*([A-Z0-9_-]{5,24})/gi);
+            for (const m of txLabeledMatches) {
+                if (m && m[1]) {
+                    const val = m[1].toUpperCase();
+                    if (!["NUMBER", "ID", "CODE", "RECEIPT"].includes(val)) {
+                        ids.add(val);
+                    }
+                }
+            }
+
+            // 3. Fallback token scan (alphanumeric or long numeric reference, excluding phone numbers & ETB amounts)
+            const cleanedForTokens = rawSms
+                .replace(/https?:\/\/[^\s]+/gi, " ")
+                .replace(/(\d+(?:\.\d+)?)\s*(?:etb|birr)/gi, " ")
+                .replace(/(?:\+?251|0)9[0-9*xX#]{8}/g, " ")
+                .replace(/[^A-Za-z0-9]/g, " ");
+            const tokens = cleanedForTokens.split(/\s+/).filter(Boolean);
             for (const t of tokens) {
-                if (
-                    t.length >= 6 &&
-                    t.length <= 15 &&
-                    /[A-Z]/i.test(t) &&
-                    /\d/.test(t) &&
-                    !/^09\d{8}$/.test(t) &&
-                    !/^2519\d{8}$/.test(t) &&
-                    !/^\d+(?:\.\d+)?ETB$/i.test(t) &&
-                    !/^ETB\d+/i.test(t)
-                ) {
+                if (t.length >= 6 && t.length <= 20 && /[A-Z]/i.test(t) && /\d/.test(t)) {
                     ids.add(t.toUpperCase());
                 }
             }
+            if (ids.size === 0) {
+                for (const t of tokens) {
+                    if (/^\d{8,18}$/.test(t)) {
+                        ids.add(t);
+                    }
+                }
+            }
             return Array.from(ids);
+        }
+
+        function validateReceiptUrlsInSms(rawSms, extractedTxIds) {
+            const urlMatches = rawSms.match(/https?:\/\/[^\s]+/gi) || [];
+            if (urlMatches.length === 0) {
+                return { valid: true, hasLink: false, linkTxId: "" };
+            }
+            for (const rawUrl of urlMatches) {
+                const cleanUrl = rawUrl.replace(/[.,;!?)]+$/, "");
+                let parsed;
+                try {
+                    parsed = new URL(cleanUrl);
+                } catch (e) {
+                    return { valid: false, reason: "Invalid receipt link format in SMS." };
+                }
+                const host = parsed.hostname.toLowerCase();
+                const isOfficialReceiptHost =
+                    host === "transactioninfo.ethiotelecom.et" ||
+                    host.endsWith(".ethiotelecom.et") ||
+                    host.endsWith(".telebirr.et") ||
+                    host.endsWith(".cbe.com.et");
+                if (!isOfficialReceiptHost) {
+                    return { valid: false, reason: "Untrusted or fake receipt link in SMS." };
+                }
+                const receiptMatch = parsed.pathname.match(/\/receipt\/([A-Z0-9_-]{5,24})/i);
+                if (!receiptMatch || !receiptMatch[1]) {
+                    return { valid: false, reason: "Receipt link does not contain a valid transaction ID." };
+                }
+                const linkTx = receiptMatch[1].toUpperCase();
+                if (extractedTxIds.length > 0 && !extractedTxIds.includes(linkTx)) {
+                    return { valid: false, reason: "Receipt link transaction ID does not match SMS transaction ID." };
+                }
+                return { valid: true, hasLink: true, linkTxId: linkTx };
+            }
+            return { valid: true, hasLink: false, linkTxId: "" };
         }
 
         function confirmDepositAuto() {
@@ -2807,7 +3067,8 @@
                     return;
                 }
 
-                const phoneMatches = rawSms.match(/(?:\+?251|0)9[0-9*]{8}/g) || [];
+                // 1. Verify agent phone number only (0997791266 or masked 2519****1266)
+                const phoneMatches = rawSms.match(/(?:\+?251|0)9[0-9*xX#]{8}/g) || [];
                 const hasAgentPhone = phoneMatches.some(p => isMatchingAgentTelebirrPhone(p));
                 if (!hasAgentPhone) {
                     rejectDeposit(`Deposit failed: SMS must be transferred to ${AGENT_RECEIVER_PHONE} (or 2519****1266).`);
@@ -2820,6 +3081,7 @@
                     return;
                 }
 
+                // 2. Verify amount if present in SMS
                 const transferredAmtMatch = rawSms.match(/(?:transferred|paid|sent)\s+(?:ETB\s*)?([0-9,]+(?:\.\d{1,2})?)\s*(?:ETB)?/i);
                 if (transferredAmtMatch && transferredAmtMatch[1]) {
                     const smsAmt = parseFloat(transferredAmtMatch[1].replace(/,/g, ""));
@@ -2829,13 +3091,24 @@
                     }
                 }
 
+                // 3. Extract Transaction IDs and validate receipt link if included
                 const allTxIds = extractAllTransactionIdsFromSms(rawSms);
+                const linkCheck = validateReceiptUrlsInSms(rawSms, allTxIds);
+                if (!linkCheck.valid) {
+                    rejectDeposit(`Deposit failed: ${linkCheck.reason}`);
+                    return;
+                }
+                if (linkCheck.linkTxId && !allTxIds.includes(linkCheck.linkTxId)) {
+                    allTxIds.unshift(linkCheck.linkTxId);
+                }
+
                 if (allTxIds.length === 0) {
                     rejectDeposit("Deposit failed: Valid Transaction ID not found in SMS.");
                     return;
                 }
 
-                const primaryTxId = allTxIds[0];
+                // 4. Strict single-use enforcement for both SMS and every extracted Transaction ID
+                const primaryTxId = linkCheck.linkTxId || allTxIds[0];
                 const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
                 const globalUsedSms = getGlobalUsedSmsList();
                 const globalUsedTx = getGlobalUsedTxList();
@@ -2851,6 +3124,7 @@
                     return;
                 }
 
+                // Mark transaction IDs and SMS as permanently used (single-use only)
                 allTxIds.forEach(id => markGlobalTxAndSmsUsed(id, normalizedSms));
 
                 const calc = computeDepositCredit(amt);
@@ -2862,12 +3136,13 @@
                 pill.textContent = calc.hasBonus ? "● 100% Bonus Confirmed" : "● Confirmed";
                 pill.classList.add("confirmed-pill");
 
+                const linkVerifiedNote = linkCheck.hasLink ? " • Link Verified" : "";
                 if (calc.hasBonus) {
                     successBox.textContent =
-                        `Auto-confirmed! ${amt.toLocaleString()} ETB + ${calc.bonusAmount.toLocaleString()} ETB (100% Bonus) = ${calc.totalCredited.toLocaleString()}.00 ETB added to balance (TX: ${primaryTxId}). You can now play any game!`;
+                        `Auto-confirmed! ${amt.toLocaleString()} ETB + ${calc.bonusAmount.toLocaleString()} ETB (100% Bonus) = ${calc.totalCredited.toLocaleString()}.00 ETB added to balance (TX: ${primaryTxId}${linkVerifiedNote}). You can now play any game!`;
                 } else {
                     successBox.textContent =
-                        `Auto-confirmed! ${calc.totalCredited.toFixed(2)} ETB added to balance (TX: ${primaryTxId} • To: ${AGENT_RECEIVER_PHONE}). You can now play any game!`;
+                        `Auto-confirmed! ${calc.totalCredited.toFixed(2)} ETB added to balance (TX: ${primaryTxId}${linkVerifiedNote} • To: ${AGENT_RECEIVER_PHONE}). You can now play any game!`;
                 }
 
                 successBox.classList.add("show");
@@ -2881,3 +3156,5 @@
     </script>
 </body>
 </html>
+index.html
+Displaying index.html.
