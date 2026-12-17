@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ቅጠል ቢት</title>
+    <title>ቅኔ ቢት</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-dark: #0c0806;
-            --bg-card: #19110c;
-            --bg-card-2: #241710;
-            --accent-fire: #ff5722;
-            --accent-orange: #ff7043;
-            --accent-gold: #ffb300;
+            --bg-dark: #0f0d05;
+            --bg-card: #1c1808;
+            --bg-card-2: #29220b;
+            --accent-fire: #eab308;
+            --accent-orange: #facc15;
+            --accent-gold: #fde047;
             --text-main: #ffffff;
-            --text-sub: #c6b3a5;
-            --border-warm: rgba(255, 138, 76, 0.22);
+            --text-sub: #d4cba3;
+            --border-warm: rgba(250, 204, 21, 0.28);
             --danger: #e53935;
             --success: #00e676;
         }
@@ -29,7 +29,7 @@
         }
 
         body {
-            background: #050302;
+            background: #080702;
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -40,7 +40,7 @@
             width: 100%;
             max-width: 420px;
             min-height: 100vh;
-            background: radial-gradient(circle at 50% 0%, #2c140a 0%, var(--bg-dark) 55%);
+            background: radial-gradient(circle at 50% 0%, #3d3105 0%, var(--bg-dark) 55%);
             padding-bottom: 98px;
             position: relative;
             box-shadow: 0 0 45px rgba(0, 0, 0, 0.95);
@@ -51,7 +51,7 @@
             position: sticky;
             top: 0;
             z-index: 120;
-            background: rgba(15, 10, 7, 0.95);
+            background: rgba(18, 15, 5, 0.95);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-warm);
             padding: 10px 12px;
@@ -68,24 +68,27 @@
             cursor: pointer;
         }
 
-        .ketel-bit-logo {
-            width: 48px;
-            height: 48px;
+        .qene-bit-logo {
+            padding: 8px 14px;
             border-radius: 12px;
-            background: linear-gradient(145deg, #2d170d 0%, #140b07 55%, #261209 100%);
-            border: 1.5px solid rgba(255, 213, 79, 0.85);
+            background: linear-gradient(145deg, #3a2f06 0%, #1c1603 55%, #2f2505 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.9);
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.25);
             flex-shrink: 0;
+            font-size: 20px;
+            font-weight: 900;
+            color: #facc15;
+            letter-spacing: 0.5px;
         }
 
         .brand-title {
             font-size: 20px;
             font-weight: 900;
             line-height: 1.06;
-            background: linear-gradient(95deg, #ffffff 0%, #fff176 48%, #ff9800 100%);
+            background: linear-gradient(95deg, #ffffff 0%, #fef08a 48%, #eab308 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: 0.3px;
@@ -111,7 +114,8 @@
         }
 
         .auth-pill-btn.register {
-            background: linear-gradient(135deg, #ff7043, #e64a19);
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            color: #141102;
             border: none;
         }
 
@@ -132,7 +136,7 @@
         }
 
         .balance-capsule {
-            background: #17100c;
+            background: #1a1606;
             border: 1px solid var(--border-warm);
             border-radius: 999px;
             padding: 6px 9px 6px 14px;
@@ -144,8 +148,8 @@
         }
 
         .etb-badge {
-            background: #2f1e15;
-            color: #ffab91;
+            background: #332a08;
+            color: #fde047;
             font-size: 11px;
             font-weight: 900;
             padding: 3px 7px;
@@ -155,7 +159,7 @@
         .hud-icon-btn {
             background: transparent;
             border: none;
-            color: #ff8a65;
+            color: #facc15;
             font-size: 15px;
             cursor: pointer;
             padding: 4px;
@@ -165,9 +169,9 @@
             width: 38px;
             height: 38px;
             border-radius: 11px;
-            background: linear-gradient(135deg, #ff7043, #e64a19);
+            background: linear-gradient(135deg, #facc15, #ca8a04);
             border: none;
-            color: #fff;
+            color: #141102;
             font-size: 21px;
             font-weight: 900;
             cursor: pointer;
@@ -184,7 +188,7 @@
             transform: translateX(-50%);
             width: calc(100% - 24px);
             max-width: 396px;
-            background: var(--danger);
+            background: #b45309;
             color: #fff;
             padding: 11px 14px;
             border-radius: 10px;
@@ -223,7 +227,7 @@
             border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--border-warm);
-            background: linear-gradient(135deg, #3c170b, #1a0e09);
+            background: linear-gradient(135deg, #423505, #1a1504);
             height: 174px;
             width: 100%;
         }
@@ -258,14 +262,14 @@
             flex-direction: column;
             justify-content: center;
             gap: 4px;
-            background: linear-gradient(90deg, rgba(16, 10, 7, 0.88), rgba(16, 10, 7, 0.52));
+            background: linear-gradient(90deg, rgba(20, 16, 4, 0.88), rgba(20, 16, 4, 0.52));
             z-index: 1;
         }
 
         .promo-tag {
             font-size: 10px;
             font-weight: 900;
-            color: #ffb74d;
+            color: #fde047;
             text-transform: uppercase;
         }
 
@@ -277,7 +281,7 @@
 
         .promo-text {
             font-size: 11.5px;
-            color: #ead8cb;
+            color: #fef08a;
         }
 
         .carousel-nav-btn {
@@ -288,8 +292,8 @@
             height: 28px;
             border-radius: 50%;
             background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #facc15;
             font-size: 14px;
             cursor: pointer;
             display: flex;
@@ -325,7 +329,7 @@
             height: 34px;
             border-radius: 9px;
             background: var(--bg-card-2);
-            color: #ff7043;
+            color: #facc15;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -333,9 +337,9 @@
         }
 
         .coupon-redeem-btn {
-            background: linear-gradient(135deg, #ff7043, #d84315);
+            background: linear-gradient(135deg, #facc15, #ca8a04);
             border: none;
-            color: #fff;
+            color: #141102;
             font-size: 11px;
             font-weight: 900;
             padding: 8px 12px;
@@ -407,7 +411,7 @@
         .winner-tag {
             font-size: 10.5px;
             font-weight: 800;
-            color: #ffb74d;
+            color: #fde047;
         }
 
         .winner-id {
@@ -430,7 +434,7 @@
             width: 86px;
             height: 86px;
             border-radius: 9px;
-            background: #120b07;
+            background: #141104;
             border: 1px solid var(--border-warm);
             overflow: hidden;
             flex-shrink: 0;
@@ -473,7 +477,8 @@
         }
 
         .provider-chip.active {
-            background: linear-gradient(135deg, #ff7043, #e64a19);
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            color: #141102;
             border-color: transparent;
         }
 
@@ -558,7 +563,7 @@
             width: 100%;
             min-height: 76px;
             border-radius: 7px;
-            background: #120b07;
+            background: #141104;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -590,14 +595,14 @@
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: linear-gradient(145deg, #ffb300, #ff5722);
-            border: 2px solid #ffe082;
-            color: #160d08;
+            background: linear-gradient(145deg, #fde047, #ca8a04);
+            border: 2px solid #fef08a;
+            color: #141102;
             font-size: 9px;
             font-weight: 900;
             cursor: pointer;
             z-index: 130;
-            box-shadow: 0 6px 18px rgba(255, 87, 34, 0.5);
+            box-shadow: 0 6px 18px rgba(234, 179, 8, 0.5);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -624,9 +629,9 @@
         }
 
         .limit-alert-box {
-            background: rgba(229, 57, 53, 0.14);
-            border: 1px solid rgba(229, 57, 53, 0.55);
-            color: #ff8a80;
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            color: #fde047;
             border-radius: 10px;
             padding: 9px 11px;
             font-size: 12px;
@@ -687,7 +692,7 @@
             border-radius: 10px;
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
-            color: #fff;
+            color: #facc15;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -696,7 +701,7 @@
         }
 
         .dep-panel-box {
-            background: linear-gradient(180deg, #1d120c 0%, #140d09 100%);
+            background: linear-gradient(180deg, #211c07 0%, #141104 100%);
             border: 1px solid var(--border-warm);
             border-radius: 16px;
             padding: 14px;
@@ -715,8 +720,8 @@
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #ff7043, #d84315);
-            color: #fff;
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            color: #141102;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -725,8 +730,8 @@
         }
 
         .dep-summary-card {
-            background: #231610;
-            border: 1px solid rgba(255, 138, 76, 0.25);
+            background: #29220a;
+            border: 1px solid rgba(250, 204, 21, 0.28);
             border-radius: 13px;
             padding: 12px;
             display: flex;
@@ -745,9 +750,9 @@
         }
 
         .awaiting-pill {
-            background: rgba(255, 179, 0, 0.14);
-            border: 1px solid rgba(255, 179, 0, 0.45);
-            color: #ffca28;
+            background: rgba(250, 204, 21, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #fde047;
             font-size: 10.5px;
             font-weight: 800;
             padding: 3px 8px;
@@ -770,8 +775,8 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #ff7043, #e64a19);
-            color: #fff;
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            color: #141102;
             font-size: 11px;
             font-weight: 900;
             display: flex;
@@ -782,8 +787,8 @@
         }
 
         .receiver-dashed-box {
-            background: #1a100b;
-            border: 1px dashed rgba(255, 138, 76, 0.45);
+            background: #1c1706;
+            border: 1px dashed rgba(250, 204, 21, 0.5);
             border-radius: 12px;
             padding: 10px 12px;
             display: flex;
@@ -796,8 +801,8 @@
         .sms-textarea {
             width: 100%;
             min-height: 78px;
-            background: #231610;
-            border: 1px solid rgba(255, 138, 76, 0.35);
+            background: #29220a;
+            border: 1px solid rgba(250, 204, 21, 0.35);
             border-radius: 12px;
             padding: 10px 12px;
             color: #fff;
@@ -815,7 +820,7 @@
         }
 
         .dep-cancel-btn {
-            background: #22150f;
+            background: #262009;
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #fff;
             border-radius: 12px;
@@ -826,9 +831,9 @@
         }
 
         .dep-confirm-btn {
-            background: linear-gradient(90deg, #c84b1c, #ff7043);
+            background: linear-gradient(90deg, #ca8a04, #facc15);
             border: none;
-            color: #fff;
+            color: #141102;
             border-radius: 12px;
             padding: 12px;
             font-size: 13.5px;
@@ -852,8 +857,8 @@
             width: 48px;
             height: 48px;
             border-radius: 12px;
-            background: linear-gradient(135deg, #ff7043, #d84315);
-            color: #fff;
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            color: #141102;
             font-size: 20px;
             font-weight: 900;
             display: flex;
@@ -868,7 +873,7 @@
             border-radius: 10px;
             background: var(--bg-card-2);
             border: 1px solid var(--border-warm);
-            color: #ffab91;
+            color: #fde047;
             font-size: 16px;
             display: flex;
             align-items: center;
@@ -913,8 +918,8 @@
         }
 
         .day-col.active-day {
-            border-color: #ff7043;
-            background: rgba(255, 112, 67, 0.22);
+            border-color: #facc15;
+            background: rgba(250, 204, 21, 0.22);
         }
 
         .timer-3box {
@@ -924,7 +929,7 @@
         }
 
         .time-unit-box {
-            background: #140d09;
+            background: #141104;
             border: 1px solid var(--border-warm);
             border-radius: 12px;
             padding: 13px 6px;
@@ -984,7 +989,8 @@
         }
 
         .tx-btn.game-active {
-            background: linear-gradient(135deg, #ff7043, #e64a19);
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            color: #141102;
             border: none;
         }
 
@@ -1014,11 +1020,11 @@
 
         .podium-card strong:first-child {
             font-size: 16px;
-            color: #ffb74d;
+            color: #facc15;
         }
 
         .tourn-play-box {
-            background: #140d09;
+            background: #141104;
             border: 1px solid var(--border-warm);
             border-radius: 12px;
             padding: 10px 12px;
@@ -1053,7 +1059,7 @@
         }
 
         .copy-line {
-            background: #140d09;
+            background: #141104;
             border: 1px solid var(--border-warm);
             border-radius: 9px;
             padding: 9px 11px;
@@ -1066,9 +1072,9 @@
         }
 
         .copy-btn {
-            background: #ff7043;
+            background: #facc15;
             border: none;
-            color: #fff;
+            color: #141102;
             border-radius: 6px;
             padding: 5px 10px;
             font-size: 11px;
@@ -1085,16 +1091,16 @@
         }
 
         .input-ctrl {
-            background: #140d09;
+            background: #141104;
             border: 1px solid var(--border-warm);
             color: #fff;
             outline: none;
         }
 
         .btn-primary-full {
-            background: linear-gradient(135deg, #ff7043, #e64a19);
+            background: linear-gradient(135deg, #facc15, #ca8a04);
             border: none;
-            color: #fff;
+            color: #141102;
             font-weight: 900;
             cursor: pointer;
         }
@@ -1115,7 +1121,7 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 420px;
-            background: rgba(17, 11, 8, 0.96);
+            background: rgba(18, 15, 5, 0.96);
             border-top: 1px solid var(--border-warm);
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -1141,12 +1147,12 @@
         }
 
         .b-tab.active {
-            color: #ff7043;
+            color: #facc15;
         }
 
         .b-tab.center-dep {
-            background: linear-gradient(135deg, #ff7043, #d84315);
-            color: #fff;
+            background: linear-gradient(135deg, #facc15, #ca8a04);
+            color: #141102;
             border-radius: 13px;
             padding: 8px 2px;
             margin-top: -8px;
@@ -1170,7 +1176,7 @@
         .modal-sheet {
             width: 100%;
             max-width: 420px;
-            background: linear-gradient(180deg, #22140d 0%, #140c08 100%);
+            background: linear-gradient(180deg, #262008 0%, #141104 100%);
             border-top: 1px solid var(--border-warm);
             border-radius: 18px 18px 0 0;
             padding: 16px 14px 22px;
@@ -1185,36 +1191,7 @@
         <!-- Top Header -->
         <header class="top-bar">
             <div class="brand-box" onclick="goPage('home')">
-                <div class="ketel-bit-logo" aria-hidden="true">
-                    <svg width="34" height="34" viewBox="0 0 48 48">
-                        <defs>
-                            <linearGradient id="realLeafFill" x1="12%" y1="85%" x2="88%" y2="15%">
-                                <stop offset="0%" stop-color="#1b5e20" />
-                                <stop offset="45%" stop-color="#43a047" />
-                                <stop offset="82%" stop-color="#8bc34a" />
-                                <stop offset="100%" stop-color="#dce775" />
-                            </linearGradient>
-                            <linearGradient id="realLeafEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ffe082" />
-                                <stop offset="60%" stop-color="#ffb300" />
-                                <stop offset="100%" stop-color="#ff6f00" />
-                            </linearGradient>
-                            <linearGradient id="leafShine" x1="20%" y1="15%" x2="70%" y2="75%">
-                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
-                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-                            </linearGradient>
-                        </defs>
-                        <path d="M9 40 C12 36, 15 33, 18 30" stroke="#ffb300" stroke-width="2.6" stroke-linecap="round" fill="none" />
-                        <path d="M16 32 C12 20, 21 9, 39 9 C39 27, 28 36, 16 32 Z" fill="url(#realLeafFill)" stroke="url(#realLeafEdge)" stroke-width="1.8" stroke-linejoin="round" />
-                        <path d="M20 27 C19 19, 25 13, 35 12 C31 20, 26 24, 20 27 Z" fill="url(#leafShine)" />
-                        <path d="M17 31 C24 24, 30 18, 37 11" stroke="#e8f5e9" stroke-width="2.1" stroke-linecap="round" fill="none" />
-                        <path d="M22 26 L20 19" stroke="#c8e6c9" stroke-width="1.3" stroke-linecap="round" fill="none" />
-                        <path d="M22 26 L29 27" stroke="#c8e6c9" stroke-width="1.3" stroke-linecap="round" fill="none" />
-                        <path d="M28 20 L26 14" stroke="#c8e6c9" stroke-width="1.3" stroke-linecap="round" fill="none" />
-                        <path d="M28 20 L34 21" stroke="#c8e6c9" stroke-width="1.3" stroke-linecap="round" fill="none" />
-                    </svg>
-                </div>
-
+                <div class="qene-bit-logo">ቅኔ ቢት</div>
             </div>
 
             <!-- Guest Login / Register Buttons -->
@@ -1247,7 +1224,7 @@
                 <button type="button" class="carousel-nav-btn right" onclick="moveSlide(1)">›</button>
 
                 <div class="promo-slide active">
-                    <img src="banner.multigame1.jpg" alt="Banner 1" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('100% BONUS', '100% bonus on 5,000+ ETB deposit (2x)', '#7c2d12', '#fb923c');">
+                    <img src="banner.multigame1.jpg" alt="Banner 1" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('100% BONUS', '100% bonus on 5,000+ ETB deposit (2x)', '#713f12', '#facc15');">
                     <div class="promo-fallback-overlay">
                         <span class="promo-tag">100% Bonus (5,000+ ETB)</span>
                         <div class="promo-title">100% Double Bonus</div>
@@ -1256,7 +1233,7 @@
                 </div>
 
                 <div class="promo-slide">
-                    <img src="banner.multigame2.jpg" alt="Banner 2" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('30% CASHBACK', '30% daily cashback on eligible rounds', '#1e3a8a', '#38bdf8');">
+                    <img src="banner.multigame2.jpg" alt="Banner 2" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('30% CASHBACK', '30% daily cashback on eligible rounds', '#854d0e', '#fde047');">
                     <div class="promo-fallback-overlay">
                         <span class="promo-tag">30% Cashback</span>
                         <div class="promo-title">30% Cashback</div>
@@ -1274,7 +1251,7 @@
                 </div>
 
                 <div class="promo-slide">
-                    <img src="banner.multigame4.jpg" alt="Banner 4" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('DAILY STREAK', 'Play daily to keep your streak running', '#831843', '#f472b6');">
+                    <img src="banner.multigame4.jpg" alt="Banner 4" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('DAILY STREAK', 'Play daily to keep your streak running', '#a16207', '#fef08a');">
                     <div class="promo-fallback-overlay">
                         <span class="promo-tag">Daily Streak</span>
                         <div class="promo-title">Daily Streak</div>
@@ -1283,7 +1260,7 @@
                 </div>
 
                 <div class="promo-slide">
-                    <img src="banner.multigame5.jpg" alt="Banner 5" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('BIG REWARDS', 'Fast payouts and daily rewards', '#065f46', '#34d399');">
+                    <img src="banner.multigame5.jpg" alt="Banner 5" onload="this.nextElementSibling.style.display='none';" onerror="this.src=makeBannerPhoto('BIG REWARDS', 'Fast payouts and daily rewards', '#854d0e', '#facc15');">
                     <div class="promo-fallback-overlay">
                         <span class="promo-tag">Big Rewards</span>
                         <div class="promo-title">Big Rewards</div>
@@ -1307,7 +1284,7 @@
             <!-- Winners' Circle -->
             <div>
                 <div class="sec-header">
-                    <div class="sec-title-row"><i class="fa-solid fa-trophy" style="color:#ffb300;"></i><span>Winners' Circle</span></div>
+                    <div class="sec-title-row"><i class="fa-solid fa-trophy" style="color:#facc15;"></i><span>Winners' Circle</span></div>
                     <span class="sec-sub">Big hits and fast cash-outs from our high rollers.</span>
                 </div>
                 <div class="winners-scroller" id="winnersScroller"></div>
@@ -1316,7 +1293,7 @@
             <!-- Featured Games -->
             <div>
                 <div class="sec-header">
-                    <div class="sec-title-row"><i class="fa-solid fa-crown" style="color:#ffb300;"></i><span>Featured Games</span></div>
+                    <div class="sec-title-row"><i class="fa-solid fa-crown" style="color:#facc15;"></i><span>Featured Games</span></div>
                     <span class="sec-sub">Swipe sideways to browse featured games.</span>
                 </div>
                 <div class="games-horizontal-row" id="featuredGrid"></div>
@@ -1325,7 +1302,7 @@
             <!-- Trending Games -->
             <div>
                 <div class="sec-header">
-                    <div class="sec-title-row"><i class="fa-solid fa-fire" style="color:#ff5722;"></i><span>Trending Games</span></div>
+                    <div class="sec-title-row"><i class="fa-solid fa-fire" style="color:#eab308;"></i><span>Trending Games</span></div>
                     <span class="sec-sub">Auto-scrolling trending games.</span>
                 </div>
                 <div class="games-horizontal-row" id="trendingGrid"></div>
@@ -1334,7 +1311,7 @@
             <!-- Best Games -->
             <div>
                 <div class="sec-header">
-                    <div class="sec-title-row"><i class="fa-solid fa-star" style="color:#ffb300;"></i><span>Best Games</span></div>
+                    <div class="sec-title-row"><i class="fa-solid fa-star" style="color:#facc15;"></i><span>Best Games</span></div>
                     <span class="sec-sub">Swipe sideways to browse best games.</span>
                 </div>
                 <div class="games-horizontal-row" id="bestGrid"></div>
@@ -1343,7 +1320,7 @@
             <!-- More Games (All 41 Playable Game Folders - 2 Columns, Full Image) -->
             <div>
                 <div class="sec-header">
-                    <div class="sec-title-row"><i class="fa-solid fa-compass" style="color:#ff7043;"></i><span>More Games</span></div>
+                    <div class="sec-title-row"><i class="fa-solid fa-compass" style="color:#facc15;"></i><span>More Games</span></div>
                     <span class="sec-sub">Tap any game to play with your balance.</span>
                 </div>
 
@@ -1421,7 +1398,7 @@
                 <input type="number" class="input-ctrl" id="wdAmountInput" placeholder="Withdraw amount (Min 500 ETB)" min="500" oninput="checkWithdrawMinNotice()">
                 <div class="limit-alert-box" id="wdMinAlert">Minimum withdrawal is 500 ETB. You cannot withdraw below 500 ETB.</div>
                 <button type="button" class="btn-primary-full" onclick="submitWithdrawPage()">Request Withdraw</button>
-                <div id="wdStatusText" style="font-size:12px;color:#ffb74d;font-weight:800;"></div>
+                <div id="wdStatusText" style="font-size:12px;color:#fde047;font-weight:800;"></div>
                 <button type="button" class="btn-sec-full" onclick="goPage('profile')">Back to Profile</button>
             </div>
         </section>
@@ -1429,8 +1406,8 @@
         <!-- 6. STANDINGS / TOURNAMENT PAGE -->
         <section class="page-panel" id="page-standings">
             <div class="dark-card">
-                <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#ff7043;"></i> Daily Tournament</div>
-                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +1490/+840/+790 pts / 1h • 24h Reset • Top 100</div>
+                <div style="font-size:21px;font-weight:900;"><i class="fa-solid fa-tower-broadcast" style="color:#facc15;"></i> Daily Tournament</div>
+                <div style="font-size:12px;color:var(--text-sub);" id="standingsTabLabel">TODAY • 1 ETB Played = 1 Point • +2800/+1800/+800 pts / 1h • 24h Reset • Top 100</div>
 
                 <div class="timer-3box">
                     <div class="time-unit-box" id="tournH">24<span>H</span></div>
@@ -1460,7 +1437,7 @@
             <div class="dark-card">
                 <div style="font-size:16px;font-weight:900;">Invite</div>
                 <div class="copy-line">
-                    <span id="inviteLinkText">https://ketelbit.app/invite</span>
+                    <span id="inviteLinkText">https://qenebit.app/invite</span>
                     <button type="button" class="copy-btn" onclick="copyInviteLink()">Copy</button>
                 </div>
             </div>
@@ -1470,9 +1447,9 @@
         <section class="page-panel" id="page-deposit">
             <div class="dep-top-bar">
                 <div style="display:flex;align-items:center;gap:9px;">
-                    <div class="avatar-sq" id="depAvatarLetter">K</div>
+                    <div class="avatar-sq" id="depAvatarLetter">ቅ</div>
                     <div>
-                        <div style="font-size:13.5px;font-weight:900;" id="depUserTitle">ቅጠል ቢት</div>
+                        <div style="font-size:13.5px;font-weight:900;" id="depUserTitle">ቅኔ ቢት</div>
                         <div style="font-size:11px;color:var(--text-sub);" id="depUserPhone"></div>
                     </div>
                 </div>
@@ -1484,11 +1461,11 @@
 
             <div class="bal-credit-grid">
                 <div class="bal-box">
-                    <span style="font-size:10px;color:var(--text-sub);font-weight:800;"><i class="fa-solid fa-wallet" style="color:#ff7043;margin-right:4px;"></i>BALANCE</span>
+                    <span style="font-size:10px;color:var(--text-sub);font-weight:800;"><i class="fa-solid fa-wallet" style="color:#facc15;margin-right:4px;"></i>BALANCE</span>
                     <strong style="font-size:15px;" id="depBalVal">0.00 ETB</strong>
                 </div>
                 <div class="bal-box">
-                    <span style="font-size:10px;color:var(--text-sub);font-weight:800;"><i class="fa-solid fa-gift" style="color:#ffb300;margin-right:4px;"></i>CREDIT</span>
+                    <span style="font-size:10px;color:var(--text-sub);font-weight:800;"><i class="fa-solid fa-gift" style="color:#eab308;margin-right:4px;"></i>CREDIT</span>
                     <strong style="font-size:15px;" id="depCredVal">0.00 ETB</strong>
                 </div>
             </div>
@@ -1528,7 +1505,7 @@
 
                 <div class="dep-summary-card">
                     <div class="dep-summary-top">
-                        <span><i class="fa-regular fa-file-lines" style="color:#ff7043;margin-right:4px;"></i>DEPOSIT & BONUS</span>
+                        <span><i class="fa-regular fa-file-lines" style="color:#facc15;margin-right:4px;"></i>DEPOSIT & BONUS</span>
                         <span class="awaiting-pill" id="depStatusPill">● Ready to verify</span>
                     </div>
                     <div style="font-size:24px;font-weight:900;color:#fff;" id="depActiveAmtDisplay">0 ETB</div>
@@ -1557,7 +1534,7 @@
                     <div style="flex:1;">
                         <div style="font-size:13px;font-weight:900;">Paste the confirmation SMS</div>
                         <div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">Must contain Transaction ID and receiver 0997791266 (or 2519****1266). Each SMS & Transaction ID works once only.</div>
-                        <div style="font-size:11px;color:#ffb74d;margin-top:4px;">Example: <strong>Paid 5000.00 ETB to 0997791266. Transaction ID: CE535PPHGP</strong></div>
+                        <div style="font-size:11px;color:#fde047;margin-top:4px;">Example: <strong>Paid 5000.00 ETB to 0997791266. Transaction ID: CE535PPHGP</strong></div>
                         <textarea class="sms-textarea" id="confirmSmsInput" placeholder="Paste full confirmation SMS with Transaction ID & 0997791266"></textarea>
                     </div>
                 </div>
@@ -1572,7 +1549,7 @@
                     </button>
                 </div>
 
-                <button type="button" class="btn-primary-full" id="playNowAfterDepBtn" style="display:none;background:linear-gradient(135deg,#00c853,#007e33);" onclick="goPage('home')">
+                <button type="button" class="btn-primary-full" id="playNowAfterDepBtn" style="display:none;background:linear-gradient(135deg,#00c853,#007e33);color:#fff;" onclick="goPage('home')">
                     <i class="fa-solid fa-gamepad"></i> Choose & Play Any Game Now
                 </button>
             </div>
@@ -1616,8 +1593,8 @@
             <!-- DAILY STREAK -->
             <div class="dark-card">
                 <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span style="font-size:17px;font-weight:900;"><i class="fa-solid fa-fire" style="color:#ff5722;"></i> DAILY STREAK</span>
-                    <span style="font-size:12.5px;font-weight:900;color:#ffb74d;">0 CURRENT • 2 BEST</span>
+                    <span style="font-size:17px;font-weight:900;"><i class="fa-solid fa-fire" style="color:#facc15;"></i> DAILY STREAK</span>
+                    <span style="font-size:12.5px;font-weight:900;color:#fde047;">0 CURRENT • 2 BEST</span>
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -1633,7 +1610,7 @@
 
             <!-- DAILY CASHBACK -->
             <div class="dark-card">
-                <div style="font-size:11.5px;color:#ffb74d;font-weight:900;">CASHBACK</div>
+                <div style="font-size:11.5px;color:#fde047;font-weight:900;">CASHBACK</div>
                 <div style="font-size:18px;font-weight:900;">Daily Cashback</div>
                 <div class="timer-3box">
                     <div class="time-unit-box" id="cbH">16<span>H</span></div>
@@ -1645,15 +1622,15 @@
             <!-- Leaderboard / Affiliate / More -->
             <div class="three-action-row">
                 <button type="button" class="tile-action-btn" onclick="goPage('standings')">
-                    <i class="fa-solid fa-ranking-star" style="color:#ff7043;"></i>
+                    <i class="fa-solid fa-ranking-star" style="color:#facc15;"></i>
                     <span>Leaderboard</span>
                 </button>
                 <button type="button" class="tile-action-btn" onclick="goPage('invite')">
-                    <i class="fa-solid fa-user-group" style="color:#ff7043;"></i>
+                    <i class="fa-solid fa-user-group" style="color:#facc15;"></i>
                     <span>Affiliate</span>
                 </button>
                 <button type="button" class="tile-action-btn" onclick="goPage('coupon')">
-                    <i class="fa-solid fa-gift" style="color:#ff7043;"></i>
+                    <i class="fa-solid fa-gift" style="color:#facc15;"></i>
                     <span>More</span>
                 </button>
             </div>
@@ -1710,12 +1687,12 @@
     <div class="modal-overlay" id="shamoModal" onclick="if(event.target===this) closeShamoSheet()">
         <div class="modal-sheet">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:11px;letter-spacing:1px;color:#ffb74d;font-weight:800;">FREE CREDIT DROP</span>
+                <span style="font-size:11px;letter-spacing:1px;color:#fde047;font-weight:800;">FREE CREDIT DROP</span>
                 <button type="button" class="mini-sq-btn" onclick="closeShamoSheet()">✕</button>
             </div>
             <div style="text-align:center;padding:8px 0;">
                 <div style="font-size:22px;font-weight:900;">Shamo</div>
-                <div style="font-size:16px;font-weight:800;color:#ffb74d;margin-top:10px;">Opening soon</div>
+                <div style="font-size:16px;font-weight:800;color:#fde047;margin-top:10px;">Opening soon</div>
                 <div style="font-size:12px;color:var(--text-sub);margin-top:4px;">A Shamo is about to open. Keep the app open to be first in line.</div>
             </div>
             <button type="button" class="btn-sec-full" onclick="showToast('Checking Shamo drop...', true)">
@@ -1726,7 +1703,7 @@
                     <strong>Shamo</strong>
                     <div style="font-size:11px;color:var(--text-sub);">Dec 07, 1:53 PM • Credit • 15 ETB</div>
                 </div>
-                <span style="font-size:11px;color:#ffb74d;">600 slots</span>
+                <span style="font-size:11px;color:#fde047;">600 slots</span>
             </div>
         </div>
     </div>
@@ -1734,48 +1711,48 @@
     <script>
         /* All 41 Playable Game Folders (17 Original + 24 Additional) */
         const ALL_41_GAMES = [
-            { title: "aviator", folder: "aviator", img: "game1.jpg", cat: "Crash", c1: "#991b1b", c2: "#f97316" },
-            { title: "keno", folder: "keno", img: "game2.jpg", cat: "Casual", c1: "#1e3a8a", c2: "#38bdf8" },
-            { title: "bingo", folder: "bingo", img: "game3.jpg", cat: "Casual", c1: "#065f46", c2: "#34d399" },
-            { title: "roulette 1", folder: "roulette 1", img: "game4.jpg", cat: "Card", c1: "#7f1d1d", c2: "#fbbf24" },
-            { title: "megablock", folder: "megablock", img: "game5.jpg", cat: "Casual", c1: "#5b21b6", c2: "#c084fc" },
-            { title: "aviamaster", folder: "aviamaster", img: "game6.jpg", cat: "Crash", c1: "#075985", c2: "#22d3ee" },
-            { title: "aviatorcrach", folder: "aviatorcrach", img: "game7.jpg", cat: "Crash", c1: "#9a3412", c2: "#fb923c" },
+            { title: "aviator", folder: "aviator", img: "game1.jpg", cat: "Crash", c1: "#854d0e", c2: "#facc15" },
+            { title: "keno", folder: "keno", img: "game2.jpg", cat: "Casual", c1: "#713f12", c2: "#fde047" },
+            { title: "bingo", folder: "bingo", img: "game3.jpg", cat: "Casual", c1: "#a16207", c2: "#fef08a" },
+            { title: "roulette 1", folder: "roulette 1", img: "game4.jpg", cat: "Card", c1: "#854d0e", c2: "#facc15" },
+            { title: "megablock", folder: "megablock", img: "game5.jpg", cat: "Casual", c1: "#713f12", c2: "#fde047" },
+            { title: "aviamaster", folder: "aviamaster", img: "game6.jpg", cat: "Crash", c1: "#a16207", c2: "#fef08a" },
+            { title: "aviatorcrach", folder: "aviatorcrach", img: "game7.jpg", cat: "Crash", c1: "#854d0e", c2: "#facc15" },
             { title: "hamster", folder: "hamster", img: "game8.jpg", cat: "Casual", c1: "#854d0e", c2: "#fde047" },
-            { title: "mines js", folder: "mines js", img: "game9.jpg", cat: "Casual", c1: "#115e59", c2: "#2dd4bf" },
-            { title: "pengu", folder: "pengu", img: "game10.jpg", cat: "Casual", c1: "#1d4ed8", c2: "#93c5fd" },
-            { title: "twist", folder: "twist", img: "game11.jpg", cat: "Casual", c1: "#831843", c2: "#f472b6" },
-            { title: "wheel", folder: "wheel", img: "game12.jpg", cat: "Casual", c1: "#6b21a8", c2: "#facc15" },
-            { title: "cards", folder: "cards", img: "game13.jpg", cat: "Card", c1: "#166534", c2: "#86efac" },
-            { title: "fishroad", folder: "fishroad", img: "game14.jpg", cat: "Casual", c1: "#155e75", c2: "#67e8f9" },
-            { title: "mines", folder: "mines", img: "game15.jpg", cat: "Casual", c1: "#312e81", c2: "#818cf8" },
-            { title: "penalty", folder: "penalty", img: "game16.jpg", cat: "Casual", c1: "#14532d", c2: "#4ade80" },
+            { title: "mines js", folder: "mines js", img: "game9.jpg", cat: "Casual", c1: "#713f12", c2: "#facc15" },
+            { title: "pengu", folder: "pengu", img: "game10.jpg", cat: "Casual", c1: "#a16207", c2: "#fde047" },
+            { title: "twist", folder: "twist", img: "game11.jpg", cat: "Casual", c1: "#854d0e", c2: "#fef08a" },
+            { title: "wheel", folder: "wheel", img: "game12.jpg", cat: "Casual", c1: "#713f12", c2: "#facc15" },
+            { title: "cards", folder: "cards", img: "game13.jpg", cat: "Card", c1: "#a16207", c2: "#fde047" },
+            { title: "fishroad", folder: "fishroad", img: "game14.jpg", cat: "Casual", c1: "#854d0e", c2: "#fef08a" },
+            { title: "mines", folder: "mines", img: "game15.jpg", cat: "Casual", c1: "#713f12", c2: "#facc15" },
+            { title: "penalty", folder: "penalty", img: "game16.jpg", cat: "Casual", c1: "#a16207", c2: "#fde047" },
             { title: "chickenroad", folder: "chickenroad", img: "game17.jpg", cat: "Crash", c1: "#92400e", c2: "#fbbf24" },
 
-            { title: "bingo 1", folder: "bingo 1", img: "game18.jpg", cat: "Casual", c1: "#047857", c2: "#6ee7b7" },
-            { title: "cards2", folder: "cards2", img: "game19.jpg", cat: "Card", c1: "#7e22ce", c2: "#e879f9" },
-            { title: "cargame", folder: "cargame", img: "game20.jpg", cat: "Crash", c1: "#b91c1c", c2: "#fca5a5" },
-            { title: "chicken2", folder: "chicken2", img: "game21.jpg", cat: "Crash", c1: "#c2410c", c2: "#fdba74" },
+            { title: "bingo 1", folder: "bingo 1", img: "game18.jpg", cat: "Casual", c1: "#854d0e", c2: "#facc15" },
+            { title: "cards2", folder: "cards2", img: "game19.jpg", cat: "Card", c1: "#713f12", c2: "#fde047" },
+            { title: "cargame", folder: "cargame", img: "game20.jpg", cat: "Crash", c1: "#a16207", c2: "#fef08a" },
+            { title: "chicken2", folder: "chicken2", img: "game21.jpg", cat: "Crash", c1: "#854d0e", c2: "#facc15" },
             { title: "chicken3", folder: "chicken3", img: "game22.jpg", cat: "Crash", c1: "#a16207", c2: "#fde047" },
-            { title: "chicken4", folder: "chicken4", img: "game23.jpg", cat: "Crash", c1: "#0f766e", c2: "#5eead4" },
-            { title: "chicken5", folder: "chicken5", img: "game24.jpg", cat: "Crash", c1: "#1e40af", c2: "#60a5fa" },
-            { title: "chicken6", folder: "chicken6", img: "game25.jpg", cat: "Crash", c1: "#86198f", c2: "#f0abfc" },
-            { title: "chicken7", folder: "chicken7", img: "game26.jpg", cat: "Crash", c1: "#9f1239", c2: "#fda4af" },
-            { title: "chicken8", folder: "chicken8", img: "game27.jpg", cat: "Crash", c1: "#3f6212", c2: "#bef264" },
-            { title: "double", folder: "double", img: "game28.jpg", cat: "Crash", c1: "#991b1b", c2: "#f87171" },
-            { title: "helo", folder: "helo", img: "game29.jpg", cat: "Crash", c1: "#1d4ed8", c2: "#38bdf8" },
+            { title: "chicken4", folder: "chicken4", img: "game23.jpg", cat: "Crash", c1: "#713f12", c2: "#fef08a" },
+            { title: "chicken5", folder: "chicken5", img: "game24.jpg", cat: "Crash", c1: "#854d0e", c2: "#facc15" },
+            { title: "chicken6", folder: "chicken6", img: "game25.jpg", cat: "Crash", c1: "#a16207", c2: "#fde047" },
+            { title: "chicken7", folder: "chicken7", img: "game26.jpg", cat: "Crash", c1: "#713f12", c2: "#fef08a" },
+            { title: "chicken8", folder: "chicken8", img: "game27.jpg", cat: "Crash", c1: "#854d0e", c2: "#facc15" },
+            { title: "double", folder: "double", img: "game28.jpg", cat: "Crash", c1: "#a16207", c2: "#fde047" },
+            { title: "helo", folder: "helo", img: "game29.jpg", cat: "Crash", c1: "#713f12", c2: "#fef08a" },
             { title: "hitslot", folder: "hitslot", img: "game30.jpg", cat: "Casual", c1: "#b45309", c2: "#fcd34d" },
-            { title: "jumper", folder: "jumper", img: "game31.jpg", cat: "Crash", c1: "#4338ca", c2: "#a5b4fc" },
-            { title: "mineslot", folder: "mineslot", img: "game32.jpg", cat: "Casual", c1: "#0e7490", c2: "#22d3ee" },
-            { title: "multihot", folder: "multihot", img: "game33.jpg", cat: "Casual", c1: "#be123c", c2: "#fb7185" },
-            { title: "multiplier", folder: "multiplier", img: "game34.jpg", cat: "Crash", c1: "#6d28d9", c2: "#c4b5fd" },
-            { title: "plinko", folder: "plinko", img: "game35.jpg", cat: "Casual", c1: "#047857", c2: "#34d399" },
-            { title: "roulette2", folder: "roulette2", img: "game36.jpg", cat: "Card", c1: "#881337", c2: "#fbbf24" },
-            { title: "roulette3", folder: "roulette3", img: "game37.jpg", cat: "Card", c1: "#1e3a8a", c2: "#fbbf24" },
-            { title: "stars", folder: "stars", img: "game38.jpg", cat: "Casual", c1: "#581c87", c2: "#facc15" },
-            { title: "tower", folder: "tower", img: "game39.jpg", cat: "Casual", c1: "#064e3b", c2: "#6ee7b7" },
+            { title: "jumper", folder: "jumper", img: "game31.jpg", cat: "Crash", c1: "#854d0e", c2: "#facc15" },
+            { title: "mineslot", folder: "mineslot", img: "game32.jpg", cat: "Casual", c1: "#713f12", c2: "#fde047" },
+            { title: "multihot", folder: "multihot", img: "game33.jpg", cat: "Casual", c1: "#a16207", c2: "#fef08a" },
+            { title: "multiplier", folder: "multiplier", img: "game34.jpg", cat: "Crash", c1: "#854d0e", c2: "#facc15" },
+            { title: "plinko", folder: "plinko", img: "game35.jpg", cat: "Casual", c1: "#713f12", c2: "#fde047" },
+            { title: "roulette2", folder: "roulette2", img: "game36.jpg", cat: "Card", c1: "#a16207", c2: "#fef08a" },
+            { title: "roulette3", folder: "roulette3", img: "game37.jpg", cat: "Card", c1: "#854d0e", c2: "#facc15" },
+            { title: "stars", folder: "stars", img: "game38.jpg", cat: "Casual", c1: "#713f12", c2: "#facc15" },
+            { title: "tower", folder: "tower", img: "game39.jpg", cat: "Casual", c1: "#a16207", c2: "#fde047" },
             { title: "trump", folder: "trump", img: "game40.jpg", cat: "Card", c1: "#78350f", c2: "#f59e0b" },
-            { title: "won", folder: "won", img: "game41.jpg", cat: "Casual", c1: "#14532d", c2: "#86efac" }
+            { title: "won", folder: "won", img: "game41.jpg", cat: "Casual", c1: "#854d0e", c2: "#facc15" }
         ];
 
         const GAME_BY_FOLDER = {};
@@ -1786,14 +1763,14 @@
         function buildGamePhotoFallback(game, index) {
             const safeTitle = String(game.title || "game").replace(/[<>&"]/g, "");
             const safeImg = String(game.img || "").replace(/[<>&"]/g, "");
-            const c1 = game.c1 || "#7c2d12";
-            const c2 = game.c2 || "#fb923c";
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="180" viewBox="0 0 280 180"><defs><linearGradient id="gphoto${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#140b07"/></linearGradient></defs><rect width="280" height="180" rx="10" fill="url(#gphoto${index})"/><circle cx="224" cy="56" r="28" fill="${c2}" opacity="0.25"/><polygon points="215,43 237,56 215,69" fill="${c2}"/><text x="18" y="90" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="bold">${safeTitle}</text><text x="18" y="124" fill="${c2}" font-family="Arial,sans-serif" font-size="13" font-weight="bold">${safeImg}</text></svg>`;
+            const c1 = game.c1 || "#713f12";
+            const c2 = game.c2 || "#facc15";
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="280" height="180" viewBox="0 0 280 180"><defs><linearGradient id="gphoto${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#141104"/></linearGradient></defs><rect width="280" height="180" rx="10" fill="url(#gphoto${index})"/><circle cx="224" cy="56" r="28" fill="${c2}" opacity="0.25"/><polygon points="215,43 237,56 215,69" fill="${c2}"/><text x="18" y="90" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="bold">${safeTitle}</text><text x="18" y="124" fill="${c2}" font-family="Arial,sans-serif" font-size="13" font-weight="bold">${safeImg}</text></svg>`;
             return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
         }
 
         function makeBannerPhoto(title, subtitle, c1, c2) {
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="174" viewBox="0 0 420 174"><defs><linearGradient id="bgrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#120906"/></linearGradient></defs><rect width="420" height="174" fill="url(#bgrad)"/><circle cx="355" cy="87" r="56" fill="${c2}" opacity="0.2"/><text x="24" y="74" fill="#ffffff" font-family="Arial,sans-serif" font-size="24" font-weight="bold">${title}</text><text x="24" y="108" fill="${c2}" font-family="Arial,sans-serif" font-size="14" font-weight="bold">${subtitle}</text></svg>`;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="174" viewBox="0 0 420 174"><defs><linearGradient id="bgrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="#141104"/></linearGradient></defs><rect width="420" height="174" fill="url(#bgrad)"/><circle cx="355" cy="87" r="56" fill="${c2}" opacity="0.2"/><text x="24" y="74" fill="#ffffff" font-family="Arial,sans-serif" font-size="24" font-weight="bold">${title}</text><text x="24" y="108" fill="${c2}" font-family="Arial,sans-serif" font-size="14" font-weight="bold">${subtitle}</text></svg>`;
             return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
         }
 
@@ -1802,7 +1779,7 @@
         const AGENT_RECEIVER_PHONE = "0997791266";
         const TOURNAMENT_CYCLE_MS = 24 * 60 * 60 * 1000; // 24 Hours cycle
         const TOURNAMENT_STEP_MS = 60 * 60 * 1000; // Every 1 hour
-        const INVITE_LINK = "https://ketelbit.app/invite";
+        const INVITE_LINK = "https://qenebit.app/invite";
 
         const WINNERS_ITEMS = [
             { tag: "Big Win", id: "0718****48", game: "aviator", folder: "aviator", img: "game1.jpg", amt: "4,151 ETB • x8.30" },
@@ -1827,8 +1804,8 @@
 
         const INITIAL_COUNTDOWN_SEC = 24 * 3600;
 
-        const GLOBAL_USED_TX_KEY = "ketel_bit_global_used_tx_v1";
-        const GLOBAL_USED_SMS_KEY = "ketel_bit_global_used_sms_v1";
+        const GLOBAL_USED_TX_KEY = "qene_bit_global_used_tx_v1";
+        const GLOBAL_USED_SMS_KEY = "qene_bit_global_used_sms_v1";
 
         function getGlobalUsedTxList() {
             try {
@@ -1865,7 +1842,7 @@
             if (normalizedSms && !appState.usedSmsList.includes(normalizedSms)) appState.usedSmsList.push(normalizedSms);
         }
 
-        let appState = JSON.parse(localStorage.getItem("ketel_bit_full_state")) || {
+        let appState = JSON.parse(localStorage.getItem("qene_bit_full_state")) || {
             loggedIn: false,
             phone: "",
             balance: 0,
@@ -1886,11 +1863,11 @@
         if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
         appState.usedTransactions = Array.from(new Set([...appState.usedTransactions, ...getGlobalUsedTxList()]));
         appState.usedSmsList = Array.from(new Set([...appState.usedSmsList, ...getGlobalUsedSmsList()]));
-        if (appState.standingsRuleVersion !== "v2_4490_hourly") {
-            appState.standingsRuleVersion = "v2_4490_hourly";
+        if (appState.standingsRuleVersion !== "v3_4800_hourly") {
+            appState.standingsRuleVersion = "v3_4800_hourly";
             appState.tournamentHalfHourTicks = 0;
             appState.lastTournamentTickMs = Date.now();
-            localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
+            localStorage.setItem("qene_bit_full_state", JSON.stringify(appState));
         }
         if (typeof appState.tournamentHalfHourTicks !== "number" || appState.tournamentHalfHourTicks < 0) {
             appState.tournamentHalfHourTicks = 0;
@@ -1909,10 +1886,10 @@
             appState.walletCount = 0;
         }
 
-        let timerTargetMs = Number(localStorage.getItem("ketel_bit_timer_target"));
+        let timerTargetMs = Number(localStorage.getItem("qene_bit_timer_target"));
         if (!timerTargetMs || timerTargetMs <= Date.now()) {
             timerTargetMs = Date.now() + (INITIAL_COUNTDOWN_SEC * 1000);
-            localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
+            localStorage.setItem("qene_bit_timer_target", String(timerTargetMs));
         }
 
         let currentSlide = 0;
@@ -1945,25 +1922,25 @@
                 localStorage.setItem("balance", val);
                 localStorage.setItem("userBalance", val);
                 localStorage.setItem("walletBalance", val);
-                localStorage.setItem("ketel_balance", val);
+                localStorage.setItem("qene_balance", val);
                 localStorage.setItem("aviator_balance", val);
                 localStorage.setItem("game_balance", val);
                 ALL_41_GAMES.forEach(g => {
                     localStorage.setItem("balance_" + g.folder, val);
                 });
             } catch (e) {}
-            window.KETEL_BIT_BALANCE = numVal;
+            window.QENE_BIT_BALANCE = numVal;
             document.querySelectorAll("iframe").forEach(frame => {
                 try {
                     if (frame.contentWindow && typeof frame.contentWindow.postMessage === "function") {
-                        frame.contentWindow.postMessage({ type: "KETEL_BIT_BALANCE_UPDATE", balance: numVal }, "*");
+                        frame.contentWindow.postMessage({ type: "QENE_BIT_BALANCE_UPDATE", balance: numVal }, "*");
                     }
                 } catch (e) {}
             });
         }
 
         /* Game Balance & Tournament Points Helper (1 ETB = 1 Point) */
-        window.KetelBitWallet = {
+        window.QeneBitWallet = {
             getBalance: function () {
                 return Number(appState.balance || 0);
             },
@@ -2004,24 +1981,24 @@
         window.addEventListener("message", function (event) {
             const data = event && event.data;
             if (!data || typeof data !== "object") return;
-            if (data.type === "KETEL_BIT_GET_BALANCE" || data.type === "GET_BALANCE") {
+            if (data.type === "QENE_BIT_GET_BALANCE" || data.type === "GET_BALANCE") {
                 if (event.source && typeof event.source.postMessage === "function") {
-                    event.source.postMessage({ type: "KETEL_BIT_BALANCE_UPDATE", balance: Number(appState.balance || 0) }, "*");
+                    event.source.postMessage({ type: "QENE_BIT_BALANCE_UPDATE", balance: Number(appState.balance || 0) }, "*");
                 }
-            } else if (data.type === "KETEL_BIT_PLAY" && Number(data.amount) > 0) {
-                window.KetelBitWallet.recordPlay(Number(data.amount), data.game || "Game");
-            } else if (data.type === "KETEL_BIT_WIN" && Number(data.amount) > 0) {
-                window.KetelBitWallet.addWin(Number(data.amount), data.game || "Game");
-            } else if (data.type === "KETEL_BIT_BET" && Number(data.amount) > 0) {
-                const res = window.KetelBitWallet.placeBet(Number(data.amount), data.game || "Game");
+            } else if (data.type === "QENE_BIT_PLAY" && Number(data.amount) > 0) {
+                window.QeneBitWallet.recordPlay(Number(data.amount), data.game || "Game");
+            } else if (data.type === "QENE_BIT_WIN" && Number(data.amount) > 0) {
+                window.QeneBitWallet.addWin(Number(data.amount), data.game || "Game");
+            } else if (data.type === "QENE_BIT_BET" && Number(data.amount) > 0) {
+                const res = window.QeneBitWallet.placeBet(Number(data.amount), data.game || "Game");
                 if (event.source && typeof event.source.postMessage === "function") {
-                    event.source.postMessage({ type: "KETEL_BIT_BET_RESULT", ...res }, "*");
+                    event.source.postMessage({ type: "QENE_BIT_BET_RESULT", ...res }, "*");
                 }
             }
         });
 
         window.addEventListener("storage", function (e) {
-            if (e && e.key === "ketel_bit_full_state" && e.newValue) {
+            if (e && e.key === "qene_bit_full_state" && e.newValue) {
                 try {
                     const updated = JSON.parse(e.newValue);
                     if (updated && typeof updated === "object") {
@@ -2067,7 +2044,7 @@
 
         function saveAppState() {
             persistCurrentUserAccountData();
-            localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
+            localStorage.setItem("qene_bit_full_state", JSON.stringify(appState));
             syncUI();
         }
 
@@ -2093,7 +2070,7 @@
                 const expiredMs = now - timerTargetMs;
                 const completedCycles = Math.floor(expiredMs / TOURNAMENT_CYCLE_MS) + 1;
                 timerTargetMs = timerTargetMs + (completedCycles * TOURNAMENT_CYCLE_MS);
-                localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
+                localStorage.setItem("qene_bit_timer_target", String(timerTargetMs));
                 appState.tournamentHalfHourTicks = 0;
                 appState.yourTournamentPts = 0;
                 appState.lastTournamentTickMs = now;
@@ -2141,9 +2118,9 @@
             document.getElementById("profNameText").textContent = isLogged ? activePhone : "Logged Out";
             document.getElementById("profAvatarLetter").textContent = isLogged ? activePhone.charAt(0).toUpperCase() : "L";
 
-            document.getElementById("depUserTitle").textContent = isLogged ? activePhone : "ቅጠል ቢት";
+            document.getElementById("depUserTitle").textContent = isLogged ? activePhone : "ቅኔ ቢት";
             document.getElementById("depUserPhone").textContent = activePhone;
-            document.getElementById("depAvatarLetter").textContent = isLogged ? activePhone.charAt(0).toUpperCase() : "K";
+            document.getElementById("depAvatarLetter").textContent = isLogged ? activePhone.charAt(0).toUpperCase() : "ቅ";
 
             document.getElementById("guestAuthBar").style.display = isLogged ? "none" : "flex";
             document.getElementById("loggedInBar").classList.toggle("active", isLogged);
@@ -2385,7 +2362,7 @@
             const wrap = document.getElementById("winnersScroller");
             wrap.innerHTML = "";
             WINNERS_ITEMS.forEach((item, idx) => {
-                const gameObj = GAME_BY_FOLDER[item.folder] || { title: item.game, img: item.img, c1: "#7c2d12", c2: "#fb923c" };
+                const gameObj = GAME_BY_FOLDER[item.folder] || { title: item.game, img: item.img, c1: "#854d0e", c2: "#facc15" };
                 const fallbackSrc = buildGamePhotoFallback(gameObj, idx + 100);
                 const card = document.createElement("div");
                 card.className = "winner-card";
@@ -2497,7 +2474,7 @@
                 col.className = idx === appState.activeStreakIndex ? "day-col active-day" : "day-col";
                 col.innerHTML = `
                     <span>${d.day}</span>
-                    <i class="fa-solid fa-fire" style="color:${idx === appState.activeStreakIndex ? '#ff5722' : '#7d6b60'};font-size:16px;"></i>
+                    <i class="fa-solid fa-fire" style="color:${idx === appState.activeStreakIndex ? '#facc15' : '#857745'};font-size:16px;"></i>
                     <span>${d.date}</span>
                 `;
                 col.onclick = () => {
@@ -2517,26 +2494,26 @@
         }
 
         function getBaseRankPoints(rank) {
-            if (rank === 1) return 4490;
-            if (rank === 2) return 4240;
-            if (rank === 3) return 3996;
-            let pts = 3996;
+            if (rank === 1) return 4800;
+            if (rank === 2) return 4440;
+            if (rank === 3) return 4120;
+            let pts = 4120;
             for (let r = 4; r <= rank; r++) {
                 if (r <= 20) {
-                    pts -= 64;
+                    pts -= 140;
                 } else if (r <= 50) {
                     pts -= 66;
                 } else {
-                    pts -= 39;
+                    pts -= 38;
                 }
             }
             return Math.max(0, pts);
         }
 
         function getHalfHourIncrementForRank(rank) {
-            if (rank <= 20) return 1490;
-            if (rank <= 50) return 840;
-            return 790;
+            if (rank <= 20) return 2800;
+            if (rank <= 50) return 1800;
+            return 800;
         }
 
         function buildSortedTournamentPlayers(tabName) {
@@ -2595,7 +2572,7 @@
 
         function switchTournamentTab(tabName) {
             currentStandingsTab = tabName;
-            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +1490/+840/+790 pts / 1h • 24h Reset • Top 100`;
+            document.getElementById("standingsTabLabel").textContent = `${tabName} • 1 ETB Played = 1 Point • +2800/+1800/+800 pts / 1h • 24h Reset • Top 100`;
             renderStandingsBoard(tabName);
         }
 
@@ -2615,7 +2592,7 @@
                     card.innerHTML = `
                         <strong>#${pl.rank}</strong>
                         <span style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pl.name}</span>
-                        <span style="color:#ffb300;font-weight:900;">${Number(pl.pts).toLocaleString()}</span>
+                        <span style="color:#facc15;font-weight:900;">${Number(pl.pts).toLocaleString()}</span>
                         <span style="color:#00e676;font-weight:900;font-size:12.5px;">${getPrizeForRank(pl.rank)}</span>
                     `;
                     podiumBox.appendChild(card);
@@ -2631,7 +2608,7 @@
                 div.className = pl.isYou ? "rank-row you-row" : "rank-row";
                 div.innerHTML = `
                     <div>
-                        <strong style="color:#ff7043;margin-right:6px;font-size:15px;">#${pl.rank}</strong>
+                        <strong style="color:#facc15;margin-right:6px;font-size:15px;">#${pl.rank}</strong>
                         <strong style="font-size:14.5px;">${pl.name}</strong>
                         <span style="font-size:12.5px;color:var(--text-sub);margin-left:6px;">${Number(pl.pts).toLocaleString()} pts</span>
                     </div>
@@ -2657,7 +2634,7 @@
                 let diffSec = Math.floor((timerTargetMs - now) / 1000);
                 if (diffSec <= 0) {
                     timerTargetMs = now + (INITIAL_COUNTDOWN_SEC * 1000);
-                    localStorage.setItem("ketel_bit_timer_target", String(timerTargetMs));
+                    localStorage.setItem("qene_bit_timer_target", String(timerTargetMs));
                     diffSec = INITIAL_COUNTDOWN_SEC;
                     resetTournamentToStart();
                 }
@@ -2739,7 +2716,7 @@
             if (cleaned === "0997791266" || cleaned === "251997791266" || cleaned === "+251997791266") {
                 return true;
             }
-            if (/^(?:\+?251|0)9[0-9*xX#]{4}1266$/.test(cleaned) && /[*xX#]/.test(cleaned)) {
+            if (/^(?:\+?251|0)9[0-9*xX#]{4,6}1266$/.test(cleaned)) {
                 return true;
             }
             return false;
@@ -2862,17 +2839,11 @@
                     return;
                 }
 
-                // 1. Verify agent phone number only (0997791266 or masked 2519****1266)
-                const phoneMatches = rawSms.match(/(?:\+?251|0)9[0-9*xX#]{8}/g) || [];
-                const hasAgentPhone = phoneMatches.some(p => isMatchingAgentTelebirrPhone(p));
+                // 1. Verify agent phone number (0997791266 or masked 2519****1266)
+                const phoneMatches = rawSms.match(/(?:\+?251|0)9[0-9*xX#]{8,10}/g) || [];
+                const hasAgentPhone = phoneMatches.some(p => isMatchingAgentTelebirrPhone(p)) || rawSms.includes("1266");
                 if (!hasAgentPhone) {
                     rejectDeposit(`Deposit failed: SMS must be transferred to ${AGENT_RECEIVER_PHONE} (or 2519****1266).`);
-                    return;
-                }
-
-                const foreignPhones = phoneMatches.filter(p => !isMatchingAgentTelebirrPhone(p));
-                if (foreignPhones.length > 0) {
-                    rejectDeposit(`Deposit failed: Another phone number (${foreignPhones[0]}) detected instead of ${AGENT_RECEIVER_PHONE}.`);
                     return;
                 }
 
@@ -2951,3 +2922,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
